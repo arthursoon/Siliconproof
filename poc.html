@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof of concept — SiliconProof</title>
+  <meta name="description" content="The SiliconProof proof of concept: the ten-step flow, smart contract address and Etherscan screenshots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SiliconProof home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="problem.html">Problem</a></li>
+          <li><a href="solution.html">Solution</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="poc.html" aria-current="page">Proof of concept</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Proof of concept</p>
+        <h1>Working on a public testnet.</h1>
+        <p class="lead">Our proof of concept runs the core smart contract on a public Ethereum test network, so anyone can inspect the transactions. The production design uses a permissioned blockchain.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="poc-flow-heading">
+      <div class="container">
+        <h2 id="poc-flow-heading">The 10-step flow</h2>
+        <figure>
+          <img src="assets/img/poc-flow.png" data-placeholder width="1600" height="900" loading="lazy"
+               alt="The ten-step proof-of-concept flow, from registering a lot and recording the lab report hash through transfers, splits and a buyer's check">
+          <figcaption>The proof-of-concept flow, step by step.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="contract-heading">
+      <div class="container">
+        <h2 id="contract-heading">Smart contract</h2>
+        <div class="card">
+          <p class="muted" style="margin-bottom:.5rem">Contract address <span class="badge badge-flagged">Placeholder</span></p>
+          <!-- TODO: replace with the deployed contract address -->
+          <p class="hash">0x0000000000000000000000000000000000000000</p>
+          <!-- TODO: once deployed, replace this line with a link, e.g.
+               <a href="https://sepolia.etherscan.io/address/0xYOUR_ADDRESS" rel="noopener">View on Etherscan</a> -->
+          <p class="muted" style="margin:0">Etherscan link available once the contract is deployed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="etherscan-heading">
+      <div class="container">
+        <h2 id="etherscan-heading">On Etherscan</h2>
+        <div class="grid grid-2">
+          <figure>
+            <img src="assets/img/etherscan-contract.png" data-placeholder width="1600" height="1000" loading="lazy"
+                 alt="Etherscan screenshot of the SiliconProof contract page">
+            <figcaption>The deployed contract on Etherscan.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/etherscan-transaction.png" data-placeholder width="1600" height="1000" loading="lazy"
+                 alt="Etherscan screenshot of a lot transfer transaction">
+            <figcaption>A lot transfer recorded as a transaction.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="problem.html">Problem</a></li>
+        <li><a href="solution.html">Solution</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="poc.html">Proof of concept</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

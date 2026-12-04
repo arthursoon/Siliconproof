@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solution — SiliconProof</title>
+  <meta name="description" content="What SiliconProof is and is not, the existing solutions it connects, and the handover gap it closes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SiliconProof home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="problem.html">Problem</a></li>
+          <li><a href="solution.html" aria-current="page">Solution</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="poc.html">Proof of concept</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">The solution</p>
+        <h1>A shared record that travels with the lot.</h1>
+        <p class="lead">SiliconProof shows that a lot has valid accredited-lab evidence and an unbroken chain of custody, so the next buyer can check it rather than test it again.</p>
+      </div>
+    </section>
+
+    <section aria-label="What SiliconProof is and is not">
+      <div class="container grid grid-2">
+        <div class="card">
+          <h2 id="is-heading" style="font-size:1.4rem">What SiliconProof is</h2>
+          <ul class="check-list">
+            <li>A verification layer that links each lot to an accredited-lab report</li>
+            <li>A tamper-evident record of every handover, on a permissioned blockchain</li>
+            <li>An API that buyers' systems can query before accepting a lot</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 id="isnot-heading" style="font-size:1.4rem">What it is not</h2>
+          <ul class="cross-list">
+            <li><strong>Not a lab.</strong> Accredited labs do the testing; we record their evidence.</li>
+            <li><strong>Not a marketplace.</strong> We don't buy, sell or hold stock.</li>
+            <li><strong>Not hardware.</strong> No tags or readers. It works with existing labels and lot numbers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="connect-heading">
+      <div class="container">
+        <h2 id="connect-heading">We connect what already exists</h2>
+        <p class="lead">Good tools already exist for parts of the problem. SiliconProof joins them at the point where a lot changes hands.</p>
+        <div class="table-wrap" style="margin-top:1.5rem">
+          <table>
+            <caption class="sr-only">Existing solutions SiliconProof connects</caption>
+            <thead>
+              <tr><th scope="col">Existing solution</th><th scope="col">What it does</th><th scope="col">What SiliconProof adds</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accredited test labs</td>
+                <td>Test samples from a lot and issue a report</td>
+                <td>Records the report's hash on-chain so later buyers can check it is the original, unedited report</td>
+                <td><span class="badge badge-planned">Pilot labs planned</span></td>
+              </tr>
+              <tr>
+                <td>ERAI</td>
+                <td>Shares reports of suspect and nonconforming parts</td>
+                <td>Lots matching an ERAI alert get flagged before they change hands</td>
+                <td><span class="badge badge-planned">Planned</span></td>
+              </tr>
+              <tr>
+                <td>SiliconExpert / Nexar</td>
+                <td>Part data: lifecycle, specs and supply information</td>
+                <td>Checks that the part number and specs on a lot are valid</td>
+                <td><span class="badge badge-planned">Planned</span></td>
+              </tr>
+              <tr>
+                <td>Cybord</td>
+                <td>AI visual inspection of components at assembly</td>
+                <td>Inspection results can be attached to the lot's record</td>
+                <td><span class="badge badge-planned">Planned</span></td>
+              </tr>
+              <tr>
+                <td>SEMI T25 / T26</td>
+                <td>Industry standards for traceability data</td>
+                <td>Our lot and transfer records follow these standards</td>
+                <td><span class="badge badge-planned">Planned</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source" style="margin-top:.75rem">Partnerships with ERAI, SiliconExpert, Nexar and Cybord are planned, not confirmed.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="gap-heading">
+      <div class="container">
+        <h2 id="gap-heading">The handover gap</h2>
+        <div class="callout">
+          <p>Each tool above checks a lot at <em>one point in time</em>. None of them follows the lot as it passes from seller to seller. The handover is where evidence gets lost, so it's where SiliconProof does its work.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="how-it-works.html">See how it works</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="problem.html">Problem</a></li>
+        <li><a href="solution.html">Solution</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="poc.html">Proof of concept</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

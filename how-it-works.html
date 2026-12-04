@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works — SiliconProof</title>
+  <meta name="description" content="The seven-step SiliconProof flow: accredited-lab evidence, on-chain hashes, smart-contract transfers and an API for buyers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SiliconProof home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="problem.html">Problem</a></li>
+          <li><a href="solution.html">Solution</a></li>
+          <li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+          <li><a href="poc.html">Proof of concept</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">How it works</p>
+        <h1>Seven steps from lab to last buyer.</h1>
+        <p class="lead">A lot is tested once by an accredited lab. After that, every transfer, split and check is recorded on a permissioned blockchain.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="flow-heading">
+      <div class="container">
+        <h2 id="flow-heading">The flow</h2>
+        <ol class="steps">
+          <li><h3>Seller registers the lot</h3><p>A verified seller creates a record with the part number, lot code and quantity.</p></li>
+          <li><h3>Accredited lab tests it</h3><p>An accredited lab tests samples from the lot and issues its report.</p></li>
+          <li><h3>Report is fingerprinted</h3><p>The report is hashed with SHA-256. Only the hash goes on-chain; the report itself stays private.</p></li>
+          <li><h3>Lot is marked verified</h3><p>A smart contract links the hash and the lab's identity to the lot. <span class="badge badge-verified">Verified</span></p></li>
+          <li><h3>Lot changes hands</h3><p>Each sale is recorded as a transfer, giving an unbroken chain of custody.</p></li>
+          <li><h3>Lot is split</h3><p>Lots can be split into smaller lots, down to one chip. Each new lot inherits the full history.</p></li>
+          <li><h3>Buyer checks before accepting</h3><p>Through the app or API, the buyer confirms the evidence and custody chain, and can match a copy of the report against the on-chain hash.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="tech-heading">
+      <div class="container">
+        <h2 id="tech-heading">Under the hood</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Permissioned blockchain</h3>
+            <p class="muted">Only vetted sellers, labs and buyers can write records. Nobody can quietly edit or delete one later.</p>
+          </div>
+          <div class="card">
+            <h3>Smart contracts</h3>
+            <p class="muted">Rules for registering, transferring, splitting and flagging lots run automatically and the same way every time.</p>
+          </div>
+          <div class="card">
+            <h3>API</h3>
+            <p class="muted">Buyers' inventory and procurement systems can check a lot automatically before it is accepted.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="api-heading">
+      <div class="container">
+        <h2 id="api-heading">API overview</h2>
+        <figure>
+          <img src="assets/img/api-diagram.png" data-placeholder width="1600" height="900" loading="lazy"
+               alt="Diagram of the SiliconProof API: seller, lab and buyer systems call the API, which reads and writes lot records on the permissioned blockchain">
+          <figcaption>How seller, lab and buyer systems connect to SiliconProof through the API.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy-heading">
+      <div class="container grid grid-2">
+        <div>
+          <h2 id="privacy-heading">The report stays private</h2>
+          <p class="muted">Lab reports can contain commercially sensitive details. SiliconProof never puts the report on-chain. Only its SHA-256 hash is recorded. Anyone holding a copy can hash it and compare: if even one character has changed, the hashes won't match.</p>
+          <p class="hash" aria-label="Example SHA-256 hash">sha256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</p>
+          <p class="source">Example hash for illustration only.</p>
+        </div>
+        <div class="card">
+          <h3><span class="badge badge-flagged">Flagged</span> When something looks wrong</h3>
+          <p class="muted">If a lot matches an alert, a hash doesn't match, or the custody chain has a gap, it is flagged. A flagged lot needs a fresh accredited-lab re-test before it can be verified again. Lots that fail are <span class="badge badge-blocked">Blocked</span> from further transfer.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="problem.html">Problem</a></li>
+        <li><a href="solution.html">Solution</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="poc.html">Proof of concept</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
