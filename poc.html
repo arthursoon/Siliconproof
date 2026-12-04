@@ -41,56 +41,19 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" aria-labelledby="moved-h">
       <div class="container">
         <p class="eyebrow">Proof of concept</p>
-        <h1>Working on a public testnet.</h1>
-        <p class="lead">Our proof of concept runs the core smart contract on a public Ethereum test network, so anyone can inspect the transactions. The production design uses a permissioned blockchain.</p>
+        <h1 id="moved-h">The proof of concept has moved.</h1>
+        <p class="lead">Find it in the Explorer, under "Tested on Sepolia".</p>
+        <div class="btn-row"><a class="btn btn-primary" href="explorer.html#sepolia">Open the Explorer</a></div>
       </div>
     </section>
-
-    <section aria-labelledby="poc-flow-heading">
-      <div class="container">
-        <h2 id="poc-flow-heading">The 10-step flow</h2>
-        <figure>
-          <img src="assets/img/poc-flow.png" data-placeholder width="1600" height="900" loading="lazy"
-               alt="The ten-step proof-of-concept flow, from registering a lot and recording the lab report hash through transfers, splits and a buyer's check">
-          <figcaption>The proof-of-concept flow, step by step.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section aria-labelledby="contract-heading">
-      <div class="container">
-        <h2 id="contract-heading">Smart contract</h2>
-        <div class="card">
-          <p class="muted" style="margin-bottom:.5rem">Contract address <span class="badge badge-flagged">Placeholder</span></p>
-          <!-- TODO: replace with the deployed contract address -->
-          <p class="hash">0x0000000000000000000000000000000000000000</p>
-          <!-- TODO: once deployed, replace this line with a link, e.g.
-               <a href="https://sepolia.etherscan.io/address/0xYOUR_ADDRESS" rel="noopener">View on Etherscan</a> -->
-          <p class="muted" style="margin:0">Etherscan link available once the contract is deployed.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="etherscan-heading">
-      <div class="container">
-        <h2 id="etherscan-heading">On Etherscan</h2>
-        <div class="grid grid-2">
-          <figure>
-            <img src="assets/img/etherscan-contract.png" data-placeholder width="1600" height="1000" loading="lazy"
-                 alt="Etherscan screenshot of the SiliconProof contract page">
-            <figcaption>The deployed contract on Etherscan.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/img/etherscan-transaction.png" data-placeholder width="1600" height="1000" loading="lazy"
-                 alt="Etherscan screenshot of a lot transfer transaction">
-            <figcaption>A lot transfer recorded as a transaction.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+    <script>
+      // Skip the page transition for this instant redirect, then go to the Explorer.
+      window.addEventListener("pageswap", function (e) { if (e.viewTransition) e.viewTransition.skipTransition(); });
+      location.replace("explorer.html#sepolia");
+    </script>
   </main>
 
   <footer class="site-footer">

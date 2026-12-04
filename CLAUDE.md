@@ -5,7 +5,8 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 ## Tech rules
 - Plain HTML, CSS and a little vanilla JavaScript. No frameworks, no build step, no npm.
 - Hosted on GitHub Pages from the `main` branch, repo root. Use relative links (`about.html`, `assets/img/x.png`), never absolute `/` paths.
-- One shared stylesheet `css/style.css` and one shared `js/main.js`. Demo network scripts: `js/chain.js` (the simulated network, the only data source), `js/journey.js` (live chip journey map, on Home and Explorer) and `js/explorer.js` (explorer UI).
+- One shared stylesheet `css/style.css` and one shared `js/main.js` (progress bar, fade-ins, count-ups, term tooltips, "Verify a lot" modal, alerts bell, page transitions). Other scripts: `js/chain.js` (the simulated network: the only data source, loaded on every page), `js/demos.js` (page centrepieces), `js/journey.js` (live chip journey map, on Home and Explorer) and `js/explorer.js` (explorer UI).
+- Respect `prefers-reduced-motion` in every animation.
 - Images in `assets/img/`, videos in `assets/video/`. Keep files under 10 MB; embed long videos from YouTube (unlisted) instead.
 - Mobile-friendly (works at 375 px wide). Accessible: alt text on every image, good contrast.
 - No trackers, no analytics, no forms that collect personal data.
@@ -16,15 +17,21 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Fonts: Space Grotesk for headings and text, JetBrains Mono for code, lot numbers and hashes (Google Fonts).
 - Clean and minimal, matching our opening video.
 
-## Pages (shared header nav + footer on every page)
-1. `index.html` Home: headline "Test once. Verify at every transfer.", one-line pitch, who it's for, opening video, 3 stat tiles, buttons to How it works and Pricing, compact live chip journey map.
-2. `problem.html` Problem: how chips leak from authorised channels into the open market; relabelled and recycled chips; buyers re-testing the same lot (about US$800-2,000 per lot); why now (AI demand, shortages).
-3. `solution.html` Solution: what SiliconProof is and is not (not a lab, not a marketplace, not hardware); table of existing solutions we connect (accredited labs, ERAI, SiliconExpert/Nexar, Cybord, SEMI T25/T26); the handover gap.
-4. `how-it-works.html` How it works: the 7-step flow; permissioned blockchain, smart contracts, API; lab report stays private, only its SHA-256 hash goes on-chain; splits down to one chip; flagged lots need a lab re-test.
-5. `poc.html` Proof of concept: the 10-step flow image, contract address and Etherscan link (placeholders until deployed), Etherscan screenshots.
-6. `pricing.html` Pricing: Verified Seller US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Labs free to join, earn 20% of check fees that use their report.
-7. `team.html` Team: member cards with name, fictional role, one line each (placeholders until the group confirms).
-8. `explorer.html` Explorer ("SiliconProofScan"): block explorer for a simulated demo network, with a "Demo network – simulated data" banner. Search, stats, latest blocks and transactions, and detail views via URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`). Live chip journey map (tokens travel between companies; each tx joins the feed when its token arrives). Lot pages show a lot family tree with a quantity check and a "Try a split" preview. All data is fictional and generated in the browser by `js/chain.js`.
+## Interactive, not text
+- Every page has one interactive centrepiece. No section has more than 2 short sentences of text.
+- Technical terms (hash, smart contract, sub-lot, permissioned blockchain, API, AS6081, AS6171) are hover/tap tooltips (`<button class="term" data-term="...">`), not paragraphs. Definitions live in `js/main.js`.
+- Fictional company names only. Label all simulated data "Demo – simulated data" and calculators "Illustrative".
+
+## Pages (shared header nav, alerts bell, "Verify a lot" button + footer on every page)
+1. `index.html` Home: headline "Test once. Verify at every transfer.", one-line pitch, who it's for, hero "Verify a lot" search with result card, scroll story echoing the opening video, 3 count-up stat tiles (demo network), compact live chip journey map, opening video (placeholder), buttons to How it works and Pricing.
+2. `problem.html` Problem: animated chain where the AUTHORISED gate closes and chips divert to the OPEN MARKET (some turn red); "Next buyer" re-test counter (US$1,000 per click, illustrative; typical US$800-2,000 per lot); why now (AI demand, shortages).
+3. `solution.html` Solution: not a lab / marketplace / hardware; clickable tool cards (Accredited labs, ERAI, Parts data, AI inspection; partnerships planned) light up the chain, the handover gap fills only for SiliconProof; Distributor / Buyer / Lab tabs; tiles linking to the sync, sharing and alerts demos.
+4. `how-it-works.html` How it works: step-through simulator (LOT-A7: register, lab attests, sealed transfer, split off 1 chip, buyer checks) with ledger blocks; real-time API sync demo (mock inventory system → POST /v1/transfers, /v1/splits → ledger); hash tamper demo (Web Crypto SHA-256 vs LOT-A7's on-chain hash); API diagram image.
+5. `explorer.html` Explorer ("SiliconProofScan", replaces the old `poc.html`, which now redirects to `explorer.html#sepolia`): search, count-up stats, latest blocks and transactions, live chip journey map, attack simulator, "Tested on Sepolia" (10-step PoC image, contract address and Etherscan links as TODO placeholders). Detail views via URL hash (`#lot/LOT-A7`, `#lot/LOT-A7/access`, `#lot/LOT-A7/alerts`, `#tx/0x…`, `#addr/0x…`, `#block/123`, `#sepolia`). Lot pages: "View as" sharing switcher, family tree with quantity check, "Try a split", "Lab flags" alert demo, custody timeline.
+6. `pricing.html` Pricing: savings calculator (illustrative); flip cards: Verified Seller US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Labs free to join, earn 20% of check fees that use their report.
+7. `team.html` Team: flip cards with name, fictional role, one line each (placeholders until the group confirms).
+
+Sample lots in `js/chain.js`: LOT-A7 (verified, 999 of 1,400 left), LOT-A7-1 (1 chip), LOT-A7-2 (400, held by Kanto Line Controls), LOT-B5 (flagged, seal mismatch), LOT-C2 (scrapped). Splits carve sub-lots off a lot; the lot keeps the rest.
 
 Footer on every page: "SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative."
 
