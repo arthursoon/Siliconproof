@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiliconProofScan — SiliconProof</title>
+  <meta name="description" content="SiliconProofScan: a block explorer for the simulated SiliconProof demo network. Browse lots, lab attestations, transfers, splits and flags.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-banner" role="note"><strong>Demo network – simulated data.</strong> The companies, lots and transactions below are fictional and generated in your browser.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SiliconProof home">
+        <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="problem.html">Problem</a></li>
+          <li><a href="solution.html">Solution</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="poc.html">Proof of concept</a></li>
+          <li><a href="explorer.html" aria-current="page">Explorer</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="scan-hero" id="scan-top">
+      <div class="container">
+        <p class="eyebrow">Block explorer</p>
+        <h1 class="scan-brand">SiliconProof<span>Scan</span></h1>
+        <p class="lead">Look up any lot, transaction or company on the SiliconProof demo network.</p>
+        <form id="scan-search" class="scan-search" role="search" autocomplete="off">
+          <label class="sr-only" for="scan-q">Search by lot ID, tx hash or address</label>
+          <input id="scan-q" type="search" placeholder="Search by lot ID, tx hash or address" spellcheck="false" autocapitalize="off">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <p class="scan-examples" id="scan-examples"></p>
+      </div>
+    </section>
+
+    <section class="scan-body">
+      <div class="container">
+        <div id="scan-view" tabindex="-1">
+          <noscript><p>The explorer needs JavaScript to generate the simulated network.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="problem.html">Problem</a></li>
+        <li><a href="solution.html">Solution</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="poc.html">Proof of concept</a></li>
+        <li><a href="explorer.html">Explorer</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/chain.js"></script>
+</body>
+</html>
