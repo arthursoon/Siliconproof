@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SiliconProof — Test once. Verify at every transfer.</title>
-  <meta name="description" content="SiliconProof lets chip buyers check that a lot has valid accredited-lab evidence and an unbroken chain of custody, without re-testing it.">
+  <meta name="description" content="SiliconProof: test a chip lot once, then verify it at every transfer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -18,103 +19,160 @@
       <a class="brand" href="index.html" aria-label="SiliconProof home">
         <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="problem.html">Problem</a></li>
           <li><a href="solution.html">Solution</a></li>
           <li><a href="how-it-works.html">How it works</a></li>
-          <li><a href="poc.html">Proof of concept</a></li>
           <li><a href="explorer.html">Explorer</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="team.html">Team</a></li>
         </ul>
       </nav>
+      <button class="bell" type="button" aria-label="Alerts" aria-expanded="false" aria-controls="bell-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-count" hidden>0</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+    <div id="bell-panel" class="bell-panel" hidden>
+      <h2>Alerts <span class="demo-tag">Demo – simulated data</span></h2>
+      <ul></ul>
+      <button type="button" class="bell-clear">Clear alerts</button>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Chip lot traceability</p>
+          <h1 id="hero-h">Test once. <span class="highlight">Verify at every transfer.</span></h1>
+          <p class="lead">One <button type="button" class="term" data-term="accredited lab">accredited-lab</button> report, linked to a chip lot and every handover on a <button type="button" class="term" data-term="permissioned blockchain">permissioned blockchain</button>.</p>
+          <ul class="who" aria-label="Who it's for">
+            <li><a href="solution.html#plans">Distributors</a></li>
+            <li><a href="solution.html#plans">Buyers</a></li>
+            <li><a href="solution.html#plans">Labs</a></li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="how-it-works.html">How it works</a>
+            <a class="btn btn-ghost" href="pricing.html">Pricing</a>
+          </div>
+        </div>
+        <div class="hero-verify">
+          <h2 class="hero-verify-h">Verify a lot</h2>
+          <form class="verify-form" data-hero-verify role="search">
+            <label class="sr-only" for="hero-q">Lot ID</label>
+            <input id="hero-q" type="text" placeholder="LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+            <button class="btn btn-primary" type="submit">Verify</button>
+          </form>
+          <div class="chips" aria-label="Sample lots">
+            <button type="button" class="chip" data-hero-lot="LOT-A7">LOT-A7</button>
+            <button type="button" class="chip" data-hero-lot="LOT-A7-1">LOT-A7-1</button>
+            <button type="button" class="chip" data-hero-lot="LOT-B5">LOT-B5</button>
+            <button type="button" class="chip" data-hero-lot="LOT-C2">LOT-C2</button>
+          </div>
+          <div class="verify-result" id="hero-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" aria-labelledby="story-h" data-story>
+      <h2 id="story-h" class="sr-only">The story in five scenes</h2>
+      <div class="story-stage" data-step="5">
+        <div class="container story-inner">
+          <svg class="story-svg" viewBox="0 0 800 450" role="img" aria-labelledby="story-cap">
+            <defs>
+              <clipPath id="lens-clip"><circle cx="0" cy="0" r="66"/></clipPath>
+              <filter id="red-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+            <!-- Scene 1: memory stick -->
+            <g class="st-stick">
+              <rect x="130" y="150" width="540" height="130" rx="8" class="pcb"/>
+              <rect x="130" y="262" width="540" height="18" class="pcb-edge"/>
+              <g class="gold">
+                <rect x="150" y="266" width="8" height="12"/><rect x="166" y="266" width="8" height="12"/><rect x="182" y="266" width="8" height="12"/><rect x="198" y="266" width="8" height="12"/><rect x="214" y="266" width="8" height="12"/><rect x="230" y="266" width="8" height="12"/><rect x="246" y="266" width="8" height="12"/><rect x="262" y="266" width="8" height="12"/><rect x="278" y="266" width="8" height="12"/><rect x="294" y="266" width="8" height="12"/><rect x="310" y="266" width="8" height="12"/><rect x="326" y="266" width="8" height="12"/><rect x="342" y="266" width="8" height="12"/><rect x="358" y="266" width="8" height="12"/><rect x="374" y="266" width="8" height="12"/><rect x="390" y="266" width="8" height="12"/>
+                <rect x="418" y="266" width="8" height="12"/><rect x="434" y="266" width="8" height="12"/><rect x="450" y="266" width="8" height="12"/><rect x="466" y="266" width="8" height="12"/><rect x="482" y="266" width="8" height="12"/><rect x="498" y="266" width="8" height="12"/><rect x="514" y="266" width="8" height="12"/><rect x="530" y="266" width="8" height="12"/><rect x="546" y="266" width="8" height="12"/><rect x="562" y="266" width="8" height="12"/><rect x="578" y="266" width="8" height="12"/><rect x="594" y="266" width="8" height="12"/><rect x="610" y="266" width="8" height="12"/><rect x="626" y="266" width="8" height="12"/><rect x="642" y="266" width="8" height="12"/>
+              </g>
+            </g>
+            <!-- Chips on the stick; they later flow to the open market -->
+            <g class="st-chips">
+              <rect class="ic ic1" x="160" y="175" width="52" height="64" rx="4"/>
+              <rect class="ic ic2" x="224" y="175" width="52" height="64" rx="4"/>
+              <rect class="ic ic3 bad" x="288" y="175" width="52" height="64" rx="4"/>
+              <rect class="ic ic4" x="352" y="175" width="52" height="64" rx="4"/>
+              <rect class="ic ic5" x="460" y="175" width="52" height="64" rx="4"/>
+              <rect class="ic ic6 bad" x="524" y="175" width="52" height="64" rx="4"/>
+              <rect class="ic ic7" x="588" y="175" width="52" height="64" rx="4"/>
+            </g>
+            <!-- Scene 2: magnifier over chip 3 -->
+            <g class="st-lens">
+              <g transform="translate(314 207)">
+                <g clip-path="url(#lens-clip)">
+                  <rect x="-66" y="-66" width="132" height="132" class="lens-bg"/>
+                  <rect x="-44" y="-54" width="88" height="108" rx="6" class="lens-chip"/>
+                  <text x="0" y="-8" class="lens-text">NO DIE</text>
+                  <text x="0" y="14" class="lens-text small">plastic only</text>
+                </g>
+                <circle r="66" class="lens-ring"/>
+                <line x1="47" y1="47" x2="100" y2="100" class="lens-handle"/>
+              </g>
+            </g>
+            <!-- Scene 3-4: open market -->
+            <g class="st-market">
+              <rect x="560" y="320" width="200" height="90" rx="12" class="market-box"/>
+              <text x="660" y="308" class="market-label">OPEN MARKET</text>
+            </g>
+            <!-- Scene 5: SiliconProof -->
+            <g class="st-brand">
+              <rect x="330" y="120" width="140" height="140" rx="26" class="brand-outer"/>
+              <rect x="368" y="158" width="64" height="64" rx="10" class="brand-inner"/>
+              <text x="400" y="320" class="brand-word">Silicon<tspan class="brand-word-b">Proof</tspan></text>
+              <text x="400" y="362" class="brand-tag">Test once. Verify at every transfer.</text>
+            </g>
+          </svg>
+          <ol class="story-steps" aria-label="Scenes">
+            <li><button type="button" data-goto="1"><span>1</span> A memory stick arrives</button></li>
+            <li><button type="button" data-goto="2"><span>2</span> Look closer: plastic fakes</button></li>
+            <li><button type="button" data-goto="3"><span>3</span> Into the open market</button></li>
+            <li><button type="button" data-goto="4"><span>4</span> Some go bad</button></li>
+            <li><button type="button" data-goto="5"><span>5</span> SiliconProof</button></li>
+          </ol>
+          <p class="story-cap" id="story-cap" aria-live="polite">SiliconProof. Test once. Verify at every transfer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="stats-h">
       <div class="container">
-        <p class="eyebrow">Chip traceability on a permissioned blockchain</p>
-        <h1>Test once. <span class="highlight">Verify at every transfer.</span></h1>
-        <p class="lead">SiliconProof links one accredited-lab test report to a chip lot and records every handover, so the next buyer can check the lot's evidence and chain of custody instead of paying to re-test it.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="how-it-works.html">How it works</a>
-          <a class="btn btn-ghost" href="pricing.html">Pricing</a>
+        <div class="section-head">
+          <h2 id="stats-h">The demo network right now</h2>
+          <p class="muted">Live numbers from our simulated network. <span class="demo-tag">Demo – simulated data</span></p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card stat"><div class="stat-value" data-home-stat="lots">0</div><p class="stat-label">lots registered</p></div>
+          <div class="card stat"><div class="stat-value is-green" data-home-stat="verified">0</div><p class="stat-label">lots verified</p></div>
+          <div class="card stat"><div class="stat-value" data-home-stat="tx24">0</div><p class="stat-label">transactions in 24 hours</p></div>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="live-heading">
       <div class="container">
-        <p class="eyebrow">Live demo network</p>
-        <h2 id="live-heading">Watch lots change hands</h2>
-        <p class="muted">Each glowing token is a lot moving between companies on our simulated network. Green lots are verified, amber lots are flagged or waiting for a lab test, and red lots are blocked. Select a token to follow its lot in the explorer.</p>
+        <div class="section-head">
+          <h2 id="live-heading">Watch lots change hands</h2>
+          <p class="muted">Each glowing token is a lot on the move. Tap one to follow it in the <a href="explorer.html">Explorer</a>.</p>
+        </div>
         <div class="journey-home" data-journey="explorer.html">
           <p class="muted">Loading the demo network&hellip;</p>
         </div>
-        <p class="source">Demo network: simulated data, fictional companies. <a href="explorer.html">Open the SiliconProofScan explorer</a></p>
       </div>
     </section>
 
-    <section aria-labelledby="who-heading">
+    <section aria-labelledby="video-h">
       <div class="container">
-        <h2 id="who-heading">Who it's for</h2>
-        <div class="grid grid-3">
-          <div class="card">
-            <h3>Independent distributors</h3>
-            <p class="muted">Sell lots with their lab evidence and custody record attached, and win buyers' trust faster.</p>
-          </div>
-          <div class="card">
-            <h3>Buyers and manufacturers</h3>
-            <p class="muted">Check a lot's history in seconds before accepting it, and skip repeat tests on lots that already pass.</p>
-          </div>
-          <div class="card">
-            <h3>Accredited test labs</h3>
-            <p class="muted">Publish a tamper-evident fingerprint of each report and earn a share of every check that uses it.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="video-heading">
-      <div class="container">
-        <h2 id="video-heading">See it in 60 seconds</h2>
-        <!-- TODO: replace this placeholder with the opening video.
-             Under 10 MB: <video controls preload="metadata" src="assets/video/opening.mp4" poster="assets/img/video-poster.png"></video>
-             Longer: an unlisted YouTube embed via the privacy-enhanced domain, e.g.
-             <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="SiliconProof opening video" allowfullscreen></iframe> -->
-        <div class="video-frame">
-          <div class="placeholder" style="height:100%">
-            <strong>Video coming soon</strong>
-            <span>SiliconProof opening video</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="stats-heading">
-      <div class="container">
-        <h2 id="stats-heading">Why it matters</h2>
-        <div class="grid grid-3">
-          <div class="card stat">
-            <div class="stat-value">US$800–2,000</div>
-            <p class="stat-label">spent re-testing the same lot, each time it changes hands</p>
-            <p class="source">Source: <!-- TODO: confirm source for re-test cost -->to be confirmed</p>
-          </div>
-          <div class="card stat">
-            <div class="stat-value">1 test</div>
-            <p class="stat-label">one accredited-lab report, reused at every handover</p>
-            <p class="source">SiliconProof model</p>
-          </div>
-          <div class="card stat">
-            <div class="stat-value">1 chip</div>
-            <p class="stat-label">lots can be split down to a single chip and keep their history</p>
-            <p class="source">SiliconProof model</p>
-          </div>
-        </div>
+        <h2 id="video-h">Opening video</h2>
+        <!-- TODO: add the opening video. Under 10 MB: <video controls preload="metadata" src="assets/video/opening.mp4"></video>.
+             Longer: an unlisted YouTube embed via https://www.youtube-nocookie.com/embed/VIDEO_ID -->
+        <div class="video-frame"><div class="placeholder"><strong>Video coming soon</strong><span>SiliconProof opening video</span></div></div>
       </div>
     </section>
   </main>
@@ -126,7 +184,6 @@
         <li><a href="problem.html">Problem</a></li>
         <li><a href="solution.html">Solution</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
-        <li><a href="poc.html">Proof of concept</a></li>
         <li><a href="explorer.html">Explorer</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="team.html">Team</a></li>
@@ -135,8 +192,31 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <button class="verify-fab" type="button" data-verify=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Verify a lot</button>
+  <dialog id="verify-dialog" class="verify-dialog" aria-labelledby="verify-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="verify-title">Verify a lot</h2>
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form class="verify-form" role="search">
+        <label class="sr-only" for="verify-q">Lot ID</label>
+        <input id="verify-q" type="text" placeholder="Lot ID, e.g. LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+        <button class="btn btn-primary" type="submit">Verify</button>
+      </form>
+      <div class="chips" aria-label="Sample lots">
+        <button type="button" class="chip" data-lot="LOT-A7">LOT-A7</button>
+        <button type="button" class="chip" data-lot="LOT-A7-1">LOT-A7-1</button>
+        <button type="button" class="chip" data-lot="LOT-B5">LOT-B5</button>
+        <button type="button" class="chip" data-lot="LOT-C2">LOT-C2</button>
+      </div>
+      <div class="verify-result" aria-live="polite"></div>
+    </div>
+  </dialog>
+
   <script src="js/chain.js"></script>
+  <script src="js/main.js"></script>
   <script src="js/journey.js"></script>
+  <script src="js/demos.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
   var view = document.getElementById("scan-view");
   if (!view || !window.SPChain) return;
   var C = window.SPChain;
+  var UI = window.SPUI || null;   // shared helpers from js/main.js
   C.boot();
   var form = document.getElementById("scan-search");
   var input = document.getElementById("scan-q");
@@ -111,6 +112,97 @@
       "</div>";
     var box = document.getElementById("journey-box");
     if (box && window.SPJourney) journey = window.SPJourney.mount(box, { linkPrefix: "" });
+    view.insertAdjacentHTML("beforeend", attackSection() + sepoliaSection());
+    wireAttacks();
+    if (UI) {
+      var s = C.stats();
+      [["st-head", s.head], ["st-lots", s.lots], ["st-verified", s.verified], ["st-flagged", s.flagged], ["st-tx24", s.tx24]].forEach(function (p) {
+        UI.countUp(document.getElementById(p[0]), p[1], { duration: 900 });
+      });
+    }
+    Array.prototype.forEach.call(view.querySelectorAll("img[data-placeholder]"), function (img) {
+      if (img.complete && img.naturalWidth === 0) placeholder(img);
+      else img.addEventListener("error", function () { placeholder(img); });
+    });
+  }
+  function placeholder(img) {
+    var box = document.createElement("div");
+    box.className = "placeholder";
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", img.alt + " (image coming soon)");
+    box.innerHTML = "<strong>Image coming soon</strong><span></span><code></code>";
+    box.querySelector("span").textContent = img.alt;
+    box.querySelector("code").textContent = img.getAttribute("src");
+    img.replaceWith(box);
+  }
+
+  // ---- Attack simulator ----------------------------------------------------------
+  var ATTACKS = [
+    { key: "steal", label: "Sell without owning it", lot: "LOT-A7", who: "kowloon",
+      story: "Kowloon Parts Trading tries to sell LOT-A7. It belongs to Seoul Semi Brokers." },
+    { key: "scrap", label: "Resell scrapped chips", lot: "LOT-C2", who: "seoulsemi",
+      story: "Seoul Semi Brokers tries to resell LOT-C2, which it scrapped." },
+    { key: "seal", label: "Break the seal", lot: "LOT-A7-2", who: "kanto", seal: "SEAL-000000",
+      story: "LOT-A7-2 arrives with a different seal number." },
+    { key: "split", label: "Split off 1 chip", lot: "LOT-A7", who: "seoulsemi", split: 1,
+      story: "Seoul Semi Brokers splits 1 chip off LOT-A7." }
+  ];
+  function attackSection() {
+    return '<section class="attack" id="attack" aria-labelledby="attack-h">' +
+      '<div class="scan-map-head"><h2 id="attack-h">Attack simulator</h2><p class="scan-note">Try to break the rules. The smart contract checks every move. ' + UI_demoTag() + "</p></div>" +
+      '<div class="attack-btns">' + ATTACKS.map(function (a) {
+        return '<button type="button" class="attack-btn" data-attack="' + a.key + '">' + esc(a.label) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="attack-run" data-attack-run aria-live="polite"><p class="muted">Pick an attack.</p></div></section>';
+  }
+  var STAMP = { REJECTED: "bad", BLOCKED: "bad", FLAGGED: "warn", OK: "ok" };
+  function wireAttacks() {
+    var run = view.querySelector("[data-attack-run]");
+    var timers = [];
+    Array.prototype.forEach.call(view.querySelectorAll("[data-attack]"), function (b) {
+      b.addEventListener("click", function () {
+        timers.forEach(clearTimeout); timers = [];
+        Array.prototype.forEach.call(view.querySelectorAll("[data-attack]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var a = ATTACKS.filter(function (x) { return x.key === b.getAttribute("data-attack"); })[0];
+        var who = C.COMPANIES[a.who];
+        var lot = C.lots[a.lot];
+        var res = C.evaluate(a.split ? { type: "split", lotId: a.lot, from: who.addr, qty: a.split }
+          : { type: "transfer", lotId: a.lot, from: who.addr, seal: a.seal || null });
+        var call = a.split ? 'splitLot("' + a.lot + '", [' + a.split + "])"
+          : 'transferLot("' + a.lot + '", to, ' + lot.qty + ', "' + (a.seal || lot.seal) + '")';
+        run.innerHTML = '<p class="attack-story">' + esc(a.story) + '</p><code class="attack-call">' + esc(call) + "</code>" +
+          '<ol class="attack-checks">' + res.checks.map(function (c) {
+            return '<li class="pending" data-pass="' + c.pass + '">' + esc(c.label) + "</li>";
+          }).join("") + "</ol>" +
+          '<div class="attack-result" hidden><span class="stamp ' + STAMP[res.outcome] + '">' + res.outcome + "</span>" +
+          '<p class="attack-msg">' + (res.ok ? "Accepted: creates " + lotLink(a.lot + "-" + (lot.children.length + 1)) + " (1 chip). Preview only." : "Reverted: " + esc(res.reason)) + "</p></div>";
+        var items = run.querySelectorAll(".attack-checks li");
+        var step = UI && UI.reducedMotion() ? 0 : 300;
+        Array.prototype.forEach.call(items, function (li, i) {
+          timers.push(setTimeout(function () {
+            li.className = li.getAttribute("data-pass") === "true" ? "pass" : "fail";
+          }, step * (i + 1)));
+        });
+        timers.push(setTimeout(function () { run.querySelector(".attack-result").hidden = false; }, step * (items.length + 1)));
+      });
+    });
+  }
+
+  function sepoliaSection() {
+    return '<section class="sepolia" id="sepolia" aria-labelledby="sep-h">' +
+      '<div class="scan-map-head"><h2 id="sep-h">Tested on Sepolia</h2><p class="scan-note">Our proof of concept runs the same rules on a public Ethereum test network.</p></div>' +
+      '<div class="sepolia-grid"><figure>' +
+      '<img src="assets/img/poc-flow.png" data-placeholder width="1600" height="900" loading="lazy" alt="The ten-step proof-of-concept flow, from registering a lot and recording the lab report hash through transfers, splits and a buyer check">' +
+      "<figcaption>The 10-step proof-of-concept flow.</figcaption></figure>" +
+      '<div class="scan-card sepolia-card"><dl class="scan-dl">' +
+      // TODO: replace with the deployed contract address and Etherscan links.
+      row("Contract", '<span class="mono scan-break">0x0000000000000000000000000000000000000000</span> <span class="badge badge-flagged">TODO</span>') +
+      row("Etherscan", '<span class="muted">Link added after deployment</span> <span class="badge badge-flagged">TODO</span>') +
+      "</dl>" +
+      '<details class="api-diagram"><summary>Etherscan screenshots</summary><div class="sepolia-shots">' +
+      '<img src="assets/img/etherscan-contract.png" data-placeholder width="1600" height="1000" loading="lazy" alt="Etherscan screenshot of the SiliconProof contract page">' +
+      '<img src="assets/img/etherscan-transaction.png" data-placeholder width="1600" height="1000" loading="lazy" alt="Etherscan screenshot of a lot transfer transaction">' +
+      "</div></details></div></div></section>";
   }
 
   function homeAddBlocks(fresh) {
@@ -148,9 +240,9 @@
         return t.ok ? "Transferred " + addrLink(t.from) + " → " + addrLink(t.to)
           : 'Transfer rejected (' + addrLink(t.from) + " → " + addrLink(t.to) + '): <span class="bad">' + esc(t.reason) + "</span>";
       case "Split":
-        return "Split by " + addrLink(t.from) + " into " + t.children.map(function (c) {
-          return lotLink(c) + " (" + num(C.lots[c].qty) + ")";
-        }).join(", ");
+        return "Split off " + t.children.map(function (c) {
+          return lotLink(c) + " (" + num(C.lots[c].regQty) + ")";
+        }).join(", ") + " by " + addrLink(t.from);
       case "Scrap":
         return "Scrapped by " + addrLink(t.from) + " · " + esc(a.reason);
       case "Flag":
@@ -164,11 +256,54 @@
     "Flagged": "Something didn't match at a handover or the lab is reviewing its report. A fresh accredited-lab re-test is needed before the lot can be transferred.",
     "Blocked": "The lab test failed. The contract will not accept transfers of this lot.",
     "Scrapped": "The owner scrapped this lot. The contract rejects any attempt to resell it.",
-    "Split": "This lot was split into smaller lots. Each child lot carries this lot's history.",
     "Awaiting test": "Registered by the seller. Waiting for an accredited lab to attest a test report."
   };
 
-  function renderLot(id) {
+  // ---- Fine-grained sharing: who sees what on a lot page --------------------------
+  var VIEWS = [["public", "Public"], ["buyer", "Buyer"], ["approved", "Approved buyer"], ["owner", "Owner"], ["lab", "Lab"]];
+  var RANK = { "public": 0, buyer: 1, approved: 2, owner: 3, lab: 3 };
+  var NEED = { status: 0, custody: 1, report: 2, all: 3 };
+  var viewAs = "buyer";
+  var access = {};          // lot id -> "pending" | "approved"
+  var demoFlagged = {};     // family root id -> true while the alert demo is shown
+  function can(level) { return RANK[viewAs] >= NEED[level]; }
+  function locked(who) { return '<span class="lock-chip"><span aria-hidden="true">🔒</span> ' + who + "</span>"; }
+  function gated(level, html) {
+    if (can(level)) return html;
+    return locked(level === "custody" ? "Buyers and above" : level === "report" ? "Approved buyers, owner and lab" : "Owner and lab only");
+  }
+
+  function accessSection(lot) {
+    var report = C.labReport(lot);
+    var buttons = VIEWS.map(function (v) {
+      return '<button type="button" class="seg-btn" data-view="' + v[0] + '" aria-pressed="' + (viewAs === v[0]) + '">' + v[1] + "</button>";
+    }).join("");
+    var box;
+    if (!report) {
+      box = '<p class="muted">No lab report yet: this lot is waiting for its test.</p>';
+    } else if (can("report")) {
+      box = '<div class="report-box is-open' + (access[lot.id] === "just" ? " just-opened" : "") + '"><div class="report-head"><strong>Full lab report</strong> <span class="badge badge-verified">Access granted</span></div>' +
+        '<pre class="report-text">' + esc(report) + "</pre></div>";
+      if (access[lot.id] === "just") access[lot.id] = "approved";
+    } else {
+      // The text is replaced, not just blurred, so nothing leaks to copy or screen readers.
+      var fake = report.split("\n").map(function (l) { return l.replace(/[^\s]/g, "█"); }).join("\n");
+      var owner = nameOf(lot.owner);
+      var action = viewAs === "public" ? '<p class="report-lock-note">Sign in as a buyer to request access.</p>'
+        : access[lot.id] === "pending" ? '<p class="report-lock-note" role="status"><span class="spinner" aria-hidden="true"></span> Request sent. Waiting for ' + esc(owner) + " to approve…</p>"
+        : '<button type="button" class="btn btn-primary btn-small" data-request-access>Request access</button>';
+      box = '<div class="report-box is-locked"><div class="report-head"><strong>Full lab report</strong> ' + locked("Access-controlled") + "</div>" +
+        '<pre class="report-text" aria-hidden="true">' + fake + "</pre>" +
+        '<div class="report-lock"><span class="report-lock-icon" aria-hidden="true">🔒</span>' + action + "</div></div>";
+    }
+    return '<section class="access-panel" id="lot-access" aria-labelledby="access-h">' +
+      '<div class="access-head"><h3 id="access-h">View as</h3><div class="seg" role="group" aria-label="View this lot as">' + buttons + "</div></div>" +
+      '<p class="scan-note">On-chain: status and hash. Off-chain and access-controlled: the full lab report.</p>' +
+      box + "</section>";
+  }
+
+  function renderLot(id, opts) {
+    opts = opts || {};
     var lot = C.lots[id];
     if (!lot) return renderNotFound(id);
     document.title = lot.id + " — SiliconProofScan";
@@ -184,37 +319,147 @@
 
     view.innerHTML = backLink() +
       '<h2 class="scan-title">Lot <span class="mono">' + esc(lot.id) + "</span> " + statusBadge(lot.status) + "</h2>" +
+      accessSection(lot) +
       '<div class="scan-card"><dl class="scan-dl">' +
       row("Status", statusBadge(lot.status) + '<p class="scan-note">' + STATUS_NOTE[lot.status] + "</p>" +
         (lot.flagReason && lot.status === "Flagged" ? '<p class="scan-note warn">Reason: ' + esc(lot.flagReason) + "</p>" : "")) +
-      row("Part", '<span class="mono">' + esc(lot.partNo) + "</span> · " + esc(lot.desc)) +
-      row("Date code", '<span class="mono">' + esc(lot.dateCode) + "</span>") +
-      row("Quantity", num(lot.qty) + (lot.qty === 1 ? " chip" : " pcs")) +
-      row("Seal", '<span class="mono">' + esc(lot.seal) + "</span>") +
-      row("Owner", addrLink(lot.owner, true)) +
-      row("Registered by", addrLink(lot.registrant)) +
-      row("Lab", lot.lab ? addrLink(lot.lab) : '<span class="muted">Not tested yet</span>') +
-      row("Report hash", lot.report
-        ? '<span class="mono scan-break">' + lot.report + "</span> " + copyBtn(lot.report) +
-          '<p class="scan-note">SHA-256 hash of the lab report. The report itself stays private; anyone holding a copy can hash it and compare.</p>'
-        : '<span class="muted">—</span>') +
-      (lot.parent ? row("Split from", lotLink(lot.parent)) : "") +
-      (lot.children.length ? row("Split into", lot.children.map(lotLink).join(", ")) : "") +
+      row("Part", gated("custody", '<span class="mono">' + esc(lot.partNo) + "</span> · " + esc(lot.desc))) +
+      row("Quantity", gated("custody", qtyText(lot.qty) + (lot.regQty !== lot.qty ? ' <span class="muted">(' + qtyText(lot.regQty) + " registered)</span>" : ""))) +
+      row("Owner", gated("custody", addrLink(lot.owner, true))) +
+      row("Lab", gated("custody", lot.lab ? addrLink(lot.lab) : '<span class="muted">Not tested yet</span>')) +
+      row('Report <button type="button" class="term" data-term="hash">hash</button>', gated("custody", lot.report
+        ? '<span class="mono scan-break">' + lot.report + "</span> " + copyBtn(lot.report)
+        : '<span class="muted">—</span>')) +
+      row("Seal", gated("all", '<span class="mono">' + esc(lot.seal) + "</span>")) +
+      row("Date code", gated("all", '<span class="mono">' + esc(lot.dateCode) + "</span>")) +
+      (lot.parent ? row("Parent lot", gated("custody", lotLink(lot.parent))) : "") +
+      (lot.children.length ? row('<button type="button" class="term" data-term="sub-lot">Sub-lots</button>', gated("custody", lot.children.map(lotLink).join(", "))) : "") +
       "</dl></div>" +
-      familySection(lot) +
-      '<h3 class="scan-h3">Custody timeline</h3>' +
-      '<ol class="scan-timeline">' + timeline + "</ol>";
-    wireTrySplit(lot);
+      (can("custody") ? familySection(lot) +
+        '<h3 class="scan-h3">Custody timeline</h3><ol class="scan-timeline">' + timeline + "</ol>"
+        : '<div class="scan-card locked-block">' + locked("Buyers and above") + '<p class="muted">Custody history and the lot family are visible to buyers.</p></div>');
+    wireAccess(lot);
+    if (can("custody")) { wireTrySplit(lot); wireAlerts(lot); }
   }
+
+  function wireAccess(lot) {
+    Array.prototype.forEach.call(view.querySelectorAll("[data-view]"), function (b) {
+      b.addEventListener("click", function () {
+        viewAs = b.getAttribute("data-view");
+        rerenderLot(lot, "lot-access");
+      });
+    });
+    var req = view.querySelector("[data-request-access]");
+    if (req) req.addEventListener("click", function () {
+      access[lot.id] = "pending";
+      rerenderLot(lot, "lot-access");
+      setTimeout(function () {
+        if (access[lot.id] !== "pending") return;
+        access[lot.id] = "just";
+        viewAs = "approved";
+        if (current.name === "lot" && current.arg.split("/")[0].toUpperCase() === lot.id) rerenderLot(lot, "lot-access");
+      }, UI && UI.reducedMotion() ? 300 : 1600);
+    });
+  }
+  function rerenderLot(lot, keepId) {
+    var anchor = document.getElementById(keepId);
+    var before = anchor ? anchor.getBoundingClientRect().top : null;
+    renderLot(lot.id);
+    var after = document.getElementById(keepId);
+    if (before !== null && after) window.scrollBy(0, after.getBoundingClientRect().top - before);
+    var focusBtn = view.querySelector('[data-view="' + viewAs + '"]');
+    if (focusBtn && keepId === "lot-access") focusBtn.focus({ preventScroll: true });
+  }
+
+  // ---- Instant alerts: the lab flags a lot, every sub-lot holder is told ------------
+  // A family counts as flagged while this demo's alerts for it are in the inbox.
+  function isFlagged(root) {
+    if (demoFlagged[root.id]) return true;
+    if (!UI) return false;
+    var ids = {};
+    C.familyMembers(root).forEach(function (m) { ids[m.id] = true; });
+    return UI.loadAlerts().some(function (a) { return ids[a.lot]; });
+  }
+  function alertSection(lot) {
+    var root = C.familyRoot(lot);
+    var on = isFlagged(root);
+    return '<div class="alert-demo" id="lot-alerts">' +
+      '<div class="alert-demo-head"><button type="button" class="btn btn-small alert-btn" data-flag-family' + (on ? " disabled" : "") + '>Lab flags ' + esc(root.id) + "</button>" +
+      (on ? '<button type="button" class="btn btn-ghost btn-small" data-flag-reset>Reset demo</button>' : "") +
+      UI_demoTag() + "</div>" +
+      '<p class="scan-note">The smart contract records the flag; our API alerts every holder of affected sub-lots instantly.</p>' +
+      '<h4 class="alert-inbox-h">Alert inbox</h4><ol class="alert-inbox" data-inbox aria-live="polite"></ol></div>';
+  }
+  function UI_demoTag() { return UI ? UI.demoTag() : ""; }
+  function renderInbox(lot) {
+    var box = view.querySelector("[data-inbox]");
+    if (!box || !UI) return;
+    var ids = {};
+    C.familyMembers(lot).forEach(function (m) { ids[m.id] = true; });
+    var list = UI.loadAlerts().filter(function (a) { return ids[a.lot]; }).reverse();
+    box.innerHTML = list.length ? list.map(function (a) {
+      return '<li><strong class="mono">' + esc(a.lot) + "</strong> " + esc(a.text) + '<span class="alert-meta">' + esc(a.company) + " · " + ago(a.time) + "</span></li>";
+    }).join("") : '<li class="muted">No alerts for this family yet.</li>';
+  }
+  function markFlagged(root, animate) {
+    var members = C.familyMembers(root);
+    function depth(l) { var d = 0; while (l.parent) { l = C.lots[l.parent]; d++; } return d; }
+    members.forEach(function (m) {
+      var li = view.querySelector('.ft-item[data-lot="' + m.id + '"]');
+      if (!li) return;
+      var card = li.querySelector(".ft-card");
+      var apply = function () {
+        card.classList.add("alerted");
+        var badge = card.querySelector(".badge");
+        if (badge) { badge.className = "badge badge-flagged"; badge.textContent = "Flagged"; }
+      };
+      if (animate) setTimeout(apply, depth(m) * 380); else apply();
+    });
+  }
+  function wireAlerts(lot) {
+    var root = C.familyRoot(lot);
+    var flagBtn = view.querySelector("[data-flag-family]");
+    var resetBtn = view.querySelector("[data-flag-reset]");
+    renderInbox(lot);
+    if (isFlagged(root)) markFlagged(root, false);
+    if (flagBtn) flagBtn.addEventListener("click", function () {
+      demoFlagged[root.id] = true;
+      flagBtn.disabled = true;
+      Array.prototype.forEach.call(view.querySelectorAll(".ft-branch"), function (det) { det.open = true; });
+      var members = C.familyMembers(root);
+      var animate = !(UI && UI.reducedMotion());
+      markFlagged(root, animate);
+      var maxDepth = members.reduce(function (a, m) { return Math.max(a, m.id.split("-").length - 2); }, 0);
+      setTimeout(function () {
+        if (UI) UI.addAlerts(members.map(function (m) {
+          return { lot: m.id, text: "flagged – re-test required", company: nameOf(m.owner), href: "explorer.html#lot/" + m.id };
+        }));
+        rerenderLot(lot, "lot-alerts");
+      }, animate ? maxDepth * 380 + 500 : 0);
+    });
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      delete demoFlagged[root.id];
+      if (UI) UI.clearAlerts();
+      rerenderLot(lot, "lot-alerts");
+    });
+  }
+  document.addEventListener("sp-alerts", function () {
+    if (current.name === "lot") { var l = C.lots[current.arg.split("/")[0].toUpperCase()]; if (l) renderInbox(l); }
+  });
+
 
   // ---- Lot family tree and "Try a split" -------------------------------------
   function qtyText(q) { return num(q) + (q === 1 ? " chip" : " pcs"); }
-  function sumLine(qtys, total, label) {
-    var sum = qtys.reduce(function (a, b) { return a + b; }, 0);
+  // "999 kept + 1 + 400 = 1,400 registered ✓ adds up"
+  function sumLine(kept, carved, total, label) {
+    var sum = kept + carved.reduce(function (a, b) { return a + b; }, 0);
     var ok = sum === total;
-    return '<span class="ft-sum-label">' + label + '</span> <span class="mono">' + qtys.map(num).join(" + ") +
-      (ok ? " = " : " \u2260 ") + num(total) + '</span> <span class="ft-check ' + (ok ? "ok" : "bad") + '">' +
-      (ok ? "\u2713 adds up" : "\u2715 does not add up") + "</span>";
+    return '<span class="ft-sum-label">' + label + '</span> <span class="mono">' + num(kept) + " kept" +
+      carved.map(function (q) { return " + " + num(q); }).join("") +
+      (ok ? " = " : " \u2260 ") + num(total) + " registered</span> " + check(ok);
+  }
+  function check(ok) {
+    return '<span class="ft-check ' + (ok ? "ok" : "bad") + '">' + (ok ? "\u2713 adds up" : "\u2715 does not add up") + "</span>";
   }
   function famNode(l, currentId, open) {
     var isCur = l.id === currentId;
@@ -223,9 +468,9 @@
       '<div class="ft-id">' + (isCur ? '<span class="mono">' + esc(l.id) + '</span> <span class="ft-here">this lot</span>' : lotLink(l.id)) + "</div>" +
       '<div class="ft-meta"><span>' + qtyText(l.qty) + '</span><span class="mono">' + esc(l.seal) + "</span>" + statusBadge(l.status) + "</div></div>";
     if (l.children.length) {
-      var qtys = l.children.map(function (c) { return C.lots[c].qty; });
+      var ss = C.splitSum(l);
       html += '<details class="ft-branch"' + (open[l.id] ? " open" : "") + "><summary>" +
-        sumLine(qtys, l.qty, "Split into " + l.children.length + " sub-lots:") + "</summary>" +
+        sumLine(ss.kept, ss.carved, ss.total, l.children.length + (l.children.length === 1 ? " sub-lot:" : " sub-lots:")) + "</summary>" +
         '<ul class="ft">' + l.children.map(function (c) { return famNode(C.lots[c], currentId, open); }).join("") + "</ul></details>";
     }
     return html + '<ul class="ft ft-preview" hidden></ul></li>';
@@ -233,11 +478,10 @@
   function familySection(lot) {
     var root = C.familyRoot(lot);
     var members = C.familyMembers(lot);
-    var leaves = members.filter(function (m) { return !m.children.length; });
-    var leafSum = leaves.reduce(function (a, m) { return a + m.qty; }, 0);
+    var held = members.reduce(function (a, m) { return a + m.qty; }, 0);
     var open = {};
     for (var l = lot; l; l = l.parent ? C.lots[l.parent] : null) open[l.id] = true;
-    var ok = leafSum === root.qty;
+    var ok = held === root.regQty;
     var options = members.map(function (m) {
       return '<option value="' + esc(m.id) + '"' + (m.id === lot.id ? " selected" : "") + ">" +
         esc(m.id) + " \u00b7 " + qtyText(m.qty) + " \u00b7 " + esc(m.status) + "</option>";
@@ -245,11 +489,11 @@
     var startQty = lot.qty > 1 ? Math.floor(lot.qty / 2) : 1;
     return '<h3 class="scan-h3">Lot family</h3>' +
       '<div class="scan-card ft-wrap">' +
-      '<p class="ft-summary">' + (members.length === 1 ? "This lot has not been split." :
-        num(members.length) + " lots descend from " + (root.id === lot.id ? "this lot" : lotLink(root.id)) + ". ") +
-      (members.length > 1 ? "The " + num(leaves.length) + " lots at the ends of the branches hold " + num(leafSum) + " of " + qtyText(root.qty) + ' <span class="ft-check ' + (ok ? "ok" : "bad") + '">' +
-        (ok ? "\u2713 adds up" : "\u2715 does not add up") + "</span>" : "") + "</p>" +
+      '<p class="ft-summary">' + (members.length === 1 ? "No sub-lots yet." :
+        num(members.length) + " lots in this family hold " + num(held) + " of the " + qtyText(root.regQty) + " registered as " +
+        (root.id === lot.id ? "this lot" : lotLink(root.id)) + ". " + check(ok)) + "</p>" +
       '<ul class="ft ft-root">' + famNode(root, lot.id, open) + "</ul>" +
+      alertSection(lot) +
       '<form class="ft-try" id="ft-try" novalidate>' +
       '<h4>Try a split</h4>' +
       '<p class="scan-note">Runs the contract\u2019s split checks in your browser. Preview only: nothing is written to the demo network.</p>' +
@@ -271,7 +515,7 @@
     var avail = document.getElementById("ft-avail");
     function showAvail() {
       var l = C.lots[sel.value];
-      avail.textContent = l.id + " holds " + qtyText(l.qty) + " (" + l.status + "). A valid split leaves at least 1 chip in each sub-lot.";
+      avail.textContent = l.id + " holds " + qtyText(l.qty) + " (" + l.status + "). A split must leave at least 1 chip in the lot.";
     }
     sel.addEventListener("change", showAvail);
     showAvail();
@@ -305,19 +549,19 @@
     var res = C.previewSplit(lotId, qty);
     if (res.ok) {
       var ul = li.querySelector(".ft-preview");
-      ul.innerHTML = '<li class="ft-sum">' + sumLine(res.quantities, lot.qty, "Preview split:") + "</li>" +
-        res.children.map(function (c, i) {
-          return '<li class="ft-item ft-new' + (animate ? " is-anim" : "") + '" style="--i:' + i + '">' +
-            '<div class="ft-card is-preview"><div class="ft-id"><span class="mono">' + esc(c.id) + '</span> <span class="badge badge-pending">Preview</span></div>' +
-            '<div class="ft-meta"><span>' + qtyText(c.qty) + '</span><span class="mono">' + esc(c.seal) + "</span>" + statusBadge(c.status) + "</div></div></li>";
-        }).join("");
+      var ss = C.splitSum(lot);
+      var c = res.child;
+      ul.innerHTML = '<li class="ft-sum">' + sumLine(res.keep, ss.carved.concat([c.qty]), ss.total, "After split:") + "</li>" +
+        '<li class="ft-item ft-new' + (animate ? " is-anim" : "") + '" style="--i:0">' +
+        '<div class="ft-card is-preview"><div class="ft-id"><span class="mono">' + esc(c.id) + '</span> <span class="badge badge-pending">Preview</span></div>' +
+        '<div class="ft-meta"><span>' + qtyText(c.qty) + '</span><span class="mono">' + esc(c.seal) + "</span>" + statusBadge(c.status) + "</div></div></li>";
       ul.hidden = false;
       if (animate) ul.classList.add("is-anim"); else ul.classList.remove("is-anim");
       card.classList.add("is-target");
       box.className = "ft-result is-ok";
       box.innerHTML = '<strong>Split accepted (preview).</strong> <code class="scan-break">' + esc(res.call) + "</code>" +
-        "<br>Creates " + res.children.map(function (c) { return '<span class="mono">' + esc(c.id) + "</span> (" + qtyText(c.qty) + ")"; }).join(" and ") +
-        ". Quantities add up to " + qtyText(lot.qty) + ".";
+        "<br>Creates " + '<span class="mono">' + esc(c.id) + "</span> (" + qtyText(c.qty) + "). " +
+        '<span class="mono">' + esc(lot.id) + "</span> keeps " + qtyText(res.keep) + ".";
     } else {
       void card.offsetWidth;   // restart the shake animation
       card.classList.add("is-rejected");
@@ -483,8 +727,8 @@
   // ---- Router --------------------------------------------------------------
   var current = { name: "home", arg: "" };
   var fromSearch = false;
-  function route() {
-    if (!fromSearch && input) input.value = "";
+  function route(refresh) {
+    if (!fromSearch && input && !refresh) input.value = "";
     fromSearch = false;
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
     var slash = h.indexOf("/");
@@ -493,15 +737,22 @@
     var wasHome = current.name === "home";
     if (journey) { journey.destroy(); journey = null; }
     current = { name: name || "home", arg: arg };
+    var parts = arg.split("/");
     switch (name) {
-      case "lot": renderLot(arg.toUpperCase()); break;
+      case "lot": renderLot(parts[0].toUpperCase()); break;
+      case "sepolia": current.name = "home"; renderHome(); break;
       case "tx": renderTx(arg); break;
       case "addr": renderAddr(arg); break;
       case "block": renderBlock(arg); break;
       case "search": renderNotFound(arg); break;
       default: current.name = "home"; renderHome();
     }
-    if (current.name !== "home" || !wasHome) {
+    if (refresh) return;
+    var target = name === "sepolia" ? "sepolia" : name === "lot" && parts[1] === "access" ? "lot-access" : name === "lot" && parts[1] === "alerts" ? "lot-alerts" : null;
+    if (target && document.getElementById(target)) {
+      document.getElementById(target).scrollIntoView({ block: "start", behavior: "instant" });
+      view.focus({ preventScroll: true });
+    } else if (current.name !== "home" || !wasHome) {
       var top = document.getElementById("scan-top");
       if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView();
       view.focus({ preventScroll: true });
@@ -518,7 +769,7 @@
     }
     if (c.name === "lot") {
       // Re-render when anything in this lot's family changes (the family tree shows them all).
-      var lot = C.lots[c.arg.toUpperCase()];
+      var lot = C.lots[c.arg.split("/")[0].toUpperCase()];
       if (!lot) return false;
       var root = C.familyRoot(lot).id;
       return fresh.some(function (b) {
@@ -533,7 +784,7 @@
     if (current.name === "home") homeAddBlocks(fresh);
     else if (touches(fresh)) {
       var y = window.scrollY;
-      route();
+      route(true);
       window.scrollTo(0, y);
     }
   });
@@ -567,19 +818,13 @@
   // Example searches that always exist.
   var ex = document.getElementById("scan-examples");
   if (ex) {
-    // Show off a top-level lot with a long custody history.
-    var exLot = "LOT-A7";
-    Object.keys(C.lots).forEach(function (id) {
-      var l = C.lots[id];
-      if (!l.parent && l.status !== "Blocked" && l.txs.length > C.lots[exLot].txs.length) exLot = id;
-    });
     var failed = C.latestTxs(400).filter(function (t) { return !t.ok; })[0] || C.latestTxs(1)[0];
-    ex.innerHTML = "Try: " + lotLink(exLot) + " · " +
+    ex.innerHTML = "Try: " + ["LOT-A7", "LOT-A7-1", "LOT-B5", "LOT-C2"].map(lotLink).join(" · ") + " · " +
       '<a href="#tx/' + failed.hash + '">a failed transaction</a> · ' +
       addrLink(Object.keys(C.entities).filter(function (a) { return C.entities[a].role === "seller"; })[0]);
   }
 
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", function () { route(); });
   route();
   C.start();
 })();

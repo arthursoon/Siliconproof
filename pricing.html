@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing — SiliconProof</title>
-  <meta name="description" content="SiliconProof pricing for verified sellers, buyers and accredited labs.">
+  <meta name="description" content="SiliconProof pricing and a savings calculator for sellers, buyers and labs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="pricing">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -18,77 +19,128 @@
       <a class="brand" href="index.html" aria-label="SiliconProof home">
         <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="problem.html">Problem</a></li>
           <li><a href="solution.html">Solution</a></li>
           <li><a href="how-it-works.html">How it works</a></li>
-          <li><a href="poc.html">Proof of concept</a></li>
           <li><a href="explorer.html">Explorer</a></li>
           <li><a href="pricing.html" aria-current="page">Pricing</a></li>
           <li><a href="team.html">Team</a></li>
         </ul>
       </nav>
+      <button class="bell" type="button" aria-label="Alerts" aria-expanded="false" aria-controls="bell-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-count" hidden>0</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+    <div id="bell-panel" class="bell-panel" hidden>
+      <h2>Alerts <span class="demo-tag">Demo – simulated data</span></h2>
+      <ul></ul>
+      <button type="button" class="bell-clear">Clear alerts</button>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" aria-labelledby="price-h">
       <div class="container">
         <p class="eyebrow">Pricing</p>
-        <h1>Pay for checks, not repeat tests.</h1>
-        <p class="lead">Sellers pay to list verified lots. Buyers check for free up to a limit. Labs join free and earn when their reports are used.</p>
+        <h1 id="price-h">Pay for checks, not repeat tests.</h1>
+        <p class="lead">Move the sliders to see who saves what.</p>
       </div>
     </section>
 
-    <section aria-labelledby="plans-heading">
+    <section aria-labelledby="calc-h">
       <div class="container">
-        <h2 id="plans-heading" class="sr-only">Plans</h2>
-        <div class="grid grid-3">
-          <div class="card price-card featured">
-            <h3>Verified Seller</h3>
-            <p class="price">US$499<small>/month</small></p>
-            <p class="muted">+ US$15 per lot registered</p>
-            <ul class="check-list">
-              <li>Verified seller badge</li>
-              <li>Register and transfer lots</li>
-              <li>Split lots down to one chip</li>
-              <li>Full custody history for your buyers</li>
-            </ul>
+        <div class="section-head">
+          <h2 id="calc-h">Savings calculator</h2>
+          <p class="muted">One lot, one lab test, then US$30 checks. <span class="demo-tag">Illustrative</span></p>
+        </div>
+        <div class="calc" data-calc>
+          <div class="calc-inputs">
+            <label class="calc-field">
+              <span>Lab test cost <output class="mono" data-out="cost">US$1,000</output></span>
+              <input type="range" min="800" max="2000" step="50" value="1000" data-in="cost" aria-describedby="cost-help">
+              <small id="cost-help" class="muted">Typical range US$800–2,000 per lot (source to be confirmed).</small>
+            </label>
+            <label class="calc-field">
+              <span>Later buyers of the same lot <output class="mono" data-out="buyers">5</output></span>
+              <input type="range" min="1" max="20" step="1" value="5" data-in="buyers">
+            </label>
           </div>
-          <div class="card price-card">
-            <h3>Buyers</h3>
-            <p class="price">Free<small> · 10 checks/month</small></p>
-            <p class="muted">Then US$30 per check, or unlimited checks for US$299/month</p>
-            <ul class="check-list">
-              <li>Check evidence and chain of custody</li>
-              <li>Match a report copy to its on-chain hash</li>
-              <li>API access for procurement systems</li>
-            </ul>
-          </div>
-          <div class="card price-card">
-            <h3>Accredited labs</h3>
-            <p class="price">Free<small> to join</small></p>
-            <p class="muted">Earn 20% of check fees that use your report</p>
-            <ul class="check-list">
-              <li>Publish tamper-evident report hashes</li>
-              <li>Keep full reports private</li>
-              <li>Recurring income from each report</li>
-            </ul>
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-bar-row">
+              <span class="calc-bar-label">Everyone re-tests</span>
+              <div class="calc-bar"><span class="calc-fill bad" data-bar="old"></span></div>
+              <span class="mono calc-val" data-res="old"></span>
+            </div>
+            <div class="calc-bar-row">
+              <span class="calc-bar-label">One test + checks</span>
+              <div class="calc-bar"><span class="calc-fill good" data-bar="new"></span></div>
+              <span class="mono calc-val" data-res="new"></span>
+            </div>
+            <div class="grid grid-3 calc-tiles">
+              <div class="calc-tile"><span class="calc-tile-k">Total saved</span><span class="mono calc-tile-v ok" data-res="saved"></span></div>
+              <div class="calc-tile"><span class="calc-tile-k">Each later buyer saves</span><span class="mono calc-tile-v ok" data-res="perBuyer"></span></div>
+              <div class="calc-tile"><span class="calc-tile-k">Lab earns (20% of checks)</span><span class="mono calc-tile-v" data-res="lab"></span></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="compare-heading">
+    <section aria-labelledby="plans-h">
       <div class="container">
-        <h2 id="compare-heading">Compared with re-testing</h2>
-        <div class="callout">
-          <p>A single check costs US$30. Re-testing a lot typically costs US$800–2,000. A buyer who checks instead of re-testing a lot that already has valid evidence could save most of that cost.</p>
+        <div class="section-head">
+          <h2 id="plans-h">Plans</h2>
+          <p class="muted">Tap a card to see what's included.</p>
         </div>
-        <p class="source" style="margin-top:.75rem">Illustrative comparison. Re-test cost source: <!-- TODO: confirm source -->to be confirmed.</p>
+        <div class="grid grid-3 flip-grid">
+          <div class="flip-card featured" data-flip>
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <h3>Verified Seller</h3>
+                <p class="price">US$499<small>/month</small></p>
+                <p class="muted">+ US$15 per lot</p>
+                <button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">What's included</button>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>Verified Seller</h3>
+                <ul class="gets"><li>Verified seller badge</li><li>Register, transfer and split lots</li><li>Inventory sync via <button type="button" class="term" data-term="API">API</button></li><li>Full history for your buyers</li></ul>
+                <button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-flip>
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <h3>Buyers</h3>
+                <p class="price">Free<small> · 10 checks/month</small></p>
+                <p class="muted">Then US$30 per check or US$299/month</p>
+                <button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">What's included</button>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>Buyers</h3>
+                <ul class="gets"><li>Evidence and custody check</li><li>Match a report to its <button type="button" class="term" data-term="hash">hash</button></li><li>Alerts on flagged lots</li><li>API for procurement</li></ul>
+                <button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-flip>
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <h3>Accredited labs</h3>
+                <p class="price">Free<small> to join</small></p>
+                <p class="muted">Earn 20% of check fees that use your report</p>
+                <button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">What's included</button>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>Accredited labs</h3>
+                <ul class="gets"><li>Publish report hashes</li><li>Full reports stay private</li><li>Approve who sees each report</li><li>Recurring income per report</li></ul>
+                <button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -100,7 +152,6 @@
         <li><a href="problem.html">Problem</a></li>
         <li><a href="solution.html">Solution</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
-        <li><a href="poc.html">Proof of concept</a></li>
         <li><a href="explorer.html">Explorer</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="team.html">Team</a></li>
@@ -109,6 +160,30 @@
     </div>
   </footer>
 
+  <button class="verify-fab" type="button" data-verify=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Verify a lot</button>
+  <dialog id="verify-dialog" class="verify-dialog" aria-labelledby="verify-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="verify-title">Verify a lot</h2>
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form class="verify-form" role="search">
+        <label class="sr-only" for="verify-q">Lot ID</label>
+        <input id="verify-q" type="text" placeholder="Lot ID, e.g. LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+        <button class="btn btn-primary" type="submit">Verify</button>
+      </form>
+      <div class="chips" aria-label="Sample lots">
+        <button type="button" class="chip" data-lot="LOT-A7">LOT-A7</button>
+        <button type="button" class="chip" data-lot="LOT-A7-1">LOT-A7-1</button>
+        <button type="button" class="chip" data-lot="LOT-B5">LOT-B5</button>
+        <button type="button" class="chip" data-lot="LOT-C2">LOT-C2</button>
+      </div>
+      <div class="verify-result" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <script src="js/chain.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/demos.js"></script>
 </body>
 </html>
