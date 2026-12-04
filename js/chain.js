@@ -1,8 +1,9 @@
-// The simulated SiliconProof demo network: the single source of data for the
-// explorer (js/explorer.js) and the chip journey map (js/journey.js).
-// Everything here is fake. The chain is generated in the browser from a fixed
-// seed, so the same history appears on every visit, then a new block is made
-// every 4 seconds. Nothing is sent anywhere. Call SPChain.boot() before use.
+// The simulated SiliconProof demo network: the single source of data for every
+// page (explorer, journey map, demos, the "Verify a lot" search).
+// Everything here is fake ("Demo – simulated data"). The chain is generated in
+// the browser from a fixed seed, so the same history appears on every visit,
+// then a new block is made every 4 seconds. Nothing is sent anywhere.
+// Call SPChain.boot() before reading data; SPChain.start() adds live blocks.
 (function () {
   "use strict";
 
@@ -10,6 +11,7 @@
   var DAY_BLOCKS = 86400000 / BLOCK_MS;      // 21,600 blocks in 24 hours
   var GENESIS_MS = Date.UTC(2026, 10, 1);    // demo network "launched" 1 Nov 2026
   var SEED = 20270127;                       // pitch day
+  var DEMO_LABEL = "Demo – simulated data";
 
   // Seeded random numbers (mulberry32) so the history is the same every time.
   function mulberry32(a) {
@@ -31,29 +33,23 @@
   }
   function newHash() { return "0x" + hex(64); }
 
-  // Fixed fake address for a name (FNV-1a hash, stretched to 20 bytes).
-  function addrFor(name) {
+  // Fixed fake hex string for any text (FNV-1a, stretched). Used for addresses
+  // and for demo-only hashes that must not disturb the chain's random sequence.
+  function hashText(text, nHex) {
     var out = "";
-    for (var r = 0; r < 5; r++) {
-      var h = 0x811c9dc5 ^ (r * 0x9e3779b1);
-      var s = name + "#" + r;
+    for (var r = 0; out.length < nHex; r++) {
+      var h = 0x811c9dc5 ^ Math.imul(r + 1, 0x9e3779b1);
+      var s = text + "#" + r;
       for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
       h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12;
       out += ("00000000" + (h >>> 0).toString(16)).slice(-8);
     }
-    return "0x" + out;
+    return out.slice(0, nHex);
   }
+  function addrFor(name) { return "0x" + hashText(name, 40); }
+  function demoHash(text) { return "0x" + hashText("demo:" + text, 64); }
 
-  // ---- Fictional participants -------------------------------------------
-  var ROLE_LABEL = {
-    seller: "Verified seller",
-    lab: "Accredited lab",
-    buyer: "Buyer",
-    contract: "Smart contract",
-    validator: "Validator node"
-  };
-
-  // Cities on the chip journey map (real coordinates; the map is stylised).
+  // ---- Cities on the chip journey map (real coordinates; the map is stylised) --
   var CITIES = {
     shenzhen: { name: "Shenzhen", lat: 22.54, lon: 114.06 },
     hongkong: { name: "Hong Kong", lat: 22.32, lon: 114.17 },
@@ -64,31 +60,37 @@
     tokyo: { name: "Tokyo", lat: 35.68, lon: 139.69 }
   };
 
-  function entity(name, role, city, place, about) {
-    return { name: name, role: role, city: city, place: place, about: about, addr: addrFor(name) };
+  // ---- Fictional participants -------------------------------------------
+  var ROLE_LABEL = {
+    seller: "Verified seller",
+    lab: "Accredited lab",
+    buyer: "Buyer",
+    contract: "Smart contract",
+    validator: "Validator node"
+  };
+  function entity(name, role, kind, city, place, about) {
+    return { name: name, role: role, kind: kind, city: city, place: place, about: about, addr: addrFor(name) };
   }
 
-  var SELLERS = [
-    entity("Orion Components, Shenzhen", "seller", "shenzhen", "Shenzhen, China", "Independent distributor of microcontrollers and memory."),
-    entity("Strait Electronics, Singapore", "seller", "singapore", "Singapore", "Independent distributor serving EMS customers across ASEAN."),
-    entity("Kowloon Parts Trading", "seller", "hongkong", "Hong Kong", "Broker specialising in hard-to-find and end-of-life parts."),
-    entity("Han River Components, Seoul", "seller", "seoul", "Seoul, South Korea", "Distributor of memory and power components.")
-  ];
-  var LABS = [
-    entity("AsiaTest Labs, Penang", "lab", "penang", "Penang, Malaysia", "Accredited counterfeit-detection and reliability test lab."),
-    entity("Formosa Reliability Lab, Taipei", "lab", "taipei", "Taipei, Taiwan", "Accredited component test and failure-analysis lab.")
-  ];
-  var BUYERS = [
-    entity("Larkspur EMS, Penang", "buyer", "penang", "Penang, Malaysia", "Contract electronics manufacturer."),
-    entity("Tanjong Automotive Systems, Singapore", "buyer", "singapore", "Singapore", "Maker of automotive control modules."),
-    entity("Kanto Line Controls, Tokyo", "buyer", "tokyo", "Tokyo, Japan", "Maker of industrial control boards.")
-  ];
-  var CONTRACT = entity("SiliconProof Registry", "contract", null, "Demo network",
+  var ORION = entity("Orion Components, Shenzhen", "seller", "Distributor", "shenzhen", "Shenzhen, China", "Independent distributor of microcontrollers and memory.");
+  var STRAIT = entity("Strait Electronics, Singapore", "seller", "Distributor", "singapore", "Singapore", "Independent distributor serving manufacturers across ASEAN.");
+  var KOWLOON = entity("Kowloon Parts Trading", "seller", "Broker", "hongkong", "Hong Kong", "Broker for hard-to-find and end-of-life parts.");
+  var SEOULSEMI = entity("Seoul Semi Brokers", "seller", "Broker", "seoul", "Seoul, South Korea", "Broker for memory, FPGAs and power parts.");
+  var ASIATEST = entity("AsiaTest Labs, Penang", "lab", "Lab", "penang", "Penang, Malaysia", "Accredited counterfeit-detection test lab.");
+  var FORMOSA = entity("Formosa Reliability Lab, Taipei", "lab", "Lab", "taipei", "Taipei, Taiwan", "Accredited component test and failure-analysis lab.");
+  var LARKSPUR = entity("Larkspur EMS, Penang", "buyer", "Buyer", "penang", "Penang, Malaysia", "Contract electronics manufacturer.");
+  var TANJONG = entity("Tanjong Automotive Systems, Singapore", "buyer", "Buyer", "singapore", "Singapore", "Maker of automotive control modules.");
+  var KANTO = entity("Kanto Line Controls, Tokyo", "buyer", "Buyer", "tokyo", "Tokyo, Japan", "Maker of industrial control boards.");
+
+  var SELLERS = [ORION, STRAIT, KOWLOON, SEOULSEMI];
+  var LABS = [ASIATEST, FORMOSA];
+  var BUYERS = [LARKSPUR, TANJONG, KANTO];
+  var CONTRACT = entity("SiliconProof Registry", "contract", "Contract", null, "Demo network",
     "The smart contract that records lots, lab attestations, transfers, splits, scraps and flags.");
   var VALIDATORS = [
-    entity("Validator node SG-1", "validator", "singapore", "Singapore", "Consortium node that seals blocks."),
-    entity("Validator node MY-1", "validator", "penang", "Penang, Malaysia", "Consortium node that seals blocks."),
-    entity("Validator node HK-1", "validator", "hongkong", "Hong Kong", "Consortium node that seals blocks.")
+    entity("Validator node SG-1", "validator", "Validator", "singapore", "Singapore", "Consortium node that seals blocks."),
+    entity("Validator node MY-1", "validator", "Validator", "penang", "Penang, Malaysia", "Consortium node that seals blocks."),
+    entity("Validator node HK-1", "validator", "Validator", "hongkong", "Hong Kong", "Consortium node that seals blocks.")
   ];
   var TRADERS = SELLERS.concat(BUYERS);
 
@@ -115,6 +117,7 @@
     Scrap: "scrapLot(string lotId, string reason)",
     Flag: "flagLot(string lotId, string reason)"
   };
+
   // Contract error messages (revert reasons).
   var ERR_NOT_OWNER = "Seller does not own this lot";
   var ERR_SCRAPPED = "Lot scrapped – cannot be resold";
@@ -123,7 +126,25 @@
   var ERR_SPLIT_MIN = "Split quantity must be at least 1";
   var ERR_REJECTED = "Lot rejected by lab – transfers and splits blocked";
   var ERR_NOT_VERIFIED = "Lot not verified – lab test required";
-  var ERR_ALREADY_SPLIT = "Lot already split – use a sub-lot";
+
+  // The LOT-A7 lab report. Its real SHA-256 is the report hash recorded on-chain,
+  // so the hash tamper demo can check it in the browser with Web Crypto.
+  var REPORT_A7 = [
+    "TEST REPORT AT-2611-0417 (" + DEMO_LABEL + ")",
+    "Lab: AsiaTest Labs, Penang (accredited)",
+    "Lot: LOT-A7",
+    "Part: SPX-M32F4 32-bit MCU, LQFP-64",
+    "Quantity: 1,400 pcs, date code DC 2338",
+    "Seal: SEAL-417007",
+    "Method: AS6171 test plan, 116-piece sample",
+    "External visual: PASS",
+    "X-ray: PASS",
+    "XRF lead finish: PASS",
+    "Decapsulation and die marking: PASS",
+    "Electrical test at 25 C: PASS",
+    "Result: PASS"
+  ].join("\n");
+  var REPORT_A7_HASH = "0x61b4e60a86695899e438ff7cc2d255f15c91864803759a72a38d7ec0a50e4a4c";
 
   // ---- Chain state ---------------------------------------------------------
   var blocks = [];          // oldest first
@@ -134,7 +155,7 @@
   var lots = {};            // id -> lot
   var lotCount = 0;
   var lotSeq = 0;
-  var active = [];          // lot ids that can still change
+  var active = [];          // generated lot ids that can still change
   var scrapped = [];
   var addrTxs = {};         // address -> [tx hash]
   var statusCount = {};
@@ -147,8 +168,9 @@
     while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
     return s;
   }
+  // Generated lots start at series D; A, B and C are kept for the sample lots.
   function nextLotId() {
-    var id = "LOT-" + series(Math.floor(lotSeq / 99)) + ((lotSeq % 99) + 1);
+    var id = "LOT-" + series(3 + Math.floor(lotSeq / 99)) + ((lotSeq % 99) + 1);
     lotSeq++;
     return id;
   }
@@ -167,13 +189,13 @@
     lot.ai = -1;
   }
 
-  function newLot(id, part, qty, owner, registrant, blockNum) {
+  function newLot(id, part, qty, owner, registrant, blockNum, seal) {
     var lot = {
-      id: id, partNo: part[0], desc: part[1], qty: qty,
-      dateCode: "DC " + (2330 + rand(20)), seal: sealId(),
+      id: id, partNo: part[0], desc: part[1], qty: qty, regQty: qty,
+      dateCode: "DC " + (2330 + rand(20)), seal: seal || sealId(),
       owner: owner, registrant: registrant, lab: null, report: null,
       status: null, parent: null, children: [], txs: [], created: blockNum,
-      createdTx: null, ai: -1, flagReason: null
+      createdTx: null, ai: -1, flagReason: null, sample: false
     };
     setStatus(lot, "Awaiting test");
     lots[id] = lot;
@@ -191,14 +213,49 @@
     t.seq = txSeq++;
     t.block = block.number;
     t.time = block.time;
-    t.gas = 38000 + rand(64000);
-    if (!t.ok) t.gas = 21000 + rand(9000);
+    t.gas = t.ok ? 38000 + rand(64000) : 21000 + rand(9000);
     block.txs.push(t.hash);
     txs[t.hash] = t;
     index(t.from, t.hash);
     if (t.to && t.to !== t.from) index(t.to, t.hash);
     if (t.lot) lots[t.lot].txs.push(t.hash);
     return t;
+  }
+
+  function transferArgs(lot, to, qty, seal) {
+    return [["lotId", lot.id], ["to", to], ["qty", qty], ["sealId", seal]];
+  }
+
+  // ---- Rules (the checks the smart contract runs) ----------------------------
+  // Each check: { label, pass, reason, outcome }. Evaluation stops at the first failure.
+  // Outcomes: REJECTED (not allowed), BLOCKED (lot cannot move), FLAGGED (needs re-test), OK.
+  function evaluate(action) {
+    var lot = lots[action.lotId];
+    var checks = [];
+    function check(label, pass, reason, outcome) {
+      checks.push({ label: label, pass: pass, reason: pass ? null : reason, outcome: pass ? null : outcome });
+      return pass;
+    }
+    function done() {
+      var fail = checks.filter(function (c) { return !c.pass; })[0];
+      return { ok: !fail, outcome: fail ? fail.outcome : "OK", reason: fail ? fail.reason : null, checks: checks, lot: lot };
+    }
+    if (!check("Lot exists on the network", !!lot, "Lot not found", "REJECTED")) return done();
+    if (!check("Lot is not scrapped", lot.status !== "Scrapped", ERR_SCRAPPED, "BLOCKED")) return done();
+    if (!check("Lot passed its lab test", lot.status !== "Blocked", ERR_REJECTED, "BLOCKED")) return done();
+    if (!check("Caller owns the lot", action.from === lot.owner, ERR_NOT_OWNER, "REJECTED")) return done();
+    if (!check("Lot is not flagged", lot.status !== "Flagged", ERR_MISMATCH, "FLAGGED")) return done();
+    if (!check("Lot has a lab attestation", lot.status !== "Awaiting test", ERR_NOT_VERIFIED, "REJECTED")) return done();
+    if (action.type === "split") {
+      var q = action.qty;
+      if (!check("Split quantity is at least 1", q >= 1 && Math.floor(q) === q, ERR_SPLIT_MIN, "REJECTED")) return done();
+      check("Enough chips left in the lot", q < lot.qty, ERR_SPLIT_QTY, "REJECTED");
+      return done();
+    }
+    var seal = action.seal == null ? lot.seal : action.seal;
+    var qty = action.qty == null ? lot.qty : action.qty;
+    check("Seal and count match the record", seal === lot.seal && qty === lot.qty, ERR_MISMATCH, "FLAGGED");
+    return done();
   }
 
   // ---- Actions (one transaction each) -------------------------------------
@@ -215,11 +272,8 @@
     return true;
   }
 
-  function actAttest(b, lot) {
-    var lab = chance(0.65) ? LABS[0] : LABS[1];
+  function attest(b, lot, lab, pass, report) {
     var retest = lot.status === "Flagged";
-    var pass = retest ? chance(0.75) : chance(0.94);
-    var report = newHash();
     lot.lab = lab.addr;
     lot.report = report;
     labReports[lab.addr] = (labReports[lab.addr] || 0) + 1;
@@ -227,15 +281,26 @@
     setStatus(lot, pass ? "Verified" : "Blocked");
     if (!pass) removeActive(lot);
     lot.flagReason = null;
-    addTx(b, {
+    return addTx(b, {
       type: "LabAttest", from: lab.addr, to: lot.owner, lot: lot.id, ok: true, retest: retest,
       args: [["lotId", lot.id], ["reportHash", report], ["pass", pass]]
     });
+  }
+  function actAttest(b, lot) {
+    var lab = chance(0.65) ? ASIATEST : FORMOSA;
+    var pass = lot.status === "Flagged" ? chance(0.75) : chance(0.94);
+    attest(b, lot, lab, pass, newHash());
     return true;
   }
 
-  function transferArgs(lot, to, qty, seal) {
-    return [["lotId", lot.id], ["to", to], ["qty", qty], ["sealId", seal]];
+  function transferOk(b, lot, to) {
+    addTx(b, { type: "Transfer", from: lot.owner, to: to, lot: lot.id, ok: true, args: transferArgs(lot, to, lot.qty, lot.seal) });
+    lot.owner = to;
+  }
+  function flag(b, lot, by, reason) {
+    setStatus(lot, "Flagged");
+    lot.flagReason = reason;
+    addTx(b, { type: "Flag", from: by, to: lot.owner, lot: lot.id, ok: true, args: [["lotId", lot.id], ["reason", reason]] });
   }
 
   function actTransfer(b, lot) {
@@ -247,69 +312,54 @@
         type: "Transfer", from: lot.owner, to: to, lot: lot.id, ok: false, reason: ERR_MISMATCH,
         args: transferArgs(lot, to, lot.qty - 1 - rand(Math.max(1, Math.floor(lot.qty / 20))), sealId())
       });
-      setStatus(lot, "Flagged");
-      lot.flagReason = "Seal or count mismatch at handover";
-      addTx(b, {
-        type: "Flag", from: to, to: lot.owner, lot: lot.id, ok: true,
-        args: [["lotId", lot.id], ["reason", lot.flagReason]]
-      });
+      flag(b, lot, to, "Seal or count mismatch at handover");
       return true;
     }
-    addTx(b, {
-      type: "Transfer", from: lot.owner, to: to, lot: lot.id, ok: true,
-      args: transferArgs(lot, to, lot.qty, lot.seal)
-    });
-    lot.owner = to;
+    transferOk(b, lot, to);
     return true;
   }
 
-  function actSplit(b, lot) {
-    if (lot.qty < 2) return false;
-    var qtys;
-    if (lot.qty <= 12 || chance(0.25)) {
-      // Peel off a single chip (for a sample, a repair, or a small order).
-      qtys = [1, lot.qty - 1];
-    } else {
-      var k = 2 + rand(3);
-      var cuts = [];
-      while (cuts.length < k - 1) {
-        var c = 1 + rand(lot.qty - 1);
-        if (cuts.indexOf(c) < 0) cuts.push(c);
-      }
-      cuts.sort(function (x, y) { return x - y; });
-      qtys = [];
-      var prev = 0;
-      cuts.concat([lot.qty]).forEach(function (c) { qtys.push(c - prev); prev = c; });
-    }
-    var part = [lot.partNo, lot.desc];
+  // A split carves sub-lots off a lot; the lot keeps the rest.
+  function split(b, lot, quantities) {
     var t = addTx(b, {
       type: "Split", from: lot.owner, to: null, lot: lot.id, ok: true, children: [],
-      args: [["lotId", lot.id], ["quantities", "[" + qtys.join(", ") + "]"]]
+      args: [["lotId", lot.id], ["quantities", "[" + quantities.join(", ") + "]"]]
     });
-    qtys.forEach(function (q, i) {
-      var child = newLot(lot.id + "-" + (i + 1), part, q, lot.owner, lot.registrant, b.number);
+    quantities.forEach(function (q) {
+      var id = lot.id + "-" + (lot.children.length + 1);
+      var child = newLot(id, [lot.partNo, lot.desc], q, lot.owner, lot.registrant, b.number);
       child.dateCode = lot.dateCode;
       child.lab = lot.lab;
       child.report = lot.report;
       child.parent = lot.id;
       child.createdTx = t.hash;
+      child.sample = lot.sample;
       child.txs.push(t.hash);
       setStatus(child, "Verified");
-      addActive(child);
+      if (!lot.sample) addActive(child);
       lot.children.push(child.id);
       t.children.push(child.id);
+      lot.qty -= q;
     });
-    setStatus(lot, "Split");
-    removeActive(lot);
+    return t;
+  }
+  function actSplit(b, lot) {
+    if (lot.qty < 2 || lot.id.split("-").length > 4) return false;
+    var qtys;
+    if (lot.qty <= 12 || chance(0.35)) qtys = [1];        // peel off a single chip
+    else {
+      var a = 1 + rand(Math.floor(lot.qty / 3));
+      qtys = chance(0.5) || lot.qty - a < 4 ? [a] : [a, 1 + rand(Math.floor((lot.qty - a) / 3))];
+    }
+    split(b, lot, qtys);
     return true;
   }
 
   var SCRAP_REASONS = ["Damaged in handling", "Moisture exposure beyond limit", "Failed incoming inspection", "End of product life"];
   function actScrap(b, lot) {
-    var reason = pick(SCRAP_REASONS);
     addTx(b, {
       type: "Scrap", from: lot.owner, to: null, lot: lot.id, ok: true,
-      args: [["lotId", lot.id], ["reason", reason]]
+      args: [["lotId", lot.id], ["reason", pick(SCRAP_REASONS)]]
     });
     setStatus(lot, "Scrapped");
     removeActive(lot);
@@ -319,42 +369,27 @@
 
   function actLabFlag(b, lot) {
     if (!lot.lab) return false;
-    setStatus(lot, "Flagged");
-    lot.flagReason = "Report under review by lab";
-    addTx(b, {
-      type: "Flag", from: lot.lab, to: lot.owner, lot: lot.id, ok: true,
-      args: [["lotId", lot.id], ["reason", lot.flagReason]]
-    });
+    flag(b, lot, lot.lab, "Report under review by lab");
     return true;
   }
 
   // Failed transactions the contract rejects.
   function failNotOwner(b, lot) {
-    var cands = SELLERS.filter(function (e) { return e.addr !== lot.owner; });
-    var from = pick(cands).addr;
+    var from = pick(SELLERS.filter(function (e) { return e.addr !== lot.owner; })).addr;
     var to = pick(BUYERS).addr;
-    addTx(b, {
-      type: "Transfer", from: from, to: to, lot: lot.id, ok: false, reason: ERR_NOT_OWNER,
-      args: transferArgs(lot, to, lot.qty, lot.seal)
-    });
+    addTx(b, { type: "Transfer", from: from, to: to, lot: lot.id, ok: false, reason: ERR_NOT_OWNER, args: transferArgs(lot, to, lot.qty, lot.seal) });
     return true;
   }
   function failScrapped(b) {
     if (!scrapped.length) return false;
     var lot = lots[pick(scrapped)];
     var to = pick(TRADERS.filter(function (e) { return e.addr !== lot.owner; })).addr;
-    addTx(b, {
-      type: "Transfer", from: lot.owner, to: to, lot: lot.id, ok: false, reason: ERR_SCRAPPED,
-      args: transferArgs(lot, to, lot.qty, lot.seal)
-    });
+    addTx(b, { type: "Transfer", from: lot.owner, to: to, lot: lot.id, ok: false, reason: ERR_SCRAPPED, args: transferArgs(lot, to, lot.qty, lot.seal) });
     return true;
   }
   function failFlagged(b, lot) {
     var to = pick(TRADERS.filter(function (e) { return e.addr !== lot.owner; })).addr;
-    addTx(b, {
-      type: "Transfer", from: lot.owner, to: to, lot: lot.id, ok: false, reason: ERR_MISMATCH,
-      args: transferArgs(lot, to, lot.qty, lot.seal)
-    });
+    addTx(b, { type: "Transfer", from: lot.owner, to: to, lot: lot.id, ok: false, reason: ERR_MISMATCH, args: transferArgs(lot, to, lot.qty, lot.seal) });
     return true;
   }
 
@@ -379,18 +414,63 @@
         case "Verified":
           if (isBuyer(lot.owner)) {
             // Most stock sits with the buyer until it is used; try another lot.
-            if (x < 0.12) return actSplit(b, lot) || actScrap(b, lot);
-            if (x < 0.18) return actScrap(b, lot);
-            if (x < 0.3) return actTransfer(b, lot);
+            if (x < 0.08) return actSplit(b, lot) || actScrap(b, lot);
+            if (x < 0.15) return actScrap(b, lot);
+            if (x < 0.27) return actTransfer(b, lot);
             break;
           }
-          if (x < 0.86) return actTransfer(b, lot);
+          if (x < 0.88) return actTransfer(b, lot);
           if (x < 0.96) return actSplit(b, lot) || actTransfer(b, lot);
           return actScrap(b, lot);
       }
     }
     return actRegister(b);
   }
+
+  // ---- Sample lots (scripted, never touched by the random generator) ---------
+  // LOT-A7: 1,400 registered; LOT-A7-1 (1 chip) and LOT-A7-2 (400) split off; 999 left.
+  // LOT-B5: flagged after a seal mismatch at handover. LOT-C2: scrapped; resale blocked.
+  function sampleLot(b, id, part, qty, owner, seal, dateCode) {
+    var lot = newLot(id, part, qty, owner.addr, owner.addr, b.number, seal);
+    lot.dateCode = dateCode;
+    lot.sample = true;
+    var t = addTx(b, {
+      type: "RegisterLot", from: owner.addr, to: null, lot: id, ok: true,
+      args: [["lotId", id], ["partNo", lot.partNo], ["qty", qty], ["sealId", seal]]
+    });
+    lot.createdTx = t.hash;
+  }
+  var SCRIPT = [
+    [600, function (b) { sampleLot(b, "LOT-A7", PARTS[0], 1400, ORION, "SEAL-417007", "DC 2338"); }],
+    [900, function (b) { sampleLot(b, "LOT-C2", PARTS[2], 160, SEOULSEMI, "SEAL-552190", "DC 2341"); }],
+    [1500, function (b) { sampleLot(b, "LOT-B5", PARTS[1], 2000, KOWLOON, "SEAL-830644", "DC 2345"); }],
+    [2400, function (b) { attest(b, lots["LOT-A7"], ASIATEST, true, REPORT_A7_HASH); }],
+    [2900, function (b) { attest(b, lots["LOT-C2"], ASIATEST, true, newHash()); }],
+    [3600, function (b) { attest(b, lots["LOT-B5"], FORMOSA, true, newHash()); }],
+    [4800, function (b) { transferOk(b, lots["LOT-A7"], SEOULSEMI.addr); }],
+    [6000, function (b) {
+      var lot = lots["LOT-C2"];
+      addTx(b, { type: "Scrap", from: lot.owner, to: null, lot: lot.id, ok: true, args: [["lotId", lot.id], ["reason", "Moisture exposure beyond limit"]] });
+      setStatus(lot, "Scrapped");
+    }],
+    [7000, function (b) {
+      var lot = lots["LOT-A7"];
+      addTx(b, { type: "Transfer", from: KOWLOON.addr, to: TANJONG.addr, lot: lot.id, ok: false, reason: ERR_NOT_OWNER, args: transferArgs(lot, TANJONG.addr, 1400, lot.seal) });
+    }],
+    [8000, function (b) {
+      var lot = lots["LOT-B5"];
+      addTx(b, { type: "Transfer", from: lot.owner, to: STRAIT.addr, lot: lot.id, ok: false, reason: ERR_MISMATCH, args: transferArgs(lot, STRAIT.addr, 1996, "SEAL-830611") });
+      flag(b, lot, STRAIT.addr, "Seal or count mismatch at handover");
+    }],
+    [9000, function (b) { split(b, lots["LOT-A7"], [1]); }],
+    [10000, function (b) {
+      var lot = lots["LOT-C2"];
+      addTx(b, { type: "Transfer", from: lot.owner, to: STRAIT.addr, lot: lot.id, ok: false, reason: ERR_SCRAPPED, args: transferArgs(lot, STRAIT.addr, lot.qty, lot.seal) });
+    }],
+    [11000, function (b) { split(b, lots["LOT-A7"], [400]); }],
+    [12500, function (b) { transferOk(b, lots["LOT-A7-2"], KANTO.addr); }]
+  ];
+  var scriptAt = {};
 
   function txCountDraw() {
     var r = rng();
@@ -405,6 +485,7 @@
       validator: VALIDATORS[number % VALIDATORS.length].addr,
       txs: []
     };
+    if (scriptAt[number]) scriptAt[number](b);
     var n = txCountDraw();
     for (var i = 0; i < n; i++) doAction(b);
     b.size = 540 + b.txs.length * (260 + rand(120));
@@ -428,16 +509,16 @@
   }
 
   // Build history: start on a fixed 6-hour boundary so the chain stays the
-  // same for anyone who opens the page within the same 6 hours.
+  // same for anyone who opens the site within the same 6 hours.
   function wallHead() { return Math.floor((Date.now() - GENESIS_MS) / BLOCK_MS); }
   function init() {
     var head = wallHead();
     var anchor = Math.floor(head / (DAY_BLOCKS / 4)) * (DAY_BLOCKS / 4);
     firstBlock = anchor - DAY_BLOCKS;
+    SCRIPT.forEach(function (s) { scriptAt[firstBlock + s[0]] = s[1]; });
     for (var n = firstBlock; n <= head; n++) produceBlock(n);
-    var from = head - DAY_BLOCKS + 1;
     tx24 = 0;
-    for (var m = Math.max(from, firstBlock); m <= head; m++) tx24 += blockAt(m).txs.length;
+    for (var m = Math.max(head - DAY_BLOCKS + 1, firstBlock); m <= head; m++) tx24 += blockAt(m).txs.length;
   }
 
   var timer = null;
@@ -453,7 +534,6 @@
     var next = GENESIS_MS + (headNumber() + 1) * BLOCK_MS;
     timer = setTimeout(tick, Math.max(50, next - Date.now() + 30));
   }
-  function start() { if (!timer) tick(); }
 
   // Full custody history for a lot, including what it inherited from its parents.
   function lotHistory(lot) {
@@ -473,39 +553,16 @@
     return out;
   }
 
-  // ---- Split rules (the same checks the contract runs) -----------------------
-  // Carving `qty` chips off `lot` makes two sub-lots: [qty, lot.qty - qty].
-  function checkSplit(lot, qty) {
-    if (!lot) return "Lot not found";
-    if (lot.status === "Scrapped") return ERR_SCRAPPED;
-    if (lot.status === "Blocked") return ERR_REJECTED;
-    if (lot.status === "Flagged") return ERR_MISMATCH;
-    if (lot.status === "Awaiting test") return ERR_NOT_VERIFIED;
-    if (lot.status === "Split") return ERR_ALREADY_SPLIT;
-    if (!(qty >= 1) || Math.floor(qty) !== qty) return ERR_SPLIT_MIN;
-    if (qty >= lot.qty) return ERR_SPLIT_QTY;
-    return null;
-  }
-  // Fixed fake seal for a preview sub-lot (does not touch the chain's random sequence).
-  function previewSeal(key) {
-    var h = 0x811c9dc5;
-    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return "SEAL-" + (100000 + ((h >>> 0) % 900000));
-  }
-  // Dry run of splitLot(lotId, [qty, rest]): nothing is written to the chain.
+  // ---- Split preview (dry run of splitLot; nothing is written) ---------------
   function previewSplit(lotId, qty) {
     var lot = lots[lotId];
-    var reason = checkSplit(lot, qty);
-    if (reason) return { ok: false, reason: reason, lot: lotId };
-    var base = lot.children.length;
-    var quantities = [qty, lot.qty - qty];
+    var res = evaluate({ type: "split", lotId: lotId, from: lot ? lot.owner : null, qty: qty });
+    if (!res.ok) return { ok: false, reason: res.reason, lot: lotId, checks: res.checks };
+    var id = lotId + "-" + (lot.children.length + 1);
     return {
-      ok: true, lot: lotId, quantities: quantities,
-      call: 'splitLot("' + lotId + '", [' + quantities.join(", ") + "])",
-      children: quantities.map(function (q, i) {
-        var id = lotId + "-" + (base + i + 1);
-        return { id: id, qty: q, seal: previewSeal(id + ":" + q), status: "Verified" };
-      })
+      ok: true, lot: lotId, checks: res.checks, keep: lot.qty - qty,
+      call: 'splitLot("' + lotId + '", [' + qty + "])",
+      child: { id: id, qty: qty, seal: "SEAL-" + (100000 + parseInt(hashText(id + ":" + qty, 6), 16) % 900000), status: "Verified" }
     };
   }
 
@@ -516,29 +573,58 @@
     (function walk(l) { out.push(l); l.children.forEach(function (c) { walk(lots[c]); }); })(familyRoot(lot));
     return out;
   }
-  // Do a split lot's sub-lots add up to its quantity?
+  // Registered quantity = chips still in the lot + chips carved into its sub-lots.
   function splitSum(lot) {
-    var sum = 0;
-    lot.children.forEach(function (c) { sum += lots[c].qty; });
-    return { sum: sum, ok: sum === lot.qty };
+    var carved = lot.children.map(function (c) { return lots[c].regQty; });
+    var sum = lot.qty + carved.reduce(function (a, b) { return a + b; }, 0);
+    return { kept: lot.qty, carved: carved, sum: sum, total: lot.regQty, ok: sum === lot.regQty };
   }
   function entityCity(addr) { var e = entities[addr]; return e && e.city ? e.city : null; }
+
+  // Plain-language lab report for any lot (off-chain document; LOT-A7 uses the real one).
+  function labReport(lot) {
+    if (lot.id === "LOT-A7" || lot.id.indexOf("LOT-A7-") === 0) return REPORT_A7;
+    if (!lot.lab) return null;
+    var root = familyRoot(lot);
+    var pass = lot.status !== "Blocked";
+    return [
+      "TEST REPORT AT-" + hashText(root.id, 6).toUpperCase() + " (" + DEMO_LABEL + ")",
+      "Lab: " + entities[lot.lab].name + " (accredited)",
+      "Lot: " + root.id,
+      "Part: " + lot.partNo + " " + lot.desc,
+      "Quantity: " + root.regQty.toLocaleString("en-US") + " pcs, date code " + lot.dateCode,
+      "Method: AS6171 test plan",
+      "External visual: PASS",
+      "X-ray: " + (pass ? "PASS" : "FAIL"),
+      "Result: " + (pass ? "PASS" : "FAIL")
+    ].join("\n");
+  }
+
+  function findLot(q) {
+    var id = String(q || "").toUpperCase().replace(/\s+/g, "");
+    if (!id) return null;
+    if (!/^LOT-/.test(id)) id = "LOT-" + id.replace(/^LOT/, "");
+    return lots[id] || null;
+  }
 
   var booted = false;
   function boot() { if (!booted) { booted = true; init(); } }
 
-  var SPChain = {
+  window.SPChain = {
     BLOCK_MS: BLOCK_MS,
+    DEMO_LABEL: DEMO_LABEL,
     ROLE_LABEL: ROLE_LABEL,
     FN: FN,
     CONTRACT: CONTRACT,
     CITIES: CITIES,
+    REPORT_A7: REPORT_A7,
     ERRORS: {
       notOwner: ERR_NOT_OWNER, scrapped: ERR_SCRAPPED, mismatch: ERR_MISMATCH,
-      splitQty: ERR_SPLIT_QTY, splitMin: ERR_SPLIT_MIN, rejected: ERR_REJECTED,
-      notVerified: ERR_NOT_VERIFIED, alreadySplit: ERR_ALREADY_SPLIT
+      splitQty: ERR_SPLIT_QTY, splitMin: ERR_SPLIT_MIN, rejected: ERR_REJECTED, notVerified: ERR_NOT_VERIFIED
     },
+    COMPANIES: { orion: ORION, strait: STRAIT, kowloon: KOWLOON, seoulsemi: SEOULSEMI, asiatest: ASIATEST, formosa: FORMOSA, larkspur: LARKSPUR, tanjong: TANJONG, kanto: KANTO },
     boot: boot,
+    isBooted: function () { return booted; },
     entities: entities,
     entityCity: entityCity,
     lots: lots,
@@ -552,24 +638,24 @@
     latestTxs: latestTxs,
     txsFor: function (addr) { return addrTxs[addr] || []; },
     lotHistory: lotHistory,
+    labReport: labReport,
     labReports: function (addr) { return labReports[addr] || 0; },
+    findLot: findLot,
+    demoHash: demoHash,
     stats: function () {
       return {
-        head: headNumber(),
-        lots: lotCount,
-        verified: statusCount["Verified"] || 0,
-        flagged: statusCount["Flagged"] || 0,
-        tx24: tx24
+        head: headNumber(), lots: lotCount,
+        verified: statusCount["Verified"] || 0, flagged: statusCount["Flagged"] || 0, tx24: tx24
       };
     },
-    checkSplit: function (lotId, qty) { return checkSplit(lots[lotId], qty); },
+    evaluate: evaluate,
+    checkSplit: function (lotId, qty) { var l = lots[lotId]; return evaluate({ type: "split", lotId: lotId, from: l ? l.owner : null, qty: qty }).reason; },
     previewSplit: previewSplit,
     familyRoot: familyRoot,
     familyMembers: familyMembers,
     splitSum: splitSum,
     onBlock: function (fn) { listeners.push(fn); },
     offBlock: function (fn) { var i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); },
-    start: function () { boot(); start(); }
+    start: function () { boot(); if (!timer) tick(); }
   };
-  window.SPChain = SPChain;
 })();

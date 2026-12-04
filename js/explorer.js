@@ -148,9 +148,9 @@
         return t.ok ? "Transferred " + addrLink(t.from) + " → " + addrLink(t.to)
           : 'Transfer rejected (' + addrLink(t.from) + " → " + addrLink(t.to) + '): <span class="bad">' + esc(t.reason) + "</span>";
       case "Split":
-        return "Split by " + addrLink(t.from) + " into " + t.children.map(function (c) {
-          return lotLink(c) + " (" + num(C.lots[c].qty) + ")";
-        }).join(", ");
+        return "Split off " + t.children.map(function (c) {
+          return lotLink(c) + " (" + num(C.lots[c].regQty) + ")";
+        }).join(", ") + " by " + addrLink(t.from);
       case "Scrap":
         return "Scrapped by " + addrLink(t.from) + " · " + esc(a.reason);
       case "Flag":
@@ -164,7 +164,6 @@
     "Flagged": "Something didn't match at a handover or the lab is reviewing its report. A fresh accredited-lab re-test is needed before the lot can be transferred.",
     "Blocked": "The lab test failed. The contract will not accept transfers of this lot.",
     "Scrapped": "The owner scrapped this lot. The contract rejects any attempt to resell it.",
-    "Split": "This lot was split into smaller lots. Each child lot carries this lot's history.",
     "Awaiting test": "Registered by the seller. Waiting for an accredited lab to attest a test report."
   };
 
@@ -198,8 +197,9 @@
         ? '<span class="mono scan-break">' + lot.report + "</span> " + copyBtn(lot.report) +
           '<p class="scan-note">SHA-256 hash of the lab report. The report itself stays private; anyone holding a copy can hash it and compare.</p>'
         : '<span class="muted">—</span>') +
-      (lot.parent ? row("Split from", lotLink(lot.parent)) : "") +
-      (lot.children.length ? row("Split into", lot.children.map(lotLink).join(", ")) : "") +
+      (lot.regQty !== lot.qty ? row("Registered quantity", qtyText(lot.regQty)) : "") +
+      (lot.parent ? row("Parent lot", lotLink(lot.parent)) : "") +
+      (lot.children.length ? row("Sub-lots", lot.children.map(lotLink).join(", ")) : "") +
       "</dl></div>" +
       familySection(lot) +
       '<h3 class="scan-h3">Custody timeline</h3>' +
@@ -209,12 +209,16 @@
 
   // ---- Lot family tree and "Try a split" -------------------------------------
   function qtyText(q) { return num(q) + (q === 1 ? " chip" : " pcs"); }
-  function sumLine(qtys, total, label) {
-    var sum = qtys.reduce(function (a, b) { return a + b; }, 0);
+  // "999 kept + 1 + 400 = 1,400 registered ✓ adds up"
+  function sumLine(kept, carved, total, label) {
+    var sum = kept + carved.reduce(function (a, b) { return a + b; }, 0);
     var ok = sum === total;
-    return '<span class="ft-sum-label">' + label + '</span> <span class="mono">' + qtys.map(num).join(" + ") +
-      (ok ? " = " : " \u2260 ") + num(total) + '</span> <span class="ft-check ' + (ok ? "ok" : "bad") + '">' +
-      (ok ? "\u2713 adds up" : "\u2715 does not add up") + "</span>";
+    return '<span class="ft-sum-label">' + label + '</span> <span class="mono">' + num(kept) + " kept" +
+      carved.map(function (q) { return " + " + num(q); }).join("") +
+      (ok ? " = " : " \u2260 ") + num(total) + " registered</span> " + check(ok);
+  }
+  function check(ok) {
+    return '<span class="ft-check ' + (ok ? "ok" : "bad") + '">' + (ok ? "\u2713 adds up" : "\u2715 does not add up") + "</span>";
   }
   function famNode(l, currentId, open) {
     var isCur = l.id === currentId;
@@ -223,9 +227,9 @@
       '<div class="ft-id">' + (isCur ? '<span class="mono">' + esc(l.id) + '</span> <span class="ft-here">this lot</span>' : lotLink(l.id)) + "</div>" +
       '<div class="ft-meta"><span>' + qtyText(l.qty) + '</span><span class="mono">' + esc(l.seal) + "</span>" + statusBadge(l.status) + "</div></div>";
     if (l.children.length) {
-      var qtys = l.children.map(function (c) { return C.lots[c].qty; });
+      var ss = C.splitSum(l);
       html += '<details class="ft-branch"' + (open[l.id] ? " open" : "") + "><summary>" +
-        sumLine(qtys, l.qty, "Split into " + l.children.length + " sub-lots:") + "</summary>" +
+        sumLine(ss.kept, ss.carved, ss.total, l.children.length + (l.children.length === 1 ? " sub-lot:" : " sub-lots:")) + "</summary>" +
         '<ul class="ft">' + l.children.map(function (c) { return famNode(C.lots[c], currentId, open); }).join("") + "</ul></details>";
     }
     return html + '<ul class="ft ft-preview" hidden></ul></li>';
@@ -233,11 +237,10 @@
   function familySection(lot) {
     var root = C.familyRoot(lot);
     var members = C.familyMembers(lot);
-    var leaves = members.filter(function (m) { return !m.children.length; });
-    var leafSum = leaves.reduce(function (a, m) { return a + m.qty; }, 0);
+    var held = members.reduce(function (a, m) { return a + m.qty; }, 0);
     var open = {};
     for (var l = lot; l; l = l.parent ? C.lots[l.parent] : null) open[l.id] = true;
-    var ok = leafSum === root.qty;
+    var ok = held === root.regQty;
     var options = members.map(function (m) {
       return '<option value="' + esc(m.id) + '"' + (m.id === lot.id ? " selected" : "") + ">" +
         esc(m.id) + " \u00b7 " + qtyText(m.qty) + " \u00b7 " + esc(m.status) + "</option>";
@@ -245,10 +248,9 @@
     var startQty = lot.qty > 1 ? Math.floor(lot.qty / 2) : 1;
     return '<h3 class="scan-h3">Lot family</h3>' +
       '<div class="scan-card ft-wrap">' +
-      '<p class="ft-summary">' + (members.length === 1 ? "This lot has not been split." :
-        num(members.length) + " lots descend from " + (root.id === lot.id ? "this lot" : lotLink(root.id)) + ". ") +
-      (members.length > 1 ? "The " + num(leaves.length) + " lots at the ends of the branches hold " + num(leafSum) + " of " + qtyText(root.qty) + ' <span class="ft-check ' + (ok ? "ok" : "bad") + '">' +
-        (ok ? "\u2713 adds up" : "\u2715 does not add up") + "</span>" : "") + "</p>" +
+      '<p class="ft-summary">' + (members.length === 1 ? "No sub-lots yet." :
+        num(members.length) + " lots in this family hold " + num(held) + " of the " + qtyText(root.regQty) + " registered as " +
+        (root.id === lot.id ? "this lot" : lotLink(root.id)) + ". " + check(ok)) + "</p>" +
       '<ul class="ft ft-root">' + famNode(root, lot.id, open) + "</ul>" +
       '<form class="ft-try" id="ft-try" novalidate>' +
       '<h4>Try a split</h4>' +
@@ -271,7 +273,7 @@
     var avail = document.getElementById("ft-avail");
     function showAvail() {
       var l = C.lots[sel.value];
-      avail.textContent = l.id + " holds " + qtyText(l.qty) + " (" + l.status + "). A valid split leaves at least 1 chip in each sub-lot.";
+      avail.textContent = l.id + " holds " + qtyText(l.qty) + " (" + l.status + "). A split must leave at least 1 chip in the lot.";
     }
     sel.addEventListener("change", showAvail);
     showAvail();
@@ -305,19 +307,19 @@
     var res = C.previewSplit(lotId, qty);
     if (res.ok) {
       var ul = li.querySelector(".ft-preview");
-      ul.innerHTML = '<li class="ft-sum">' + sumLine(res.quantities, lot.qty, "Preview split:") + "</li>" +
-        res.children.map(function (c, i) {
-          return '<li class="ft-item ft-new' + (animate ? " is-anim" : "") + '" style="--i:' + i + '">' +
-            '<div class="ft-card is-preview"><div class="ft-id"><span class="mono">' + esc(c.id) + '</span> <span class="badge badge-pending">Preview</span></div>' +
-            '<div class="ft-meta"><span>' + qtyText(c.qty) + '</span><span class="mono">' + esc(c.seal) + "</span>" + statusBadge(c.status) + "</div></div></li>";
-        }).join("");
+      var ss = C.splitSum(lot);
+      var c = res.child;
+      ul.innerHTML = '<li class="ft-sum">' + sumLine(res.keep, ss.carved.concat([c.qty]), ss.total, "After split:") + "</li>" +
+        '<li class="ft-item ft-new' + (animate ? " is-anim" : "") + '" style="--i:0">' +
+        '<div class="ft-card is-preview"><div class="ft-id"><span class="mono">' + esc(c.id) + '</span> <span class="badge badge-pending">Preview</span></div>' +
+        '<div class="ft-meta"><span>' + qtyText(c.qty) + '</span><span class="mono">' + esc(c.seal) + "</span>" + statusBadge(c.status) + "</div></div></li>";
       ul.hidden = false;
       if (animate) ul.classList.add("is-anim"); else ul.classList.remove("is-anim");
       card.classList.add("is-target");
       box.className = "ft-result is-ok";
       box.innerHTML = '<strong>Split accepted (preview).</strong> <code class="scan-break">' + esc(res.call) + "</code>" +
-        "<br>Creates " + res.children.map(function (c) { return '<span class="mono">' + esc(c.id) + "</span> (" + qtyText(c.qty) + ")"; }).join(" and ") +
-        ". Quantities add up to " + qtyText(lot.qty) + ".";
+        "<br>Creates " + '<span class="mono">' + esc(c.id) + "</span> (" + qtyText(c.qty) + "). " +
+        '<span class="mono">' + esc(lot.id) + "</span> keeps " + qtyText(res.keep) + ".";
     } else {
       void card.offsetWidth;   // restart the shake animation
       card.classList.add("is-rejected");
