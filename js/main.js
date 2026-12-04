@@ -327,6 +327,22 @@
     renderBell();
   }
 
+  /* ---- Images not uploaded yet: show a labelled placeholder ------------------- */
+  function showPlaceholder(img) {
+    var box = document.createElement("div");
+    box.className = "placeholder";
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", img.alt + " (image coming soon)");
+    box.innerHTML = "<strong>Image coming soon</strong><span></span><code></code>";
+    box.querySelector("span").textContent = img.alt;
+    box.querySelector("code").textContent = img.getAttribute("src");
+    img.replaceWith(box);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("img[data-placeholder]"), function (img) {
+    if (img.complete && img.naturalWidth === 0) showPlaceholder(img);
+    else img.addEventListener("error", function () { showPlaceholder(img); });
+  });
+
   /* ---- Smooth page transitions --------------------------------------------- */
   // Browsers with cross-document view transitions use the CSS rule in style.css;
   // others get a short fade-out before leaving the page.

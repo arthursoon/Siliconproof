@@ -41,51 +41,41 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" aria-labelledby="team-h">
       <div class="container">
         <p class="eyebrow">Team</p>
-        <h1>The people behind SiliconProof.</h1>
-        <p class="lead">A Ngee Ann Polytechnic student team. Roles are fictional, created for our start-up pitch.</p>
+        <h1 id="team-h">The people behind SiliconProof.</h1>
+        <p class="lead">Ngee Ann Polytechnic students. Tap a card to meet us.</p>
       </div>
     </section>
 
-    <section aria-labelledby="members-heading">
+    <section aria-labelledby="members-h">
       <div class="container">
-        <h2 id="members-heading" class="sr-only">Team members</h2>
-        <!-- TODO: replace placeholders once the group confirms names, roles and one-liners.
-             Photos: add assets/img/team-NAME.jpg and swap the .avatar div for
+        <h2 id="members-h" class="sr-only">Team members</h2>
+        <!-- TODO: replace the placeholders once the group confirms names, roles and one-liners.
+             Photos: add assets/img/team-NAME.jpg and swap the .avatar span for
              <img class="avatar" src="assets/img/team-NAME.jpg" alt="Photo of NAME"> -->
-        <div class="grid grid-3">
-          <div class="card member">
-            <div class="avatar" aria-hidden="true">M1</div>
-            <h3>Member 1</h3>
-            <p class="role">Role to be confirmed</p>
-            <p class="muted">One line about this member, coming soon.</p>
-          </div>
-          <div class="card member">
-            <div class="avatar" aria-hidden="true">M2</div>
-            <h3>Member 2</h3>
-            <p class="role">Role to be confirmed</p>
-            <p class="muted">One line about this member, coming soon.</p>
-          </div>
-          <div class="card member">
-            <div class="avatar" aria-hidden="true">M3</div>
-            <h3>Member 3</h3>
-            <p class="role">Role to be confirmed</p>
-            <p class="muted">One line about this member, coming soon.</p>
-          </div>
-          <div class="card member">
-            <div class="avatar" aria-hidden="true">M4</div>
-            <h3>Member 4</h3>
-            <p class="role">Role to be confirmed</p>
-            <p class="muted">One line about this member, coming soon.</p>
-          </div>
-          <div class="card member">
-            <div class="avatar" aria-hidden="true">M5</div>
-            <h3>Member 5</h3>
-            <p class="role">Role to be confirmed</p>
-            <p class="muted">One line about this member, coming soon.</p>
-          </div>
+        <div class="grid grid-3 flip-grid team-grid">
+          <div class="flip-card team-card" data-flip><div class="flip-inner">
+            <div class="flip-face flip-front"><span class="avatar" aria-hidden="true">M1</span><h3>Member 1</h3><p class="muted">Name to be confirmed</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">Meet Member 1</button></div>
+            <div class="flip-face flip-back"><h3>Member 1</h3><p class="role">Role to be confirmed</p><p class="muted">One line about this member, coming soon.</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button></div>
+          </div></div>
+          <div class="flip-card team-card" data-flip><div class="flip-inner">
+            <div class="flip-face flip-front"><span class="avatar" aria-hidden="true">M2</span><h3>Member 2</h3><p class="muted">Name to be confirmed</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">Meet Member 2</button></div>
+            <div class="flip-face flip-back"><h3>Member 2</h3><p class="role">Role to be confirmed</p><p class="muted">One line about this member, coming soon.</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button></div>
+          </div></div>
+          <div class="flip-card team-card" data-flip><div class="flip-inner">
+            <div class="flip-face flip-front"><span class="avatar" aria-hidden="true">M3</span><h3>Member 3</h3><p class="muted">Name to be confirmed</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">Meet Member 3</button></div>
+            <div class="flip-face flip-back"><h3>Member 3</h3><p class="role">Role to be confirmed</p><p class="muted">One line about this member, coming soon.</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button></div>
+          </div></div>
+          <div class="flip-card team-card" data-flip><div class="flip-inner">
+            <div class="flip-face flip-front"><span class="avatar" aria-hidden="true">M4</span><h3>Member 4</h3><p class="muted">Name to be confirmed</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">Meet Member 4</button></div>
+            <div class="flip-face flip-back"><h3>Member 4</h3><p class="role">Role to be confirmed</p><p class="muted">One line about this member, coming soon.</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button></div>
+          </div></div>
+          <div class="flip-card team-card" data-flip><div class="flip-inner">
+            <div class="flip-face flip-front"><span class="avatar" aria-hidden="true">M5</span><h3>Member 5</h3><p class="muted">Name to be confirmed</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="false">Meet Member 5</button></div>
+            <div class="flip-face flip-back"><h3>Member 5</h3><p class="role">Role to be confirmed</p><p class="muted">One line about this member, coming soon.</p><button type="button" class="btn btn-ghost btn-small flip-btn" aria-expanded="true">Back</button></div>
+          </div></div>
         </div>
       </div>
     </section>

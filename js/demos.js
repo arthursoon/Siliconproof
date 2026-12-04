@@ -320,6 +320,227 @@
     });
   });
 
+  /* ===== How it works: step-through simulator ================================= */
+  demo("[data-sim]", function (el) {
+    var token = $(el, "[data-token]"), sub = $(el, "[data-subtoken]"), checkEl = $(el, "[data-check]");
+    var cap = $(el, "[data-sim-cap]"), nEl = $(el, "[data-sim-n]"), badgeEl = $(el, "[data-sim-badge]");
+    var ledger = $(el, "[data-ledger]");
+    var back = $(el, "[data-sim-back]"), next = $(el, "[data-sim-next]");
+    var step = 0, steps = [];
+    function term(t, label) { return '<button type="button" class="term" data-term="' + t + '">' + (label || t) + "</button>"; }
+    UI.withChain(function (C) {
+      var K = C.COMPANIES;
+      var a7 = C.lots["LOT-A7"];
+      var own = a7.txs.map(function (h) { return C.txs[h]; });
+      function find(type, okOnly) { return own.filter(function (t) { return t.type === type && (!okOnly || t.ok); })[0]; }
+      [K.orion, K.asiatest, K.seoulsemi, K.kanto].forEach(function (c, i) { $(el, '[data-co="' + i + '"]').textContent = c.name.split(",")[0]; });
+      steps = [
+        { lane: 0, tone: "flagged", badge: "Needs lab test", tx: find("RegisterLot"),
+          cap: "Orion Components registers LOT-A7: 1,400 chips." },
+        { lane: 1, tone: "verified", badge: "Verified", tx: find("LabAttest"),
+          cap: "AsiaTest Labs tests it; only the report " + term("hash") + " goes on-chain." },
+        { lane: 2, tone: "verified", badge: "Verified", tx: find("Transfer", true), seal: true,
+          cap: "Sealed transfer to Seoul Semi Brokers." },
+        { lane: 2, tone: "verified", badge: "Verified", tx: find("Split"), sub: true,
+          cap: "Split off 1 chip as " + term("sub-lot") + " LOT-A7-1." },
+        { lane: 3, tone: "verified", badge: "✓ Check passed", tx: null, sub: true, check: true,
+          cap: "Kanto Line Controls checks LOT-A7-1: valid evidence, custody unbroken." }
+      ];
+      render(true);
+    });
+    function blockHtml(s, i, fresh) {
+      var t = s.tx;
+      return '<li class="sim-block' + (fresh ? " drop" : "") + (t ? "" : " read") + '">' +
+        '<span class="sim-block-n mono">' + (t ? "#" + UI.num(t.block) : "read") + "</span>" +
+        "<strong>" + (t ? t.type : "Check") + "</strong>" +
+        '<span class="mono sim-block-h">' + (t ? UI.short(t.hash, 6, 4) : "no transaction") + "</span></li>";
+    }
+    function render(fresh) {
+      var s = steps[step];
+      el.style.setProperty("--lane", s.lane);
+      token.className = "sim-token tone-" + (step === 0 ? "flagged" : "verified") + (s.seal ? " sealed" : "");
+      sub.classList.toggle("show", !!s.sub);
+      sub.classList.toggle("at-buyer", !!s.check);
+      checkEl.classList.toggle("show", !!s.check);
+      cap.innerHTML = s.cap;
+      nEl.textContent = "Step " + (step + 1) + " of " + steps.length;
+      badgeEl.innerHTML = '<span class="badge ' + (s.tone === "flagged" ? "badge-flagged" : "badge-verified") + '">' + s.badge + "</span>";
+      ledger.innerHTML = steps.slice(0, step + 1).map(function (x, i) { return blockHtml(x, i, fresh && i === step); }).join("");
+      back.disabled = step === 0;
+      next.disabled = step === steps.length - 1;
+      $$(el, ".sim-lane").forEach(function (l, i) { l.classList.toggle("here", i === s.lane); });
+    }
+    next.addEventListener("click", function () { if (step < steps.length - 1) { step++; render(true); } });
+    back.addEventListener("click", function () { if (step > 0) { step--; render(false); } });
+  });
+
+  /* ===== How it works: real-time API sync ===================================== */
+  demo("[data-sync]", function (el) {
+    var stockEl = $(el, "[data-stock]"), ledgerEl = $(el, "[data-sync-ledger]");
+    var codeEl = $(el, "[data-sync-code]"), statusEl = $(el, "[data-sync-status]"), packet = $(el, "[data-packet]");
+    UI.withChain(function (C) {
+      var K = C.COMPANIES, E = C.ERRORS;
+      var buyers = [K.larkspur, K.tanjong, K.kanto];
+      var sold = 0, seq = 0, busy = false, block = C.head().number;
+      var stock = Object.keys(C.lots).map(function (id) { return C.lots[id]; })
+        .filter(function (l) { return l.owner === K.strait.addr && l.status === "Verified"; })
+        .sort(function (a, b) { return b.created - a.created; }).slice(0, 4)
+        .map(function (l) { return { id: l.id, desc: l.desc, qty: l.qty, seal: l.seal, next: l.children.length + 1 }; });
+
+      function renderStock() {
+        stockEl.innerHTML = stock.length ? stock.map(function (s, i) {
+          return '<li class="sync-row' + (s.fresh ? " fresh" : "") + '"><span class="mono sync-id">' + UI.esc(s.id) + "</span>" +
+            '<span class="sync-desc">' + UI.esc(s.desc) + "</span>" +
+            '<span class="mono sync-qty">' + UI.qtyText(s.qty) + "</span>" +
+            '<span class="sync-btns"><button type="button" class="btn btn-small btn-primary" data-sell="' + i + '">Sell</button>' +
+            '<button type="button" class="btn btn-small btn-ghost" data-split="' + i + '">Split</button></span></li>';
+        }).join("") : '<li class="muted">All stock sold.</li>';
+        stock.forEach(function (s) { s.fresh = false; });
+      }
+      function json(o) { return JSON.stringify(o, null, 2); }
+      function send(method, path, body, respond) {
+        if (busy) return;
+        busy = true;
+        codeEl.textContent = method + " " + path + "\n" + json(body);
+        statusEl.textContent = "sending…";
+        statusEl.className = "sync-status";
+        el.classList.remove("sending"); void el.offsetWidth; el.classList.add("sending");
+        setTimeout(function () {
+          var r = respond();
+          codeEl.textContent = method + " " + path + "\n" + json(body) + "\n\n← " + r.code + "\n" + json(r.body);
+          statusEl.textContent = r.code;
+          statusEl.className = "sync-status " + (r.ok ? "ok" : "bad");
+          el.classList.remove("sending");
+          busy = false;
+          renderStock();
+        }, UI.reducedMotion() ? 50 : 900);
+      }
+      function record(type, lotId, detail) {
+        seq++; block += 1 + (seq % 2);
+        var hash = C.demoHash("sync:" + seq + ":" + lotId);
+        var empty = $(ledgerEl, ".sync-empty");
+        if (empty) empty.remove();
+        var li = document.createElement("li");
+        li.className = "sync-tx";
+        li.innerHTML = '<span class="scan-method">' + type + '</span> <span class="mono">' + UI.esc(lotId) + "</span> " + detail +
+          '<span class="sync-hash mono">' + UI.short(hash, 8, 4) + " · block #" + UI.num(block) + "</span>";
+        ledgerEl.insertBefore(li, ledgerEl.firstChild);
+        while (ledgerEl.children.length > 6) ledgerEl.removeChild(ledgerEl.lastChild);
+        return { txHash: hash, block: block };
+      }
+      stockEl.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b || busy) return;
+        if (b.hasAttribute("data-sell")) {
+          var s = stock[+b.getAttribute("data-sell")];
+          var to = buyers[sold++ % buyers.length];
+          var body = { lotId: s.id, to: to.addr, qty: s.qty, sealId: s.seal };
+          send("POST", "/v1/transfers", body, function () {
+            stock.splice(stock.indexOf(s), 1);
+            var r = record("Transfer", s.id, "→ " + UI.esc(to.name.split(",")[0]));
+            return { ok: true, code: "201 Created", body: r };
+          });
+        } else if (b.hasAttribute("data-split")) {
+          var p = stock[+b.getAttribute("data-split")];
+          var q = Math.max(1, Math.floor(p.qty / 10));
+          send("POST", "/v1/splits", { lotId: p.id, quantities: [q] }, function () {
+            if (q >= p.qty) return { ok: false, code: "409 Conflict", body: { error: E.splitQty } };
+            var child = { id: p.id + "-" + p.next++, desc: p.desc, qty: q, seal: "SEAL-" + (100000 + (seq * 7919 + p.qty) % 900000), next: 1, fresh: true };
+            p.qty -= q;
+            stock.splice(stock.indexOf(p) + 1, 0, child);
+            var r = record("Split", p.id, "→ " + UI.esc(child.id) + " (" + UI.qtyText(q) + ")");
+            r.newLot = child.id;
+            return { ok: true, code: "201 Created", body: r };
+          });
+        }
+      });
+      renderStock();
+    });
+  });
+
+  /* ===== How it works: hash tamper demo ======================================== */
+  demo("[data-tamper]", function (el) {
+    var ta = $(el, "textarea"), verdict = $(el, "[data-tamper-verdict]");
+    var chainEl = $(el, "[data-tamper-chain]"), liveEl = $(el, "[data-tamper-live]");
+    UI.withChain(function (C) {
+      var original = C.REPORT_A7, onChain = C.lots["LOT-A7"].report;
+      ta.value = original;
+      chainEl.textContent = onChain;
+      if (!(window.crypto && crypto.subtle && window.TextEncoder)) {
+        verdict.innerHTML = '<span class="badge badge-flagged">Needs a secure (https) page</span>';
+        return;
+      }
+      var pending = 0;
+      function check() {
+        var id = ++pending;
+        crypto.subtle.digest("SHA-256", new TextEncoder().encode(ta.value)).then(function (buf) {
+          if (id !== pending) return;
+          var hex = "0x" + Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+          var match = hex === onChain;
+          liveEl.innerHTML = hex.split("").map(function (ch, i) { return ch === onChain[i] ? ch : '<span class="diff">' + ch + "</span>"; }).join("");
+          verdict.innerHTML = match ? '<span class="badge badge-verified big">MATCH</span>' : '<span class="badge badge-blocked big">TAMPERED</span>';
+          el.classList.toggle("is-tampered", !match);
+        });
+      }
+      var timer;
+      ta.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(check, 80); });
+      $(el, "[data-tamper-reset]").addEventListener("click", function () { ta.value = original; check(); });
+      check();
+    });
+  });
+
+  /* ===== Pricing: savings calculator ============================================ */
+  demo("[data-calc]", function (el) {
+    var CHECK = 30, LAB_SHARE = 0.2;
+    var inputs = { cost: $(el, '[data-in="cost"]'), buyers: $(el, '[data-in="buyers"]') };
+    var prev = {};
+    function money(v) { return "US$" + UI.num(Math.round(v)); }
+    function setVal(key, v) {
+      var node = $(el, '[data-res="' + key + '"]');
+      node.setAttribute("data-prefix", "US$");
+      UI.countUp(node, v, { from: prev[key] || 0, duration: 400 });
+      prev[key] = v;
+    }
+    function update() {
+      var cost = +inputs.cost.value, n = +inputs.buyers.value;
+      var oldCost = cost * (1 + n);                    // the first buyer and every later buyer test it
+      var newCost = cost + CHECK * n;                  // one test, then a check per later buyer
+      $(el, '[data-out="cost"]').textContent = money(cost);
+      $(el, '[data-out="buyers"]').textContent = n;
+      setVal("old", oldCost);
+      setVal("new", newCost);
+      setVal("saved", oldCost - newCost);
+      setVal("perBuyer", cost - CHECK);
+      setVal("lab", CHECK * n * LAB_SHARE);
+      $(el, '[data-bar="old"]').style.width = "100%";
+      $(el, '[data-bar="new"]').style.width = Math.max(2, newCost / oldCost * 100) + "%";
+    }
+    inputs.cost.addEventListener("input", update);
+    inputs.buyers.addEventListener("input", update);
+    update();
+  });
+
+  /* ===== Flip cards (Pricing, Team) ============================================== */
+  demo("[data-flip]", function (card) {
+    var front = $(card, ".flip-front"), backFace = $(card, ".flip-back");
+    function set(flipped, focus) {
+      card.classList.toggle("flipped", flipped);
+      front.inert = flipped;
+      backFace.inert = !flipped;
+      front.setAttribute("aria-hidden", flipped ? "true" : "false");
+      backFace.setAttribute("aria-hidden", flipped ? "false" : "true");
+      if (focus) (flipped ? $(backFace, ".flip-btn") : $(front, ".flip-btn")).focus({ preventScroll: true });
+    }
+    set(false);
+    $$(card, ".flip-btn").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.stopPropagation(); set(!card.classList.contains("flipped"), true); });
+    });
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("button, a")) return;
+      set(!card.classList.contains("flipped"), false);
+    });
+  });
+
   demos.forEach(function (d) {
     Array.prototype.forEach.call(document.querySelectorAll(d[0]), function (el) { d[1](el); });
   });

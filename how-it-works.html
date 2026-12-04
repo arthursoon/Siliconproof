@@ -41,71 +41,92 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" aria-labelledby="how-h">
       <div class="container">
         <p class="eyebrow">How it works</p>
-        <h1>Seven steps from lab to last buyer.</h1>
-        <p class="lead">A lot is tested once by an accredited lab. After that, every transfer, split and check is recorded on a permissioned blockchain.</p>
+        <h1 id="how-h">Follow one lot from lab to buyer.</h1>
+        <p class="lead">A <button type="button" class="term" data-term="smart contract">smart contract</button> records each step, and an <button type="button" class="term" data-term="API">API</button> connects your own systems.</p>
       </div>
     </section>
 
-    <section aria-labelledby="flow-heading">
+    <section id="simulator" aria-labelledby="sim-h">
       <div class="container">
-        <h2 id="flow-heading">The flow</h2>
-        <ol class="steps">
-          <li><h3>Seller registers the lot</h3><p>A verified seller creates a record with the part number, lot code and quantity.</p></li>
-          <li><h3>Accredited lab tests it</h3><p>An accredited lab tests samples from the lot and issues its report.</p></li>
-          <li><h3>Report is fingerprinted</h3><p>The report is hashed with SHA-256. Only the hash goes on-chain; the report itself stays private.</p></li>
-          <li><h3>Lot is marked verified</h3><p>A smart contract links the hash and the lab's identity to the lot. <span class="badge badge-verified">Verified</span></p></li>
-          <li><h3>Lot changes hands</h3><p>Each sale is recorded as a transfer, giving an unbroken chain of custody.</p></li>
-          <li><h3>Lot is split</h3><p>Lots can be split into smaller lots, down to one chip. Each new lot inherits the full history.</p></li>
-          <li><h3>Buyer checks before accepting</h3><p>Through the app or API, the buyer confirms the evidence and custody chain, and can match a copy of the report against the on-chain hash.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section aria-labelledby="tech-heading">
-      <div class="container">
-        <h2 id="tech-heading">Under the hood</h2>
-        <div class="grid grid-3">
-          <div class="card">
-            <h3>Permissioned blockchain</h3>
-            <p class="muted">Only vetted sellers, labs and buyers can write records. Nobody can quietly edit or delete one later.</p>
+        <div class="section-head">
+          <h2 id="sim-h">Step through LOT-A7</h2>
+          <p class="muted">Press Next to move the lot. A ledger block drops in at every step. <span class="demo-tag">Demo – simulated data</span></p>
+        </div>
+        <div class="sim" data-sim>
+          <div class="sim-track">
+            <div class="sim-lane" data-lane="0"><span class="sim-role">Distributor</span><span class="sim-co" data-co="0"></span></div>
+            <div class="sim-lane" data-lane="1"><span class="sim-role">Lab</span><span class="sim-co" data-co="1"></span></div>
+            <div class="sim-lane" data-lane="2"><span class="sim-role">Broker</span><span class="sim-co" data-co="2"></span></div>
+            <div class="sim-lane" data-lane="3"><span class="sim-role">Buyer</span><span class="sim-co" data-co="3"></span></div>
+            <div class="sim-token" data-token aria-hidden="true"><span class="mono">A7</span></div>
+            <div class="sim-token sub" data-subtoken aria-hidden="true"><span class="mono">A7-1</span></div>
+            <div class="sim-check" data-check aria-hidden="true"></div>
           </div>
-          <div class="card">
-            <h3>Smart contracts</h3>
-            <p class="muted">Rules for registering, transferring, splitting and flagging lots run automatically and the same way every time.</p>
+          <p class="sim-cap" aria-live="polite"><span class="sim-n" data-sim-n>Step 1 of 5</span> <span data-sim-cap></span> <span data-sim-badge></span></p>
+          <div class="sim-controls">
+            <button type="button" class="btn btn-ghost" data-sim-back>Back</button>
+            <button type="button" class="btn btn-primary" data-sim-next>Next</button>
           </div>
-          <div class="card">
-            <h3>API</h3>
-            <p class="muted">Buyers' inventory and procurement systems can check a lot automatically before it is accepted.</p>
-          </div>
+          <h3 class="sim-ledger-h">Ledger</h3>
+          <ol class="sim-ledger" data-ledger aria-label="Ledger blocks"></ol>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="api-heading">
+    <section id="sync" aria-labelledby="sync-h">
       <div class="container">
-        <h2 id="api-heading">API overview</h2>
-        <figure>
-          <img src="assets/img/api-diagram.png" data-placeholder width="1600" height="900" loading="lazy"
-               alt="Diagram of the SiliconProof API: seller, lab and buyer systems call the API, which reads and writes lot records on the permissioned blockchain">
-          <figcaption>How seller, lab and buyer systems connect to SiliconProof through the API.</figcaption>
-        </figure>
+        <div class="section-head">
+          <h2 id="sync-h">Real-time sync</h2>
+          <p class="muted">No manual typing: our API records every sale and split from your existing system. <span class="demo-tag">Demo – simulated data</span></p>
+        </div>
+        <div class="sync" data-sync>
+          <div class="sync-panel">
+            <h3 class="sync-title"><span class="sync-app">StockDesk</span> <span class="muted">mock inventory · Strait Electronics</span></h3>
+            <ul class="sync-stock" data-stock aria-label="Stock list"></ul>
+          </div>
+          <div class="sync-wire" aria-hidden="true"><span class="sync-api">API</span><span class="sync-packet" data-packet></span></div>
+          <div class="sync-panel">
+            <h3 class="sync-title"><span class="sync-app sp">SiliconProof</span> <span class="muted">ledger</span></h3>
+            <ol class="sync-ledger" data-sync-ledger aria-label="SiliconProof ledger" aria-live="polite"><li class="muted sync-empty">Sell or split stock to see it recorded here.</li></ol>
+          </div>
+          <div class="sync-code">
+            <div class="sync-code-head"><span>Request</span><span data-sync-status class="sync-status"></span></div>
+            <pre class="code-scroll"><code data-sync-code>// The API call appears here.</code></pre>
+          </div>
+        </div>
+        <details class="api-diagram">
+          <summary>See the API diagram</summary>
+          <figure>
+            <img src="assets/img/api-diagram.png" data-placeholder width="1600" height="900" loading="lazy"
+                 alt="Diagram of the SiliconProof API: seller, lab and buyer systems call the API, which reads and writes lot records on the permissioned blockchain">
+            <figcaption>How seller, lab and buyer systems connect to SiliconProof.</figcaption>
+          </figure>
+        </details>
       </div>
     </section>
 
-    <section aria-labelledby="privacy-heading">
-      <div class="container grid grid-2">
-        <div>
-          <h2 id="privacy-heading">The report stays private</h2>
-          <p class="muted">Lab reports can contain commercially sensitive details. SiliconProof never puts the report on-chain. Only its SHA-256 hash is recorded. Anyone holding a copy can hash it and compare: if even one character has changed, the hashes won't match.</p>
-          <p class="hash" aria-label="Example SHA-256 hash">sha256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</p>
-          <p class="source">Example hash for illustration only.</p>
+    <section id="tamper" aria-labelledby="tamper-h">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="tamper-h">Try to tamper with a lab report</h2>
+          <p class="muted">Edit one character and the <button type="button" class="term" data-term="SHA-256">SHA-256</button> <button type="button" class="term" data-term="hash">hash</button> no longer matches the chain. Nothing leaves your browser.</p>
         </div>
-        <div class="card">
-          <h3><span class="badge badge-flagged">Flagged</span> When something looks wrong</h3>
-          <p class="muted">If a lot matches an alert, a hash doesn't match, or the custody chain has a gap, it is flagged. A flagged lot needs a fresh accredited-lab re-test before it can be verified again. Lots that fail are <span class="badge badge-blocked">Blocked</span> from further transfer.</p>
+        <div class="tamper" data-tamper>
+          <div class="tamper-doc">
+            <label for="tamper-text" class="tamper-label">Lab report for LOT-A7 <span class="muted">(off-chain, editable)</span></label>
+            <textarea id="tamper-text" class="tamper-text" rows="13" spellcheck="false"></textarea>
+            <button type="button" class="btn btn-ghost btn-small" data-tamper-reset>Restore original</button>
+          </div>
+          <div class="tamper-side">
+            <div class="tamper-verdict" data-tamper-verdict aria-live="polite"><span class="badge">Checking&hellip;</span></div>
+            <p class="tamper-k">On-chain hash <span class="muted">(LOT-A7)</span></p>
+            <p class="tamper-hash mono" data-tamper-chain></p>
+            <p class="tamper-k">Hash of the text now</p>
+            <p class="tamper-hash mono" data-tamper-live></p>
+          </div>
         </div>
       </div>
     </section>
