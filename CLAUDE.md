@@ -5,7 +5,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 ## Tech rules
 - Plain HTML, CSS and a little vanilla JavaScript. No frameworks, no build step, no npm.
 - Hosted on GitHub Pages from the `main` branch, repo root. Use relative links (`about.html`, `assets/img/x.png`), never absolute `/` paths.
-- One shared stylesheet `css/style.css` and one shared `js/main.js`.
+- One shared stylesheet `css/style.css` and one shared `js/main.js`. The explorer page also loads `js/chain.js` (simulated network + explorer UI).
 - Images in `assets/img/`, videos in `assets/video/`. Keep files under 10 MB; embed long videos from YouTube (unlisted) instead.
 - Mobile-friendly (works at 375 px wide). Accessible: alt text on every image, good contrast.
 - No trackers, no analytics, no forms that collect personal data.
@@ -24,6 +24,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 5. `poc.html` Proof of concept: the 10-step flow image, contract address and Etherscan link (placeholders until deployed), Etherscan screenshots.
 6. `pricing.html` Pricing: Verified Seller US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Labs free to join, earn 20% of check fees that use their report.
 7. `team.html` Team: member cards with name, fictional role, one line each (placeholders until the group confirms).
+8. `explorer.html` Explorer ("SiliconProofScan"): block explorer for a simulated demo network, with a "Demo network – simulated data" banner. Search, stats, latest blocks and transactions, and detail views via URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`). All data is fictional and generated in the browser by `js/chain.js`.
 
 Footer on every page: "SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative."
 
