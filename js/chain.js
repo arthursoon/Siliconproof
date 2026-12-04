@@ -1,13 +1,10 @@
-// SiliconProofScan: a simulated SiliconProof network and its block explorer.
+// The simulated SiliconProof demo network: the single source of data for the
+// explorer (js/explorer.js) and the chip journey map (js/journey.js).
 // Everything here is fake. The chain is generated in the browser from a fixed
 // seed, so the same history appears on every visit, then a new block is made
-// every 4 seconds. Nothing is sent anywhere.
+// every 4 seconds. Nothing is sent anywhere. Call SPChain.boot() before use.
 (function () {
   "use strict";
-
-  /* =====================================================================
-     1. Simulated network
-     ===================================================================== */
 
   var BLOCK_MS = 4000;                       // one block every 4 seconds
   var DAY_BLOCKS = 86400000 / BLOCK_MS;      // 21,600 blocks in 24 hours
@@ -56,31 +53,42 @@
     validator: "Validator node"
   };
 
-  function entity(name, role, place, about) {
-    return { name: name, role: role, place: place, about: about, addr: addrFor(name) };
+  // Cities on the chip journey map (real coordinates; the map is stylised).
+  var CITIES = {
+    shenzhen: { name: "Shenzhen", lat: 22.54, lon: 114.06 },
+    hongkong: { name: "Hong Kong", lat: 22.32, lon: 114.17 },
+    taipei: { name: "Taipei", lat: 25.03, lon: 121.56 },
+    penang: { name: "Penang", lat: 5.41, lon: 100.33 },
+    singapore: { name: "Singapore", lat: 1.35, lon: 103.82 },
+    seoul: { name: "Seoul", lat: 37.57, lon: 126.98 },
+    tokyo: { name: "Tokyo", lat: 35.68, lon: 139.69 }
+  };
+
+  function entity(name, role, city, place, about) {
+    return { name: name, role: role, city: city, place: place, about: about, addr: addrFor(name) };
   }
 
   var SELLERS = [
-    entity("Orion Components, Shenzhen", "seller", "Shenzhen, China", "Independent distributor of microcontrollers and memory."),
-    entity("Strait Electronics, Singapore", "seller", "Singapore", "Independent distributor serving EMS customers across ASEAN."),
-    entity("Kowloon Parts Trading", "seller", "Hong Kong", "Broker specialising in hard-to-find and end-of-life parts."),
-    entity("Peninsula Semi Supply, Kuala Lumpur", "seller", "Kuala Lumpur, Malaysia", "Distributor of power and analog components.")
+    entity("Orion Components, Shenzhen", "seller", "shenzhen", "Shenzhen, China", "Independent distributor of microcontrollers and memory."),
+    entity("Strait Electronics, Singapore", "seller", "singapore", "Singapore", "Independent distributor serving EMS customers across ASEAN."),
+    entity("Kowloon Parts Trading", "seller", "hongkong", "Hong Kong", "Broker specialising in hard-to-find and end-of-life parts."),
+    entity("Han River Components, Seoul", "seller", "seoul", "Seoul, South Korea", "Distributor of memory and power components.")
   ];
   var LABS = [
-    entity("AsiaTest Labs, Penang", "lab", "Penang, Malaysia", "Accredited counterfeit-detection and reliability test lab."),
-    entity("Hsinchu Reliability Lab", "lab", "Hsinchu, Taiwan", "Accredited component test and failure-analysis lab.")
+    entity("AsiaTest Labs, Penang", "lab", "penang", "Penang, Malaysia", "Accredited counterfeit-detection and reliability test lab."),
+    entity("Formosa Reliability Lab, Taipei", "lab", "taipei", "Taipei, Taiwan", "Accredited component test and failure-analysis lab.")
   ];
   var BUYERS = [
-    entity("Larkspur EMS, Johor Bahru", "buyer", "Johor Bahru, Malaysia", "Contract electronics manufacturer."),
-    entity("Tanjong Automotive Systems, Singapore", "buyer", "Singapore", "Maker of automotive control modules."),
-    entity("Mekong Line Controls, Ho Chi Minh City", "buyer", "Ho Chi Minh City, Vietnam", "Maker of industrial control boards.")
+    entity("Larkspur EMS, Penang", "buyer", "penang", "Penang, Malaysia", "Contract electronics manufacturer."),
+    entity("Tanjong Automotive Systems, Singapore", "buyer", "singapore", "Singapore", "Maker of automotive control modules."),
+    entity("Kanto Line Controls, Tokyo", "buyer", "tokyo", "Tokyo, Japan", "Maker of industrial control boards.")
   ];
-  var CONTRACT = entity("SiliconProof Registry", "contract", "Demo network",
+  var CONTRACT = entity("SiliconProof Registry", "contract", null, "Demo network",
     "The smart contract that records lots, lab attestations, transfers, splits, scraps and flags.");
   var VALIDATORS = [
-    entity("Validator node SG-1", "validator", "Singapore", "Consortium node that seals blocks."),
-    entity("Validator node MY-1", "validator", "Penang, Malaysia", "Consortium node that seals blocks."),
-    entity("Validator node HK-1", "validator", "Hong Kong", "Consortium node that seals blocks.")
+    entity("Validator node SG-1", "validator", "singapore", "Singapore", "Consortium node that seals blocks."),
+    entity("Validator node MY-1", "validator", "penang", "Penang, Malaysia", "Consortium node that seals blocks."),
+    entity("Validator node HK-1", "validator", "hongkong", "Hong Kong", "Consortium node that seals blocks.")
   ];
   var TRADERS = SELLERS.concat(BUYERS);
 
@@ -107,9 +115,15 @@
     Scrap: "scrapLot(string lotId, string reason)",
     Flag: "flagLot(string lotId, string reason)"
   };
+  // Contract error messages (revert reasons).
   var ERR_NOT_OWNER = "Seller does not own this lot";
   var ERR_SCRAPPED = "Lot scrapped – cannot be resold";
   var ERR_MISMATCH = "Seal or count mismatch – re-test required";
+  var ERR_SPLIT_QTY = "Split quantity exceeds available quantity";
+  var ERR_SPLIT_MIN = "Split quantity must be at least 1";
+  var ERR_REJECTED = "Lot rejected by lab – transfers and splits blocked";
+  var ERR_NOT_VERIFIED = "Lot not verified – lab test required";
+  var ERR_ALREADY_SPLIT = "Lot already split – use a sub-lot";
 
   // ---- Chain state ---------------------------------------------------------
   var blocks = [];          // oldest first
@@ -459,14 +473,74 @@
     return out;
   }
 
-  init();
+  // ---- Split rules (the same checks the contract runs) -----------------------
+  // Carving `qty` chips off `lot` makes two sub-lots: [qty, lot.qty - qty].
+  function checkSplit(lot, qty) {
+    if (!lot) return "Lot not found";
+    if (lot.status === "Scrapped") return ERR_SCRAPPED;
+    if (lot.status === "Blocked") return ERR_REJECTED;
+    if (lot.status === "Flagged") return ERR_MISMATCH;
+    if (lot.status === "Awaiting test") return ERR_NOT_VERIFIED;
+    if (lot.status === "Split") return ERR_ALREADY_SPLIT;
+    if (!(qty >= 1) || Math.floor(qty) !== qty) return ERR_SPLIT_MIN;
+    if (qty >= lot.qty) return ERR_SPLIT_QTY;
+    return null;
+  }
+  // Fixed fake seal for a preview sub-lot (does not touch the chain's random sequence).
+  function previewSeal(key) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return "SEAL-" + (100000 + ((h >>> 0) % 900000));
+  }
+  // Dry run of splitLot(lotId, [qty, rest]): nothing is written to the chain.
+  function previewSplit(lotId, qty) {
+    var lot = lots[lotId];
+    var reason = checkSplit(lot, qty);
+    if (reason) return { ok: false, reason: reason, lot: lotId };
+    var base = lot.children.length;
+    var quantities = [qty, lot.qty - qty];
+    return {
+      ok: true, lot: lotId, quantities: quantities,
+      call: 'splitLot("' + lotId + '", [' + quantities.join(", ") + "])",
+      children: quantities.map(function (q, i) {
+        var id = lotId + "-" + (base + i + 1);
+        return { id: id, qty: q, seal: previewSeal(id + ":" + q), status: "Verified" };
+      })
+    };
+  }
+
+  // ---- Lot families ----------------------------------------------------------
+  function familyRoot(lot) { while (lot.parent) lot = lots[lot.parent]; return lot; }
+  function familyMembers(lot) {
+    var out = [];
+    (function walk(l) { out.push(l); l.children.forEach(function (c) { walk(lots[c]); }); })(familyRoot(lot));
+    return out;
+  }
+  // Do a split lot's sub-lots add up to its quantity?
+  function splitSum(lot) {
+    var sum = 0;
+    lot.children.forEach(function (c) { sum += lots[c].qty; });
+    return { sum: sum, ok: sum === lot.qty };
+  }
+  function entityCity(addr) { var e = entities[addr]; return e && e.city ? e.city : null; }
+
+  var booted = false;
+  function boot() { if (!booted) { booted = true; init(); } }
 
   var SPChain = {
     BLOCK_MS: BLOCK_MS,
     ROLE_LABEL: ROLE_LABEL,
     FN: FN,
     CONTRACT: CONTRACT,
+    CITIES: CITIES,
+    ERRORS: {
+      notOwner: ERR_NOT_OWNER, scrapped: ERR_SCRAPPED, mismatch: ERR_MISMATCH,
+      splitQty: ERR_SPLIT_QTY, splitMin: ERR_SPLIT_MIN, rejected: ERR_REJECTED,
+      notVerified: ERR_NOT_VERIFIED, alreadySplit: ERR_ALREADY_SPLIT
+    },
+    boot: boot,
     entities: entities,
+    entityCity: entityCity,
     lots: lots,
     txs: txs,
     blocks: blocks,
@@ -488,454 +562,14 @@
         tx24: tx24
       };
     },
+    checkSplit: function (lotId, qty) { return checkSplit(lots[lotId], qty); },
+    previewSplit: previewSplit,
+    familyRoot: familyRoot,
+    familyMembers: familyMembers,
+    splitSum: splitSum,
     onBlock: function (fn) { listeners.push(fn); },
-    start: start
+    offBlock: function (fn) { var i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); },
+    start: function () { boot(); start(); }
   };
   window.SPChain = SPChain;
-
-  /* =====================================================================
-     2. Explorer UI
-     ===================================================================== */
-
-  var view = document.getElementById("scan-view");
-  if (!view) return;
-  var form = document.getElementById("scan-search");
-  var input = document.getElementById("scan-q");
-  var C = SPChain;
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function short(h, a, b) { a = a || 8; b = b || 6; return h.length > a + b + 1 ? h.slice(0, a) + "…" + h.slice(-b) : h; }
-  function num(n) { return Number(n).toLocaleString("en-US"); }
-  function ago(t) {
-    var s = Math.max(0, Math.round((Date.now() - t) / 1000));
-    if (s < 60) return s + (s === 1 ? " sec ago" : " secs ago");
-    var m = Math.floor(s / 60);
-    if (m < 60) return m + (m === 1 ? " min ago" : " mins ago");
-    var h = Math.floor(m / 60);
-    if (h < 24) return h + (h === 1 ? " hr ago" : " hrs ago");
-    var d = Math.floor(h / 24);
-    return d + (d === 1 ? " day ago" : " days ago");
-  }
-  function utc(t) { return new Date(t).toISOString().replace("T", " ").slice(0, 19) + " UTC"; }
-  function age(t) { return '<span class="age" data-t="' + t + '">' + ago(t) + "</span>"; }
-
-  function nameOf(addr) { return C.entities[addr] ? C.entities[addr].name : short(addr, 10, 6); }
-  function addrLink(addr, withAddr) {
-    if (!addr) return '<span class="muted">—</span>';
-    var html = '<a href="#addr/' + addr + '">' + esc(nameOf(addr)) + "</a>";
-    if (withAddr) html += '<span class="scan-addr mono">' + short(addr, 10, 8) + "</span>";
-    return html;
-  }
-  function lotLink(id) { return '<a class="mono" href="#lot/' + esc(id) + '">' + esc(id) + "</a>"; }
-  function txLink(h, a, b) { return '<a class="mono" href="#tx/' + h + '">' + short(h, a || 10, b || 4) + "</a>"; }
-  function blockLink(n) { return '<a class="mono" href="#block/' + n + '">' + num(n) + "</a>"; }
-  function copyBtn(text) { return '<button type="button" class="scan-copy" data-copy="' + esc(text) + '" aria-label="Copy to clipboard">Copy</button>'; }
-
-  var STATUS_CLASS = {
-    "Verified": "badge-verified", "Flagged": "badge-flagged", "Blocked": "badge-blocked",
-    "Scrapped": "badge-blocked", "Split": "badge-planned", "Awaiting test": "badge-pending"
-  };
-  function statusBadge(s) { return '<span class="badge ' + (STATUS_CLASS[s] || "badge-planned") + '">' + esc(s) + "</span>"; }
-  function resultBadge(t) {
-    return t.ok ? '<span class="badge badge-verified">Success</span>' : '<span class="badge badge-blocked">Failed</span>';
-  }
-  function method(type) { return '<span class="scan-method">' + esc(type) + "</span>"; }
-  function roleBadge(role) { return '<span class="badge badge-role">' + esc(C.ROLE_LABEL[role] || role) + "</span>"; }
-
-  function row(label, value) {
-    return '<div class="scan-row"><dt>' + label + "</dt><dd>" + value + "</dd></div>";
-  }
-  function backLink() { return '<p class="scan-back"><a href="#">← Explorer home</a></p>'; }
-
-  // ---- Home ----------------------------------------------------------------
-  function blockRow(b, fresh) {
-    return '<tr' + (fresh ? ' class="scan-new"' : "") + ">" +
-      '<td><span class="scan-icon" aria-hidden="true">Bk</span>' + blockLink(b.number) + '<span class="scan-sub">' + age(b.time) + "</span></td>" +
-      '<td class="opt">' + addrLink(b.validator) + "</td>" +
-      '<td class="num"><a href="#block/' + b.number + '">' + b.txs.length + (b.txs.length === 1 ? " txn" : " txns") + "</a></td>" +
-      "</tr>";
-  }
-  function txRow(t, fresh) {
-    return '<tr' + (fresh ? ' class="scan-new"' : "") + ">" +
-      '<td><span class="scan-icon" aria-hidden="true">Tx</span>' + txLink(t.hash) + '<span class="scan-sub">' + age(t.time) + "</span></td>" +
-      "<td>" + method(t.type) + '<span class="scan-sub">' + lotLink(t.lot) + "</span></td>" +
-      '<td class="opt"><span class="scan-sub-label">From</span> ' + addrLink(t.from) +
-      (t.to ? '<br><span class="scan-sub-label">To</span> ' + addrLink(t.to) : "") + "</td>" +
-      "<td>" + resultBadge(t) + "</td>" +
-      "</tr>";
-  }
-
-  function statTiles() {
-    var s = C.stats();
-    function tile(label, value, id, cls) {
-      return '<div class="scan-stat"><div class="scan-stat-label">' + label + '</div><div class="scan-stat-value ' + (cls || "") + '" id="' + id + '">' + value + "</div></div>";
-    }
-    return tile("Latest block", num(s.head), "st-head") +
-      tile("Total lots", num(s.lots), "st-lots") +
-      tile("Verified", num(s.verified), "st-verified", "is-verified") +
-      tile("Flagged", num(s.flagged), "st-flagged", "is-flagged") +
-      tile("Transactions (24h)", num(s.tx24), "st-tx24");
-  }
-  function updateStats() {
-    var s = C.stats();
-    [["st-head", s.head], ["st-lots", s.lots], ["st-verified", s.verified], ["st-flagged", s.flagged], ["st-tx24", s.tx24]]
-      .forEach(function (p) { var el = document.getElementById(p[0]); if (el) el.textContent = num(p[1]); });
-  }
-
-  var LIST_ROWS = 10;
-  function renderHome() {
-    document.title = "SiliconProofScan — SiliconProof";
-    view.innerHTML =
-      '<h2 class="sr-only">Network overview</h2>' +
-      '<div class="scan-stats">' + statTiles() + "</div>" +
-      '<div class="scan-panels">' +
-      '<section class="scan-panel" aria-labelledby="lb-h"><h2 id="lb-h">Latest Blocks</h2>' +
-      '<table class="scan-table"><thead><tr><th scope="col">Block</th><th scope="col" class="opt">Sealed by</th><th scope="col" class="num">Txns</th></tr></thead>' +
-      '<tbody id="lb-body">' + C.latestBlocks(LIST_ROWS).map(function (b) { return blockRow(b); }).join("") + "</tbody></table></section>" +
-      '<section class="scan-panel" aria-labelledby="lt-h"><h2 id="lt-h">Latest Transactions</h2>' +
-      '<table class="scan-table"><thead><tr><th scope="col">Tx hash</th><th scope="col">Method / lot</th><th scope="col" class="opt">From / to</th><th scope="col">Status</th></tr></thead>' +
-      '<tbody id="lt-body">' + C.latestTxs(LIST_ROWS).map(function (t) { return txRow(t); }).join("") + "</tbody></table></section>" +
-      "</div>";
-  }
-
-  function homeAddBlocks(fresh) {
-    updateStats();
-    var lb = document.getElementById("lb-body");
-    var lt = document.getElementById("lt-body");
-    if (!lb || !lt) return;
-    var newTx = [];
-    fresh.forEach(function (b) {
-      lb.insertAdjacentHTML("afterbegin", blockRow(b, true));
-      b.txs.forEach(function (h) { newTx.push(C.txs[h]); });
-    });
-    newTx.forEach(function (t) { lt.insertAdjacentHTML("afterbegin", txRow(t, true)); });
-    while (lb.rows.length > LIST_ROWS) lb.deleteRow(-1);
-    while (lt.rows.length > LIST_ROWS) lt.deleteRow(-1);
-  }
-
-  // ---- Lot -----------------------------------------------------------------
-  function eventText(t, lot) {
-    var a = {};
-    t.args.forEach(function (p) { a[p[0]] = p[1]; });
-    switch (t.type) {
-      case "RegisterLot":
-        return "Registered by " + addrLink(t.from) + " · " + num(a.qty) + " pcs · <span class=\"mono\">" + esc(a.sealId) + "</span>";
-      case "LabAttest":
-        return (t.retest ? "Re-test " : "Lab test ") + (a.pass ? '<span class="ok">PASS</span>' : '<span class="bad">FAIL</span>') +
-          " by " + addrLink(t.from) + ' · report <span class="mono">' + short(a.reportHash, 8, 6) + "</span>";
-      case "Transfer":
-        return t.ok ? "Transferred " + addrLink(t.from) + " → " + addrLink(t.to)
-          : 'Transfer rejected (' + addrLink(t.from) + " → " + addrLink(t.to) + '): <span class="bad">' + esc(t.reason) + "</span>";
-      case "Split":
-        return "Split by " + addrLink(t.from) + " into " + t.children.map(function (c) {
-          return lotLink(c) + " (" + num(C.lots[c].qty) + ")";
-        }).join(", ");
-      case "Scrap":
-        return "Scrapped by " + addrLink(t.from) + " · " + esc(a.reason);
-      case "Flag":
-        return '<span class="warn">Flagged</span> by ' + addrLink(t.from) + " · " + esc(a.reason);
-    }
-    return esc(t.type);
-  }
-
-  var STATUS_NOTE = {
-    "Verified": "This lot has valid accredited-lab evidence and an unbroken chain of custody on the network. It is not a guarantee that every chip is authentic.",
-    "Flagged": "Something didn't match at a handover or the lab is reviewing its report. A fresh accredited-lab re-test is needed before the lot can be transferred.",
-    "Blocked": "The lab test failed. The contract will not accept transfers of this lot.",
-    "Scrapped": "The owner scrapped this lot. The contract rejects any attempt to resell it.",
-    "Split": "This lot was split into smaller lots. Each child lot carries this lot's history.",
-    "Awaiting test": "Registered by the seller. Waiting for an accredited lab to attest a test report."
-  };
-
-  function renderLot(id) {
-    var lot = C.lots[id];
-    if (!lot) return renderNotFound(id);
-    document.title = lot.id + " — SiliconProofScan";
-    var hist = C.lotHistory(lot);
-    var timeline = hist.map(function (t) {
-      var inherited = t.lot !== lot.id;
-      return '<li class="scan-ev ' + (t.ok ? "" : "is-failed") + (inherited ? " is-inherited" : "") + '">' +
-        '<div class="scan-ev-head">' + method(t.type) + " " + txLink(t.hash) +
-        ' <span class="muted">· block ' + blockLink(t.block) + " · " + age(t.time) + "</span>" +
-        (inherited ? ' <span class="scan-inherited">from ' + lotLink(t.lot) + "</span>" : "") + "</div>" +
-        '<div class="scan-ev-body">' + eventText(t, lot) + "</div></li>";
-    }).join("");
-
-    view.innerHTML = backLink() +
-      '<h2 class="scan-title">Lot <span class="mono">' + esc(lot.id) + "</span> " + statusBadge(lot.status) + "</h2>" +
-      '<div class="scan-card"><dl class="scan-dl">' +
-      row("Status", statusBadge(lot.status) + '<p class="scan-note">' + STATUS_NOTE[lot.status] + "</p>" +
-        (lot.flagReason && lot.status === "Flagged" ? '<p class="scan-note warn">Reason: ' + esc(lot.flagReason) + "</p>" : "")) +
-      row("Part", '<span class="mono">' + esc(lot.partNo) + "</span> · " + esc(lot.desc)) +
-      row("Date code", '<span class="mono">' + esc(lot.dateCode) + "</span>") +
-      row("Quantity", num(lot.qty) + (lot.qty === 1 ? " chip" : " pcs")) +
-      row("Seal", '<span class="mono">' + esc(lot.seal) + "</span>") +
-      row("Owner", addrLink(lot.owner, true)) +
-      row("Registered by", addrLink(lot.registrant)) +
-      row("Lab", lot.lab ? addrLink(lot.lab) : '<span class="muted">Not tested yet</span>') +
-      row("Report hash", lot.report
-        ? '<span class="mono scan-break">' + lot.report + "</span> " + copyBtn(lot.report) +
-          '<p class="scan-note">SHA-256 hash of the lab report. The report itself stays private; anyone holding a copy can hash it and compare.</p>'
-        : '<span class="muted">—</span>') +
-      (lot.parent ? row("Split from", lotLink(lot.parent)) : "") +
-      (lot.children.length ? row("Split into", lot.children.map(lotLink).join(", ")) : "") +
-      "</dl></div>" +
-      '<h3 class="scan-h3">Custody timeline</h3>' +
-      '<ol class="scan-timeline">' + timeline + "</ol>";
-  }
-
-  // ---- Transaction ---------------------------------------------------------
-  function renderTx(hash) {
-    var t = C.txs[hash.toLowerCase()];
-    if (!t) return renderNotFound(hash);
-    document.title = "Tx " + short(t.hash) + " — SiliconProofScan";
-    var input = t.args.map(function (p) {
-      var v = p[1];
-      var shown;
-      if (p[0] === "to") shown = addrLink(v) + ' <span class="scan-addr mono">' + short(v, 10, 8) + "</span>";
-      else if (p[0] === "lotId") shown = lotLink(v);
-      else shown = '<span class="mono scan-break">' + esc(v) + "</span>";
-      return "<tr><td class=\"mono\">" + esc(p[0]) + "</td><td>" + shown + "</td></tr>";
-    }).join("");
-
-    view.innerHTML = backLink() +
-      '<h2 class="scan-title">Transaction details</h2>' +
-      '<div class="scan-card"><dl class="scan-dl">' +
-      row("Transaction hash", '<span class="mono scan-break">' + t.hash + "</span> " + copyBtn(t.hash)) +
-      row("Status", resultBadge(t) + (t.ok ? "" : '<p class="scan-error">Reverted: ' + esc(t.reason) + "</p>")) +
-      row("Block", blockLink(t.block)) +
-      row("Timestamp", age(t.time) + ' <span class="muted">(' + utc(t.time) + ")</span>") +
-      row("From", addrLink(t.from, true)) +
-      row("To", t.to ? addrLink(t.to, true) : '<span class="muted">—</span>') +
-      row("Contract", addrLink(C.CONTRACT.addr, true)) +
-      row("Function", method(t.type) + '<div class="mono scan-fn scan-break">' + esc(C.FN[t.type]) + "</div>") +
-      row("Lot", lotLink(t.lot)) +
-      (t.type === "Split" ? row("New lots", t.children.map(lotLink).join(", ")) : "") +
-      row("Input data", '<table class="scan-input"><thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead><tbody>' + input + "</tbody></table>") +
-      row("Gas used", num(t.gas)) +
-      "</dl></div>";
-  }
-
-  // ---- Address / company ---------------------------------------------------
-  var MAX_ROWS = 25;
-  function txTable(list) {
-    if (!list.length) return '<p class="muted">No transactions yet.</p>';
-    return '<div class="scan-scroll"><table class="scan-table"><thead><tr><th scope="col">Tx hash</th><th scope="col">Method / lot</th><th scope="col" class="opt">From / to</th><th scope="col">Status</th></tr></thead><tbody>' +
-      list.map(function (t) { return txRow(t); }).join("") + "</tbody></table></div>";
-  }
-  function lotTable(list) {
-    if (!list.length) return '<p class="muted">None right now.</p>';
-    return '<div class="scan-scroll"><table class="scan-table"><thead><tr><th scope="col">Lot</th><th scope="col" class="opt">Part</th><th scope="col" class="num">Qty</th><th scope="col">Status</th></tr></thead><tbody>' +
-      list.map(function (l) {
-        return "<tr><td>" + lotLink(l.id) + '</td><td class="opt">' + esc(l.desc) + '</td><td class="num">' + num(l.qty) + "</td><td>" + statusBadge(l.status) + "</td></tr>";
-      }).join("") + "</tbody></table></div>";
-  }
-  function shown(n, total) { return total > n ? '<p class="scan-note">Showing the latest ' + n + " of " + num(total) + ".</p>" : ""; }
-
-  function renderAddr(addr) {
-    addr = addr.toLowerCase();
-    var e = C.entities[addr];
-    if (!e) return renderNotFound(addr);
-    document.title = e.name + " — SiliconProofScan";
-    var rows = row("Name", esc(e.name)) +
-      row("Role", roleBadge(e.role)) +
-      row("Location", esc(e.place)) +
-      row("Address", '<span class="mono scan-break">' + e.addr + "</span> " + copyBtn(e.addr)) +
-      row("About", esc(e.about));
-    var body = "";
-
-    if (e.role === "contract") {
-      var s = C.stats();
-      rows += row("Lots recorded", num(s.lots)) + row("Transactions (24h)", num(s.tx24));
-      body = '<h3 class="scan-h3">Recent transactions</h3>' + txTable(C.latestTxs(MAX_ROWS));
-    } else if (e.role === "validator") {
-      var sealed = [];
-      for (var i = C.blocks.length - 1; i >= 0 && sealed.length < MAX_ROWS; i--) if (C.blocks[i].validator === addr) sealed.push(C.blocks[i]);
-      body = '<h3 class="scan-h3">Recent blocks sealed</h3><div class="scan-scroll"><table class="scan-table"><thead><tr><th scope="col">Block</th><th scope="col" class="num">Txns</th></tr></thead><tbody>' +
-        sealed.map(function (b) { return "<tr><td>" + blockLink(b.number) + '<span class="scan-sub">' + age(b.time) + '</span></td><td class="num">' + b.txs.length + "</td></tr>"; }).join("") +
-        "</tbody></table></div>";
-    } else {
-      var hashes = C.txsFor(addr);
-      var recent = hashes.slice(-MAX_ROWS).reverse().map(function (h) { return C.txs[h]; });
-      var held = [];
-      var tested = [];
-      Object.keys(C.lots).forEach(function (id) {
-        var l = C.lots[id];
-        if (l.owner === addr && (l.status === "Verified" || l.status === "Flagged" || l.status === "Awaiting test")) held.push(l);
-        if (e.role === "lab" && l.lab === addr && !l.parent) tested.push(l);
-      });
-      held.reverse();
-      tested.reverse();
-      rows += row("Transactions", num(hashes.length));
-      if (e.role === "lab") {
-        rows += row("Reports attested", num(C.labReports(addr)));
-        body = '<h3 class="scan-h3">Lots tested</h3>' + lotTable(tested.slice(0, MAX_ROWS)) + shown(MAX_ROWS, tested.length);
-      } else {
-        rows += row("Lots held", num(held.length));
-        body = '<h3 class="scan-h3">Lots held</h3>' + lotTable(held.slice(0, MAX_ROWS)) + shown(MAX_ROWS, held.length);
-      }
-      body += '<h3 class="scan-h3">Recent transactions</h3>' + txTable(recent) + shown(MAX_ROWS, hashes.length);
-    }
-
-    view.innerHTML = backLink() +
-      '<h2 class="scan-title">' + esc(e.name) + " " + roleBadge(e.role) + "</h2>" +
-      '<div class="scan-card"><dl class="scan-dl">' + rows + "</dl></div>" + body;
-  }
-
-  // ---- Block ---------------------------------------------------------------
-  function renderBlock(n) {
-    var b = C.blockAt(parseInt(n, 10));
-    if (!b) return renderNotFound(n, parseInt(n, 10) < C.firstBlock() ? "The demo explorer only keeps about the last 24 hours of blocks." : "");
-    document.title = "Block " + num(b.number) + " — SiliconProofScan";
-    var list = b.txs.map(function (h) { return C.txs[h]; });
-    var prev = C.blockAt(b.number - 1), next = C.blockAt(b.number + 1);
-    view.innerHTML = backLink() +
-      '<h2 class="scan-title">Block <span class="mono">#' + num(b.number) + "</span></h2>" +
-      '<p class="scan-pager">' + (prev ? '<a href="#block/' + prev.number + '">← Previous</a>' : "") +
-      (next ? '<a href="#block/' + next.number + '">Next →</a>' : "") + "</p>" +
-      '<div class="scan-card"><dl class="scan-dl">' +
-      row("Block height", '<span class="mono">' + num(b.number) + "</span>") +
-      row("Timestamp", age(b.time) + ' <span class="muted">(' + utc(b.time) + ")</span>") +
-      row("Transactions", b.txs.length + (b.txs.length === 1 ? " transaction" : " transactions")) +
-      row("Sealed by", addrLink(b.validator, true)) +
-      row("Block hash", '<span class="mono scan-break">' + b.hash + "</span>") +
-      row("Parent hash", C.blockByHash[b.parentHash]
-        ? '<a class="mono scan-break" href="#block/' + (b.number - 1) + '">' + b.parentHash + "</a>"
-        : '<span class="mono scan-break">' + b.parentHash + "</span>") +
-      row("Size", num(b.size) + " bytes") +
-      "</dl></div>" +
-      '<h3 class="scan-h3">Transactions</h3>' + txTable(list);
-  }
-
-  // ---- Not found / search --------------------------------------------------
-  function renderNotFound(q, extra) {
-    document.title = "Not found — SiliconProofScan";
-    view.innerHTML = backLink() +
-      '<div class="scan-card scan-empty"><h2 class="scan-title">No results</h2>' +
-      "<p>Nothing on the demo network matches <span class=\"mono scan-break\">" + esc(q) + "</span>.</p>" +
-      (extra ? "<p class=\"muted\">" + esc(extra) + "</p>" : "") +
-      '<p class="muted">Search by lot ID (for example <span class="mono">LOT-A7</span>), a transaction hash (0x + 64 characters), a company address (0x + 40 characters), a block number or a company name.</p></div>';
-  }
-
-  function resolve(q) {
-    q = q.trim();
-    if (!q) return "";
-    var lower = q.toLowerCase();
-    if (/^0x[0-9a-f]{64}$/.test(lower)) {
-      if (C.txs[lower]) return "#tx/" + lower;
-      if (C.blockByHash[lower]) return "#block/" + C.blockByHash[lower].number;
-      return "#search/" + encodeURIComponent(q);
-    }
-    if (/^0x[0-9a-f]{40}$/.test(lower)) return "#addr/" + lower;
-    if (/^#?[\d,]+$/.test(q)) return "#block/" + q.replace(/[#,]/g, "");
-    var lotId = q.toUpperCase().replace(/\s+/g, "");
-    if (!/^LOT-/.test(lotId)) lotId = "LOT-" + lotId.replace(/^LOT/, "");
-    if (C.lots[lotId]) return "#lot/" + lotId;
-    var match = Object.keys(C.entities).filter(function (a) { return C.entities[a].name.toLowerCase().indexOf(lower) >= 0; });
-    if (match.length) return "#addr/" + match[0];
-    return "#search/" + encodeURIComponent(q);
-  }
-
-  // ---- Router --------------------------------------------------------------
-  var current = { name: "home", arg: "" };
-  var fromSearch = false;
-  function route() {
-    if (!fromSearch && input) input.value = "";
-    fromSearch = false;
-    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
-    var slash = h.indexOf("/");
-    var name = slash < 0 ? h : h.slice(0, slash);
-    var arg = slash < 0 ? "" : h.slice(slash + 1);
-    var wasHome = current.name === "home";
-    current = { name: name || "home", arg: arg };
-    switch (name) {
-      case "lot": renderLot(arg.toUpperCase()); break;
-      case "tx": renderTx(arg); break;
-      case "addr": renderAddr(arg); break;
-      case "block": renderBlock(arg); break;
-      case "search": renderNotFound(arg); break;
-      default: current.name = "home"; renderHome();
-    }
-    if (current.name !== "home" || !wasHome) {
-      var top = document.getElementById("scan-top");
-      if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView();
-      view.focus({ preventScroll: true });
-    }
-  }
-
-  // Refresh a detail view when a new block touches what it shows.
-  function touches(fresh) {
-    var c = current;
-    if (c.name === "addr" && C.entities[c.arg.toLowerCase()] && C.entities[c.arg.toLowerCase()].role !== "validator") {
-      if (C.entities[c.arg.toLowerCase()].role === "contract") return fresh.some(function (b) { return b.txs.length; });
-      var a = c.arg.toLowerCase();
-      return fresh.some(function (b) { return b.txs.some(function (h) { var t = C.txs[h]; return t.from === a || t.to === a; }); });
-    }
-    if (c.name === "lot") {
-      var id = c.arg.toUpperCase();
-      return fresh.some(function (b) {
-        return b.txs.some(function (h) { var t = C.txs[h]; return t.lot === id || (id.indexOf(t.lot + "-") === 0); });
-      });
-    }
-    if (c.name === "block") return fresh.some(function (b) { return b.number === parseInt(c.arg, 10) + 1; });
-    return false;
-  }
-
-  C.onBlock(function (fresh) {
-    if (current.name === "home") homeAddBlocks(fresh);
-    else if (touches(fresh)) {
-      var y = window.scrollY;
-      route();
-      window.scrollTo(0, y);
-    }
-  });
-
-  // Ages tick every second.
-  setInterval(function () {
-    var els = document.querySelectorAll(".age[data-t]");
-    for (var i = 0; i < els.length; i++) els[i].textContent = ago(+els[i].getAttribute("data-t"));
-  }, 1000);
-
-  // Copy buttons.
-  document.addEventListener("click", function (ev) {
-    var btn = ev.target.closest && ev.target.closest(".scan-copy");
-    if (!btn) return;
-    var text = btn.getAttribute("data-copy");
-    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
-  });
-
-  // Search.
-  if (form && input) {
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var target = resolve(input.value);
-      if (!target) return;
-      fromSearch = true;
-      if (location.hash === target) route(); else location.hash = target;
-    });
-  }
-
-  // Example searches that always exist.
-  var ex = document.getElementById("scan-examples");
-  if (ex) {
-    // Show off a top-level lot with a long custody history.
-    var exLot = "LOT-A7";
-    Object.keys(C.lots).forEach(function (id) {
-      var l = C.lots[id];
-      if (!l.parent && l.status !== "Blocked" && l.txs.length > C.lots[exLot].txs.length) exLot = id;
-    });
-    var failed = C.latestTxs(400).filter(function (t) { return !t.ok; })[0] || C.latestTxs(1)[0];
-    ex.innerHTML = "Try: " + lotLink(exLot) + " · " +
-      '<a href="#tx/' + failed.hash + '">a failed transaction</a> · ' +
-      addrLink(SELLERS[0].addr);
-  }
-
-  window.addEventListener("hashchange", route);
-  route();
-  C.start();
 })();
