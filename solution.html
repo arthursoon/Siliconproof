@@ -41,91 +41,82 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" aria-labelledby="sol-h">
       <div class="container">
         <p class="eyebrow">The solution</p>
-        <h1>A shared record that travels with the lot.</h1>
-        <p class="lead">SiliconProof shows that a lot has valid accredited-lab evidence and an unbroken chain of custody, so the next buyer can check it rather than test it again.</p>
+        <h1 id="sol-h">A shared record that travels with the lot.</h1>
+        <p class="lead">It shows a lot has valid accredited-lab evidence and an unbroken <button type="button" class="term" data-term="chain of custody">chain of custody</button>.</p>
+        <ul class="not-pills" aria-label="What SiliconProof is not">
+          <li>Not a lab</li><li>Not a marketplace</li><li>Not hardware</li>
+        </ul>
       </div>
     </section>
 
-    <section aria-label="What SiliconProof is and is not">
-      <div class="container grid grid-2">
-        <div class="card">
-          <h2 id="is-heading" style="font-size:1.4rem">What SiliconProof is</h2>
-          <ul class="check-list">
-            <li>A verification layer that links each lot to an accredited-lab report</li>
-            <li>A tamper-evident record of every handover, on a permissioned blockchain</li>
-            <li>An API that buyers' systems can query before accepting a lot</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h2 id="isnot-heading" style="font-size:1.4rem">What it is not</h2>
-          <ul class="cross-list">
-            <li><strong>Not a lab.</strong> Accredited labs do the testing; we record their evidence.</li>
-            <li><strong>Not a marketplace.</strong> We don't buy, sell or hold stock.</li>
-            <li><strong>Not hardware.</strong> No tags or readers. It works with existing labels and lot numbers.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="connect-heading">
+    <section aria-labelledby="gap-h">
       <div class="container">
-        <h2 id="connect-heading">We connect what already exists</h2>
-        <p class="lead">Good tools already exist for parts of the problem. SiliconProof joins them at the point where a lot changes hands.</p>
-        <div class="table-wrap" style="margin-top:1.5rem">
-          <table>
-            <caption class="sr-only">Existing solutions SiliconProof connects</caption>
-            <thead>
-              <tr><th scope="col">Existing solution</th><th scope="col">What it does</th><th scope="col">What SiliconProof adds</th><th scope="col">Status</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Accredited test labs</td>
-                <td>Test samples from a lot and issue a report</td>
-                <td>Records the report's hash on-chain so later buyers can check it is the original, unedited report</td>
-                <td><span class="badge badge-planned">Pilot labs planned</span></td>
-              </tr>
-              <tr>
-                <td>ERAI</td>
-                <td>Shares reports of suspect and nonconforming parts</td>
-                <td>Lots matching an ERAI alert get flagged before they change hands</td>
-                <td><span class="badge badge-planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td>SiliconExpert / Nexar</td>
-                <td>Part data: lifecycle, specs and supply information</td>
-                <td>Checks that the part number and specs on a lot are valid</td>
-                <td><span class="badge badge-planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td>Cybord</td>
-                <td>AI visual inspection of components at assembly</td>
-                <td>Inspection results can be attached to the lot's record</td>
-                <td><span class="badge badge-planned">Planned</span></td>
-              </tr>
-              <tr>
-                <td>SEMI T25 / T26</td>
-                <td>Industry standards for traceability data</td>
-                <td>Our lot and transfer records follow these standards</td>
-                <td><span class="badge badge-planned">Planned</span></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="section-head">
+          <h2 id="gap-h">Find the handover gap</h2>
+          <p class="muted">Tap each tool to see what it covers. The handovers stay dark until SiliconProof.</p>
         </div>
-        <p class="source" style="margin-top:.75rem">Partnerships with ERAI, SiliconExpert, Nexar and Cybord are planned, not confirmed.</p>
+        <div class="gap-demo" data-gap>
+          <ol class="sol-chain" aria-label="Supply chain">
+            <li class="sol-node" data-node="maker"><span class="sol-dot" aria-hidden="true"></span>Manufacturer</li>
+            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
+            <li class="sol-node" data-node="lab"><span class="sol-dot" aria-hidden="true"></span>Lab</li>
+            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
+            <li class="sol-node" data-node="dist"><span class="sol-dot" aria-hidden="true"></span>Distributor</li>
+            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
+            <li class="sol-node" data-node="broker"><span class="sol-dot" aria-hidden="true"></span>Broker</li>
+            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
+            <li class="sol-node" data-node="buyer"><span class="sol-dot" aria-hidden="true"></span>Buyer</li>
+          </ol>
+          <p class="gap-status" data-gap-status aria-live="polite">Handover gap: <strong>not covered</strong></p>
+          <div class="tool-cards">
+            <button type="button" class="tool-card" data-covers="lab" aria-pressed="false"><strong>Accredited labs</strong><span>Test the chips once</span></button>
+            <button type="button" class="tool-card" data-covers="broker" aria-pressed="false"><strong>ERAI</strong><span>Suspect-part reports</span><em class="badge badge-planned">Planned</em></button>
+            <button type="button" class="tool-card" data-covers="maker" aria-pressed="false"><strong>Parts data</strong><span>Part numbers and lifecycle</span><em class="badge badge-planned">Planned</em></button>
+            <button type="button" class="tool-card" data-covers="buyer" aria-pressed="false"><strong>AI inspection</strong><span>Checks at assembly</span><em class="badge badge-planned">Planned</em></button>
+            <button type="button" class="tool-card sp" data-covers="gap" aria-pressed="false"><strong>SiliconProof</strong><span>Every handover</span></button>
+          </div>
+          <p class="source">Partnerships are planned, not confirmed. Data formats will follow SEMI T25/T26.</p>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="gap-heading">
+    <section aria-labelledby="plans-h" id="plans">
       <div class="container">
-        <h2 id="gap-heading">The handover gap</h2>
-        <div class="callout">
-          <p>Each tool above checks a lot at <em>one point in time</em>. None of them follows the lot as it passes from seller to seller. The handover is where evidence gets lost, so it's where SiliconProof does its work.</p>
+        <div class="section-head">
+          <h2 id="plans-h">What you get, what you pay</h2>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="how-it-works.html">See how it works</a>
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Customer type">
+            <button type="button" role="tab" id="tab-dist" aria-controls="panel-dist" aria-selected="true">Distributor</button>
+            <button type="button" role="tab" id="tab-buyer" aria-controls="panel-buyer" aria-selected="false" tabindex="-1">Buyer</button>
+            <button type="button" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1">Lab</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-dist" aria-labelledby="tab-dist" tabindex="0">
+            <ul class="gets"><li>Verified seller badge</li><li>Lots sold with their evidence attached</li><li>Sync from your inventory system</li></ul>
+            <p class="pays"><span class="mono">US$499</span>/month + <span class="mono">US$15</span> per lot</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-buyer" aria-labelledby="tab-buyer" tabindex="0" hidden>
+            <ul class="gets"><li>Check any lot in seconds</li><li>Instant alerts on flagged lots</li><li><button type="button" class="term" data-term="API">API</button> for procurement systems</li></ul>
+            <p class="pays">10 free checks/month, then <span class="mono">US$30</span> per check or <span class="mono">US$299</span>/month</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" tabindex="0" hidden>
+            <ul class="gets"><li>Publish a tamper-evident <button type="button" class="term" data-term="hash">hash</button></li><li>Full report stays private</li><li>Earn on every check that uses your report</li></ul>
+            <p class="pays">Free to join · earn <span class="mono">20%</span> of check fees</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="feat-h">
+      <div class="container">
+        <h2 id="feat-h">Try it yourself</h2>
+        <div class="grid grid-3 feature-tiles">
+          <a class="feature-tile" href="how-it-works.html#sync"><span class="feature-icon" aria-hidden="true">&#8644;</span><strong>Syncs with your inventory system</strong><span class="feature-go">Open demo &rarr;</span></a>
+          <a class="feature-tile" href="explorer.html#lot/LOT-A7/access"><span class="feature-icon" aria-hidden="true">&#128274;</span><strong>Each partner sees only what they should</strong><span class="feature-go">Open demo &rarr;</span></a>
+          <a class="feature-tile" href="explorer.html#lot/LOT-A7/alerts"><span class="feature-icon" aria-hidden="true">&#128276;</span><strong>Instant alerts on flagged lots</strong><span class="feature-go">Open demo &rarr;</span></a>
         </div>
       </div>
     </section>

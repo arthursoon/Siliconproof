@@ -41,63 +41,66 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" aria-labelledby="prob-h">
       <div class="container">
         <p class="eyebrow">The problem</p>
-        <h1>Trust breaks at every handover.</h1>
-        <p class="lead">Once chips leave authorised channels, each new buyer starts from zero: no reliable history, no shared evidence, and another test bill.</p>
+        <h1 id="prob-h">Trust breaks at every handover.</h1>
+        <p class="lead">When supply runs short, chips leave the authorised channel and their history is lost.</p>
       </div>
     </section>
 
-    <section aria-labelledby="leak-heading">
-      <div class="container grid grid-2">
-        <div>
-          <h2 id="leak-heading">Chips leak into the open market</h2>
-          <p class="muted">Chips move from the manufacturer to authorised distributors. When supply is tight, buyers turn to brokers and independent distributors. Excess stock, cancelled orders and grey-market resales all push parts outside the authorised chain, and their history is lost along the way.</p>
-        </div>
-        <div class="card">
-          <h3><span class="badge badge-blocked">Risk</span> Relabelled and recycled chips</h3>
-          <p class="muted">Used chips are pulled from scrapped boards, cleaned and remarked. Lower-grade parts are relabelled as higher-grade ones. From the outside they can look identical to genuine stock.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="retest-heading">
+    <section aria-labelledby="leak-h">
       <div class="container">
-        <h2 id="retest-heading">The same lot gets tested again and again</h2>
-        <p class="lead">Because the previous buyer's test report can't be trusted or checked, each new buyer pays an independent lab to test the same lot again.</p>
-        <div class="grid grid-3" style="margin-top:1.5rem">
-          <div class="card stat">
-            <div class="stat-value">US$800–2,000</div>
-            <p class="stat-label">typical cost to re-test one lot</p>
-            <p class="source">Source: <!-- TODO: confirm source for re-test cost -->to be confirmed</p>
-          </div>
-          <div class="card">
-            <h3>Days of delay</h3>
-            <p class="muted">Lots wait in quarantine while results come back, holding up production.</p>
-          </div>
-          <div class="card">
-            <h3>No shared record</h3>
-            <p class="muted">PDF reports can be edited or reused for a different lot. Nobody can see who held the lot in between.</p>
+        <div class="section-head">
+          <h2 id="leak-h">Watch the leak</h2>
+          <p class="muted">Close the authorised gate and see where the chips go.</p>
+        </div>
+        <div class="leak" data-leak>
+          <svg class="leak-svg" data-leak-svg role="img" aria-label="Chips flow from the manufacturer to an authorised distributor and on to a buyer. When the authorised gate closes they divert through the open market, where some turn red."></svg>
+          <div class="leak-controls">
+            <button type="button" class="btn btn-primary" data-gate-toggle aria-pressed="false">Close the gate</button>
+            <ul class="legend">
+              <li><span class="dot tone-verified"></span>Genuine</li>
+              <li><span class="dot tone-blocked"></span><button type="button" class="term" data-tip="Used chips pulled from scrap boards and re-marked, or cheaper chips relabelled as better ones.">Relabelled or recycled</button></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="now-heading">
+    <section aria-labelledby="retest-h">
       <div class="container">
-        <h2 id="now-heading">Why now</h2>
-        <div class="grid grid-2">
-          <div class="card">
-            <h3>AI demand</h3>
-            <p class="muted">Demand for AI hardware is pulling chip supply toward data centres, leaving other buyers short and more reliant on the open market.</p>
+        <div class="section-head">
+          <h2 id="retest-h">The same lot, tested again and again</h2>
+          <p class="muted">Each new buyer can't trust the last report, so they pay to test it again.</p>
+        </div>
+        <div class="retest" data-retest>
+          <div class="retest-lot">
+            <div class="retest-box"><span class="mono">LOT-A7</span><small>1,400 MCUs</small></div>
+            <ol class="retest-buyers" aria-label="Buyers who re-tested this lot"></ol>
           </div>
-          <div class="card">
-            <h3>Shortages</h3>
-            <p class="muted">Every shortage sends more buyers to brokers, and with them more counterfeit and recycled parts entering the supply chain.</p>
+          <div class="retest-side">
+            <p class="retest-label">Spent re-testing one lot</p>
+            <p class="retest-total" aria-live="polite"><span data-retest-total>US$0</span></p>
+            <p class="retest-count muted" data-retest-count>Tested 0 times</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-retest-add>Next buyer</button>
+              <button type="button" class="btn btn-ghost" data-retest-reset>Reset</button>
+            </div>
+            <p class="source">Illustrative: US$1,000 per test. Typical range US$800–2,000 per lot (source to be confirmed). <!-- TODO: confirm source for re-test cost --></p>
           </div>
         </div>
-        <!-- TODO: add WSTS 2026 / ERAI figures here, with the source next to each number. -->
+      </div>
+    </section>
+
+    <section aria-labelledby="now-h">
+      <div class="container">
+        <h2 id="now-h">Why now</h2>
+        <div class="grid grid-2 now-tiles">
+          <div class="card now-tile"><span class="now-icon" aria-hidden="true">AI</span><h3>AI demand</h3><p class="muted">Data centres absorb chip supply.</p></div>
+          <div class="card now-tile"><span class="now-icon" aria-hidden="true">!</span><h3>Shortages</h3><p class="muted">Every shortage sends buyers to brokers.</p></div>
+        </div>
+        <!-- TODO: add WSTS 2026 / ERAI figures with a source next to each number. -->
       </div>
     </section>
   </main>
