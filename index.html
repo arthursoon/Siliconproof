@@ -55,6 +55,7 @@
           <div class="btn-row">
             <a class="btn btn-primary" href="how-it-works.html">How it works</a>
             <a class="btn btn-ghost" href="pricing.html">Pricing</a>
+            <button type="button" class="btn btn-ghost pitch-open" data-pitch-open aria-haspopup="dialog">&#9654; Pitch mode (60 sec)</button>
           </div>
         </div>
         <div class="hero-verify">
@@ -175,6 +176,34 @@
         <div class="video-frame"><div class="placeholder"><strong>Video coming soon</strong><span>SiliconProof opening video</span></div></div>
       </div>
     </section>
+    <dialog id="pitch-dialog" class="pitch-dialog" aria-labelledby="pitch-title">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <h2 id="pitch-title">Pitch mode: LOT-A7 in five steps</h2>
+          <button class="dialog-close" type="button" data-pitch-close aria-label="Close">&times;</button>
+        </div>
+        <p class="pitch-sub"><span class="demo-tag">Demo – simulated data</span> <span class="muted">No wallet or signature needed.</span></p>
+        <div class="sim" data-sim-pitch>
+          <div class="sim-track">
+            <div class="sim-lane" data-lane="0"><span class="sim-role">Distributor</span><span class="sim-co" data-co="0"></span></div>
+            <div class="sim-lane" data-lane="1"><span class="sim-role">Lab</span><span class="sim-co" data-co="1"></span></div>
+            <div class="sim-lane" data-lane="2"><span class="sim-role">Broker</span><span class="sim-co" data-co="2"></span></div>
+            <div class="sim-lane" data-lane="3"><span class="sim-role">Buyer</span><span class="sim-co" data-co="3"></span></div>
+            <div class="sim-token" data-token aria-hidden="true"><span class="mono">A7</span></div>
+            <div class="sim-token sub" data-subtoken aria-hidden="true"><span class="mono">A7-1</span></div>
+            <div class="sim-check" data-check aria-hidden="true"></div>
+          </div>
+          <p class="sim-cap" aria-live="polite"><span class="sim-n" data-sim-n>Step 1 of 5</span> <span data-sim-cap></span> <span data-sim-badge></span></p>
+          <div class="sim-controls">
+            <button type="button" class="btn btn-ghost" data-sim-back>Back</button>
+            <button type="button" class="btn btn-primary" data-sim-next>Next</button>
+          </div>
+          <h3 class="sim-ledger-h">Ledger</h3>
+          <ol class="sim-ledger" data-ledger aria-label="Ledger blocks"></ol>
+        </div>
+        <a class="pitch-more" href="how-it-works.html#simulator">Open the full walkthrough &rarr;</a>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

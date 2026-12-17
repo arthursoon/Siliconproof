@@ -777,6 +777,27 @@ section + section.scan-map { border-top: 0; }
 .sim-block-n { font-size: .7rem; color: var(--muted); }
 .sim-block-h { font-size: .72rem; color: var(--cyan); }
 @keyframes block-drop { from { opacity: 0; transform: translateY(-28px); } to { opacity: 1; transform: none; } }
+/* Home: Pitch mode dialog (reuses the simulator styles) */
+.pitch-dialog {
+  width: min(760px, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem); padding: 0;
+  background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 16px;
+}
+.pitch-dialog::backdrop { background: rgba(4, 8, 16, .8); backdrop-filter: blur(3px); }
+.pitch-dialog[open] { animation: dlg-in .25s ease-out; }
+.pitch-dialog .sim { background: var(--bg); }
+.pitch-dialog .sim-controls .btn { min-height: 44px; }
+.pitch-sub { margin: 0 0 .75rem; font-size: .9rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.pitch-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; font-weight: 600; text-decoration: none; }
+.pitch-open { min-height: 44px; }
+.pitch-dialog .sim-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pitch-dialog .sim-lane { min-width: 0; }
+@media (max-width: 640px) {
+  .pitch-dialog { width: calc(100vw - 1rem); max-width: none; }
+  .pitch-dialog .dialog-inner { padding: 1rem .75rem; }
+  .pitch-dialog .sim { padding: .9rem .6rem; }
+  .pitch-dialog .sim-track { gap: .35rem; }
+  .pitch-dialog .sim-role { font-size: .58rem; letter-spacing: .02em; }
+}
 @media (max-width: 640px) {
   .sim-co { font-size: .7rem; }
   .sim-token { width: 46px; height: 46px; margin-left: -23px; font-size: .7rem; }

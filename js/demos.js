@@ -321,7 +321,8 @@
   });
 
   /* ===== How it works: step-through simulator ================================= */
-  demo("[data-sim]", function (el) {
+  // Shared by the How it works page and Pitch mode on the home page.
+  function initSim(el) {
     var token = $(el, "[data-token]"), sub = $(el, "[data-subtoken]"), checkEl = $(el, "[data-check]");
     var cap = $(el, "[data-sim-cap]"), nEl = $(el, "[data-sim-n]"), badgeEl = $(el, "[data-sim-badge]");
     var ledger = $(el, "[data-ledger]");
@@ -372,7 +373,42 @@
     }
     next.addEventListener("click", function () { if (step < steps.length - 1) { step++; render(true); } });
     back.addEventListener("click", function () { if (step > 0) { step--; render(false); } });
+  }
+  demo("[data-sim]", initSim);
+
+  /* ===== Home: Pitch mode (60 sec) ============================================== */
+  // Opens the LOT-A7 simulator in a dialog. Read-only demo: it never asks for a
+  // wallet, transaction or signature. The simulator starts on first open.
+  demo("[data-pitch-open]", function (btn) {
+    var dlg = document.getElementById("pitch-dialog");
+    if (!dlg) return;
+    var sim = $(dlg, "[data-sim-pitch]");
+    var started = false;
+    btn.addEventListener("click", function () {
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      if (!started) { started = true; initSim(sim); }
+      var next = $(sim, "[data-sim-next]");
+      if (next) next.focus();
+    });
+    $(dlg, "[data-pitch-close]").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // backdrop
+    // Arrow keys step through while the dialog is open. When a step button becomes
+    // disabled at either end, keep focus inside the dialog on the other one.
+    document.addEventListener("keydown", function (e) {
+      if (!dlg.open || (e.target.closest && e.target.closest("input, textarea"))) return;
+      if (e.key === "ArrowRight") { $(sim, "[data-sim-next]").click(); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { $(sim, "[data-sim-back]").click(); e.preventDefault(); }
+      keepFocus();
+    });
+    function keepFocus() {
+      var nextBtn = $(sim, "[data-sim-next]"), backBtn = $(sim, "[data-sim-back]");
+      if (document.activeElement === nextBtn && nextBtn.disabled) backBtn.focus();
+      if (document.activeElement === backBtn && backBtn.disabled) nextBtn.focus();
+      if (!dlg.contains(document.activeElement)) (nextBtn.disabled ? backBtn : nextBtn).focus();
+    }
+    sim.addEventListener("click", function (e) { if (e.target.closest("[data-sim-next], [data-sim-back]")) setTimeout(keepFocus, 0); });
   });
+
 
   /* ===== How it works: real-time API sync ===================================== */
   demo("[data-sync]", function (el) {
