@@ -588,6 +588,20 @@ section + section.scan-map { border-top: 0; }
 .hero-verify-h { font-size: 1.15rem; margin-bottom: .75rem; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 
+/* Home: trust strip of proof badges under the hero */
+section.trust { padding: 0 0 2rem; border-top: 0; background: var(--bg); }
+.trust-strip { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; }
+.trust-badge {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; min-height: 44px;
+  padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); font-size: .9rem;
+}
+.trust-badge:hover { border-color: var(--cyan); }
+.trust-badge a { color: var(--text); font-weight: 600; text-decoration: none; }
+.trust-badge a:hover { color: var(--cyan); }
+.trust-icon { color: var(--green); font-weight: 700; }
+.trust-std { color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+@media (max-width: 640px) { .trust-strip { flex-direction: column; align-items: stretch; } .trust-badge { border-radius: 12px; } }
+
 /* Home scroll story */
 .story { padding: 0; position: relative; }
 .story.is-scrolly { height: 430vh; }
