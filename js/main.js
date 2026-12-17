@@ -344,11 +344,9 @@
   });
 
   /* ---- Smooth page transitions --------------------------------------------- */
-  // Browsers with cross-document view transitions use the CSS rule in style.css;
-  // others get a short fade-out before leaving the page.
-  var nativeVT = "onpagereveal" in window;
+  // A short fade-out before leaving the page; the next page fades in (style.css).
   document.addEventListener("click", function (e) {
-    if (nativeVT || reducedMotion() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (reducedMotion() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || a.target || a.hasAttribute("download")) return;
     var href = a.getAttribute("href");
