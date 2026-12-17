@@ -739,6 +739,22 @@ section + section.scan-map { border-top: 0; }
 .feature-icon { font-size: 1.6rem; color: var(--cyan); }
 .feature-go { color: var(--cyan); font-size: .9rem; }
 
+/* Solution: buyer industry chips */
+.industries { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; max-width: 760px; }
+.ind-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ind-chip {
+  min-height: 44px; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; font-weight: 600;
+  background: var(--bg-3); color: var(--text); border: 1px solid var(--line); transition: border-color .2s, background .2s;
+}
+.ind-chip:hover { border-color: var(--cyan); }
+.ind-chip[aria-pressed="true"] { background: rgba(64, 140, 255, .18); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ind-panel { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); min-height: 4.5rem; }
+.ind-why { margin: 0 0 .4rem; font-size: 1.05rem; }
+.ind-shown .ind-why { animation: page-in .3s ease-out; }
+.ind-fig { margin: 0; font-size: .82rem; color: var(--muted); }
+.todo { font-family: var(--mono); color: var(--amber); }
+@media (prefers-reduced-motion: reduce) { .ind-chip { transition: none; } .ind-shown .ind-why { animation: none; } }
+
 /* =====================================================================
    Stage 3: How it works, Pricing, Team
    ===================================================================== */
