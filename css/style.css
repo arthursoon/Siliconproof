@@ -97,6 +97,22 @@ body.leaving main { opacity: 0; transition: opacity .16s ease-in; }
 }
 .site-nav a:hover { color: var(--text); background: var(--bg-3); }
 .site-nav a[aria-current="page"] { color: var(--text); background: var(--bg-3); box-shadow: inset 0 -2px 0 var(--accent); }
+/* Pitch order: numbered steps Problem → Pricing */
+.nav-step {
+  display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-right: .3rem; border-radius: 50%;
+  font-family: var(--mono); font-size: .65rem; font-weight: 700; background: var(--bg-3); color: var(--cyan); vertical-align: 1px;
+}
+.site-nav a[aria-current="page"] .nav-step { background: var(--cyan); color: var(--bg); }
+@media (min-width: 1001px) {
+  .site-nav .nav-story { display: flex; align-items: center; }
+  .site-nav .nav-story:not(.step-last)::after { content: "\2192"; color: #4A5C80; font-size: .75rem; margin: 0 -.1rem 0 .05rem; }
+  .site-nav a { padding: .45rem .5rem; }
+}
+.pitch-next { padding: 2.5rem 0; }
+.pitch-next-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .75rem 1.25rem; }
+.pitch-step { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.pitch-next-btn { min-height: 44px; display: inline-flex; align-items: center; font-size: 1.05rem; }
+@media (max-width: 640px) { .pitch-next-inner { justify-content: stretch; } .pitch-next-btn { flex: 1; justify-content: center; } }
 
 .bell {
   position: relative; width: 40px; height: 40px; flex: none; border-radius: 10px; cursor: pointer;
