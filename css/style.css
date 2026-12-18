@@ -49,8 +49,8 @@ button { font: inherit; }
 .container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
 
 /* ---------- Page transitions ---------- */
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+/* Pages fade in on load and fade out before leaving (js/main.js). Native cross-document
+   view transitions are not used: Chrome logs console errors when a click interrupts one. */
 main { display: block; animation: page-in .35s ease-out both; }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 body.leaving main { opacity: 0; transition: opacity .16s ease-in; }
