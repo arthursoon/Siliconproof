@@ -297,6 +297,21 @@
     });
   });
 
+  /* ===== Solution: buyer industries ========================================== */
+  demo("[data-industries]", function (el) {
+    var chips = $$(el, ".ind-chip");
+    var why = $(el, ".ind-why"), fig = $(el, ".ind-fig");
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+        why.textContent = c.getAttribute("data-why");
+        why.classList.toggle("muted", false);
+        fig.hidden = false;
+        el.classList.toggle("ind-shown", false); void el.offsetWidth; el.classList.toggle("ind-shown", true);
+      });
+    });
+  });
+
   /* ===== Tabs (accessible tablist) ============================================ */
   demo("[data-tabs]", function (el) {
     var tabs = $$(el, '[role="tab"]');

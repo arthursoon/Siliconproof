@@ -83,6 +83,28 @@
       </div>
     </section>
 
+    <section aria-labelledby="ind-h">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ind-h">Where fake chips hurt most</h2>
+          <p class="muted">Tap a buyer industry.</p>
+        </div>
+        <div class="industries" data-industries>
+          <div class="ind-chips" role="group" aria-label="Buyer industries">
+            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="A fake chip in a brake or airbag module could fail on the road, years after the car was built.">Automotive</button>
+            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="Factory controllers run for years, so a recycled chip can fail long after it was fitted.">Industrial</button>
+            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="Aircraft and defence systems need every part traced to its source, because one failure can cost lives.">Aerospace &amp; defence</button>
+            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="A failed chip in a patient monitor or infusion pump can put a patient at risk.">Medical devices</button>
+          </div>
+          <div class="ind-panel" id="ind-panel" aria-live="polite">
+            <p class="ind-why muted">Pick an industry above.</p>
+            <!-- TODO: add one cited figure per industry (with its source) once the group has one. -->
+            <p class="ind-fig" hidden>Figure: <span class="todo">[TODO: cited figure]</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="plans-h" id="plans">
       <div class="container">
         <div class="section-head">
