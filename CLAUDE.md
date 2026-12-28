@@ -32,7 +32,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Fictional company names only. No "demo" or "fictional" pills or banners; the footer line below is the only place that says it. The simulated network is identified by its section heading, and calculators say "Illustrative".
 
 ## Pages (shared header nav, one "Verify a Lot" button and footer on every page)
-1. `index.html` Platform: hero with lot check and 3D wafer, count-up figures and a ticker of the eight real transactions, overview film, "Try it" lot record, the handover-gap chain, sandbox (split a lot, break a seal, change one letter), closing call to action.
+1. `index.html` Platform: hero with lot check and 3D wafer, count-up figures and a ticker of the eight real transactions, overview film, "Try it" lot record, the handover-gap chain, competitor comparison, sandbox (split a lot, break a seal, change one letter), closing call to action.
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.
 3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the walkthrough film, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
 4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, earn 20% of check fees that use their report. Calculator (illustrative).
@@ -50,5 +50,5 @@ Footer on every page: "Ngee Ann Polytechnic TMBI Project · Ethereum Sepolia Tes
 ## Wording rules
 - Never say SiliconProof "proves every chip is authentic". Say it shows a lot has valid accredited-lab evidence and an unbroken chain of custody.
 - Partnerships with ERAI, SiliconExpert, Nexar and Cybord are planned, not confirmed.
-- Cite sources for any statistic shown. The US$1.51tn chip-sales figure is a WSTS forecast (June 2026), so call it a forecast.
+- Cite sources for any statistic shown. The US$1.8tn chip-sales figure is the WSTS Autumn 2026 forecast (Dec 2026), so call it a forecast and label it "2026 forecast · WSTS Autumn 2026 (Dec 2026)".
 - In the films, no text is smaller than 28 px at 1080p.
