@@ -47,13 +47,13 @@
 
   /* ===== Platform: endless ticker. A hidden copy of the list closes the loop. ======== */
   demo("[data-ticker]", function (el) {
-    var list = $(el, "ul"), pause = $(el, ".ticker-pause");
+    var view = $(el, ".ticker-view"), list = $(view, "ul"), pause = $(el, ".ticker-pause");
     if (UI.reducedMotion()) { pause.hidden = true; return; }
     var track = document.createElement("div"), copy = list.cloneNode(true);
     track.className = "ticker-track";
     copy.setAttribute("aria-hidden", "true");
     copy.querySelectorAll("a").forEach(function (a) { a.tabIndex = -1; });
-    el.insertBefore(track, list); track.appendChild(list); track.appendChild(copy);
+    view.insertBefore(track, list); track.appendChild(list); track.appendChild(copy);
     el.classList.add("is-moving");
     pause.addEventListener("click", function () {
       var stop = el.classList.toggle("is-paused");
