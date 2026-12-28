@@ -3,6 +3,21 @@
 (function () {
   "use strict";
 
+  // Closed tab panels wait in a <template>, so the page never shows all of them stacked.
+  document.querySelectorAll("template[data-panel]").forEach(function (t) { t.replaceWith(t.content); });
+
+  // Films: one large play button, then the browser's own controls.
+  document.querySelectorAll("[data-film]").forEach(function (film) {
+    var video = film.querySelector("video");
+    video.controls = false;
+    film.querySelector("[data-film-play]").addEventListener("click", function () {
+      video.focus();
+      var started = video.play();
+      if (started) started.catch(function () {});
+    });
+    video.addEventListener("play", function () { video.controls = true; film.classList.add("is-started"); });
+  });
+
   var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function reducedMotion() { return !!(reduceQuery && reduceQuery.matches); }
 

@@ -11,9 +11,10 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Each feature starts inside its own guard (`part()` in `js/sepolia.js`, `try` in `js/chip3d.js` and `js/rpc.js`), so one failure cannot stop the rest. Hide script-only controls with `.needs-js`, and never hide content for an animation.
 - Pages must never wait for the live RPC. Show recorded data first, then add the live check. It is read-only: no wallet, no keys.
 - **Whenever any CSS or JS file changes, change the `?v=` value on every stylesheet and script link in every page.** GitHub Pages lets browsers cache files for 10 minutes, so without this a new page can load with old CSS or JS and look broken.
-- The site itself uses no npm. The contract tooling in `poc/` does, and is never loaded by the site.
+- The site itself uses no npm. The contract tooling in `poc/` and the film tooling in `remotion/` do, and neither is loaded by the site.
+- Tabs: only the open panel is in the page markup. Closed panels sit in `<template data-panel>`, which `js/app.js` puts in place on load.
 - Respect `prefers-reduced-motion` in every animation.
-- Images in `assets/img/`, videos in `assets/video/`. Keep files under 10 MB; embed long videos from YouTube (unlisted) instead.
+- Images in `assets/img/`, films and captions in `public/videos/`. Keep files under 10 MB; embed longer videos from YouTube (unlisted) instead. The two films are made in `remotion/` (see its README); re-render them when a figure, price or transaction they show changes.
 - Mobile-friendly (works at 375 px wide). Accessible: alt text on every image, good contrast.
 - No trackers, no analytics, no forms that collect personal data.
 - Work on a new branch and open a pull request for each change; never push straight to `main`.
@@ -31,11 +32,11 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Fictional company names only. No "demo" or "fictional" pills or banners. The simulated network is identified by its section heading, and calculators say "Illustrative".
 
 ## Pages (shared header nav, one "Verify a Lot" button and footer on every page)
-1. `index.html` Platform: hero with lot check and 3D wafer and chip, lot record, ERAI figure and coverage table, sandbox (split and lineage, quarantine, SHA-256 avalanche).
+1. `index.html` Platform: hero with lot check and 3D wafer and chip, lot record, overview film, ERAI figure and coverage table, sandbox (split and lineage, quarantine, SHA-256 avalanche).
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.
-3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
+3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the walkthrough film, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
 4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, earn 20% of check fees that use their report. Calculator (illustrative).
-5. `company.html` Company: background, vision, planned integrations, team (placeholders until the group confirms), collaboration and accountability.
+5. `company.html` Company: background, vision, ESG and green finance (expected, not measured), planned integrations, team (placeholders until the group confirms), team collaboration and challenges overcome. List only challenges with evidence.
 
 `network.html`, `problem.html`, `solution.html`, `how-it-works.html`, `team.html` and `poc.html` only redirect, so old links keep working.
 

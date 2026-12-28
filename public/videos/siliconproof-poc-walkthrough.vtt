@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:02.449
+This is the SiliconProof registry,
+
+00:00:02.489 --> 00:00:05.349
+a smart contract live on Ethereum Sepolia,
+
+00:00:05.389 --> 00:00:07.484
+standing in for Hyperledger Besu.
+
+00:00:07.524 --> 00:00:09.777
+Four test wallets play the supply chain,
+
+00:00:09.817 --> 00:00:11.815
+and eight transactions tell the story.
+
+00:00:12.950 --> 00:00:17.629
+A distributor registers Lot A7, fourteen hundred chips from the open market.
+
+00:00:17.669 --> 00:00:20.577
+It starts unverified, so it cannot be sold.
+
+00:00:22.417 --> 00:00:25.144
+The lab keeps its encrypted report off the chain,
+
+00:00:25.184 --> 00:00:28.674
+and writes the SHA-256 hash to the contract.
+
+00:00:28.714 --> 00:00:30.311
+The lot is now verified.
+
+00:00:32.117 --> 00:00:36.881
+Custody moves to a broker only after the seal and the quantity both match the registry.
+
+00:00:38.717 --> 00:00:40.690
+The broker splits off one chip.
+
+00:00:40.730 --> 00:00:42.680
+It gets its own record and seal,
+
+00:00:42.720 --> 00:00:45.544
+and the parent falls to thirteen hundred and ninety-nine.
+
+00:00:45.584 --> 00:00:47.133
+The total never changes.
+
+00:00:48.950 --> 00:00:50.887
+A buyer checks that single chip.
+
+00:00:50.927 --> 00:00:55.533
+The lab, the report hash and the seal all match, back to the original lot.
+
+00:00:57.350 --> 00:00:59.080
+Now, three attacks.
+
+00:00:59.120 --> 00:01:01.908
+The distributor tries to sell the same lot twice.
+
+00:01:01.948 --> 00:01:05.062
+It is no longer the holder, so the contract blocks it.
+
+00:01:06.883 --> 00:01:10.325
+Next, a sale of Lot C2, which the lab rejected.
+
+00:01:10.365 --> 00:01:11.076
+Blocked.
+
+00:01:13.483 --> 00:01:17.398
+Last, a shipment with a broken seal, and two hundred chips missing.
+
+00:01:17.438 --> 00:01:18.356
+Blocked again.
+
+00:01:20.783 --> 00:01:21.919
+Five confirmed.
+
+00:01:21.959 --> 00:01:22.987
+Three blocked.
+
+00:01:23.027 --> 00:01:26.810
+All eight are on a public ledger, so open any hash on Etherscan,
+
+00:01:26.850 --> 00:01:28.010
+and check it yourself.
