@@ -152,12 +152,18 @@ tbody th { color: var(--text); font-size: .9375rem; }
 .stat { padding: 1.75rem 1.5rem; } .stat + .stat { border-left: 1px solid var(--line); } .stat:first-child { padding-left: 0; }
 .stat strong { display: block; font: 700 clamp(2rem, 3.3vw, 2.875rem)/1.1 var(--display); letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat span { display: block; margin-top: .5rem; font-size: .9688rem; } .stat small { display: block; margin-top: .2rem; font-size: .8125rem; color: var(--muted); }
-.ticker { position: relative; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.ticker { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+.ticker-view { --fade: 48px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .ticker ul { display: flex; margin: 0; padding: 0; list-style: none; } .ticker li { flex: none; }
 .ticker a { display: flex; align-items: center; gap: .75rem; min-height: 60px; padding: 0 1.75rem; border-right: 1px solid var(--line); font-size: .9063rem; color: var(--text); text-decoration: none; white-space: nowrap; transition: background .2s; } .ticker a:hover { background: rgba(255, 255, 255, .05); } .ticker .mono { color: var(--muted); }
-.ticker.is-moving { overflow: hidden; } .ticker-track { display: flex; width: max-content; animation: ticker 60s linear infinite; } .ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker.is-paused .ticker-track { animation-play-state: paused; }
+.ticker a:focus-visible { outline-offset: -3px; }
+.ticker .ticker-cap { flex: none; padding: 0 1.25rem 0 max(1.5rem, calc((100vw - var(--max)) / 2)); font-size: .75rem; color: var(--accent); background: var(--bg-2); }
+.ticker.is-moving .ticker-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.ticker.is-moving .ticker-view:focus-within { -webkit-mask-image: none; mask-image: none; }
+.ticker-track { display: flex; width: max-content; animation: ticker 60s linear infinite; }
+.ticker-view:hover .ticker-track, .ticker-view:focus-within .ticker-track, .ticker.is-paused .ticker-track { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
-.ticker-pause { position: absolute; right: 0; top: 0; bottom: 0; padding: 0 1.5rem 0 3rem; border: 0; font-size: .8125rem; font-weight: 500; color: var(--text); background: linear-gradient(90deg, transparent, var(--bg) 45%); cursor: pointer; }
+.ticker-pause { flex: none; min-width: 72px; padding: 0 max(1.5rem, calc((100vw - var(--max)) / 2)) 0 1.25rem; border: 0; border-left: 1px solid var(--line); background: var(--bg-2); font-size: .8125rem; font-weight: 500; color: var(--text); cursor: pointer; }
 .try-lots { margin: 0 0 1.25rem; } .try-lots button { min-height: 44px; padding-inline: 1.1rem; font-size: .9063rem; }
 
 /* Lot record */
@@ -457,7 +463,7 @@ tbody th { color: var(--text); font-size: .9375rem; }
   .site-header .btn { padding-inline: .85rem; font-size: .875rem; }
   .stage { height: 330px; margin-inline: -1rem; } .stage-hint { display: none; } .hero h1 { font-size: 2.625rem; }
   .stats { margin-top: 1.5rem; } .stat { padding: 1.25rem .9rem; } .stat strong { font-size: 1.75rem; } .stat span { font-size: .875rem; }
-  .ticker a { padding: 0 1.1rem; font-size: .8438rem; } .ticker-pause { padding: 0 1.25rem 0 2.5rem; }
+  .ticker-view { --fade: 24px; } .ticker a { padding: 0 1.1rem; font-size: .8438rem; } .ticker .ticker-cap { display: none; } .ticker-pause { padding: 0 1rem; }
   .cta { padding: 2.25rem 1.5rem 15rem; } .cta img { top: auto; bottom: -3.5rem; right: -12%; width: 124%; transform: none; } .cta .btn { width: 100%; }
   .bento.c2, .bento.c3, .bento.c4 { grid-template-columns: minmax(0, 1fr); } .bento.tele, .bento.team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .bento.tele > .card { padding: 1rem 1.1rem; } .tele strong { font-size: 1.25rem; } .tele span { font-size: .75rem; } .page-head.is-compact { padding-top: 2.25rem; } .bento.team > .card { padding: 1.25rem; }
