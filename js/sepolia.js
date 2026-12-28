@@ -1,5 +1,5 @@
-// SiliconProof: real Sepolia records. The only data source is src/data/poc-results.json,
-// written by poc/scripts/run-poc.mjs. Nothing here is simulated.
+// SiliconProof: real Sepolia records. Uses the embedded copy in js/poc-data.js, and falls back
+// to src/data/poc-results.json. Both are written by poc/scripts/run-poc.mjs.
 (function () {
   "use strict";
   var UI = window.SPUI, esc = UI.esc, num = UI.num;
@@ -7,10 +7,11 @@
   var FAIL = '<p class="record-empty">The Sepolia records did not load. Refresh the page to try again.</p>';
 
   function load() {
-    loading = loading || fetch("src/data/poc-results.json").then(function (r) {
+    var source = window.SP_POC ? Promise.resolve(window.SP_POC) : fetch("src/data/poc-results.json").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
-    }).then(function (d) {
+    });
+    loading = loading || source.then(function (d) {
       d.by = {};
       d.scenarios.forEach(function (s) { d.by[s.key] = s; });
       return d;
@@ -43,8 +44,8 @@
     };
   }
   var NOTE = {
-    Verified: "Valid accredited-lab evidence and an unbroken chain of custody. This does not guarantee that every chip is authentic.",
-    Rejected: "The lab rejected this lot. The contract refuses every transfer."
+    Verified: "Valid lab evidence and unbroken custody. Not a guarantee that every chip is authentic.",
+    Rejected: "Rejected by the lab. Every transfer is refused."
   };
   function recordHTML(d, id, lot) {
     function row(k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; }
@@ -54,7 +55,7 @@
       (lot.report ? row("SHA-256", '<span class="mono">' + UI.short(lot.report, 14, 10) + "</span>") : "") +
       row("Seal", '<span class="mono">' + esc(lot.seal) + "</span>") + '</dl><ol class="trail" aria-label="Custody history">' +
       lot.trail.map(function (t) { return "<li" + (t[2] || t[1].status === "reverted" ? ' class="is-bad"' : "") + "><span>" + t[0] + "</span>" + txLink(t[1]) + "</li>"; }).join("") +
-      '</ol><p class="record-foot">Ethereum Sepolia test network, recorded ' + utc(d.deployedAt).slice(0, 10) + ". Sample lots and companies are fictional.</p></article>";
+      '</ol><p class="record-foot">Ethereum Sepolia, recorded ' + utc(d.deployedAt).slice(0, 10) + "</p></article>";
   }
   function renderRecord(box, q) {
     return load().then(function (d) {

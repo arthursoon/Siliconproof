@@ -1,6 +1,6 @@
-// The simulated SiliconProof demo network: the single source of data for every
-// page (explorer, journey map, demos, the "Verify a lot" search).
-// Everything here is fake ("Demo – simulated data"). The chain is generated in
+// The simulated SiliconProof network: the source of data for every
+// simulated view (network section of the Explorer, inventory demo).
+// Everything here is generated, not real. The chain is generated in
 // the browser from a fixed seed, so the same history appears on every visit,
 // then a new block is made every 4 seconds. Nothing is sent anywhere.
 // Call SPChain.boot() before reading data; SPChain.start() adds live blocks.
@@ -11,7 +11,6 @@
   var DAY_BLOCKS = 86400000 / BLOCK_MS;      // 21,600 blocks in 24 hours
   var GENESIS_MS = Date.UTC(2026, 10, 1);    // demo network "launched" 1 Nov 2026
   var SEED = 20270127;                       // pitch day
-  var DEMO_LABEL = "Demo – simulated data";
 
   // Seeded random numbers (mulberry32) so the history is the same every time.
   function mulberry32(a) {
@@ -85,7 +84,7 @@
   var SELLERS = [ORION, STRAIT, KOWLOON, SEOULSEMI];
   var LABS = [ASIATEST, FORMOSA];
   var BUYERS = [LARKSPUR, TANJONG, KANTO];
-  var CONTRACT = entity("SiliconProof Registry", "contract", "Contract", null, "Demo network",
+  var CONTRACT = entity("SiliconProof Registry", "contract", "Contract", null, "Simulated network",
     "The smart contract that records lots, lab attestations, transfers, splits, scraps and flags.");
   var VALIDATORS = [
     entity("Validator node SG-1", "validator", "Validator", "singapore", "Singapore", "Consortium node that seals blocks."),
@@ -130,7 +129,7 @@
   // The LOT-A7 lab report. Its real SHA-256 is the report hash recorded on-chain,
   // so the hash tamper demo can check it in the browser with Web Crypto.
   var REPORT_A7 = [
-    "TEST REPORT AT-2611-0417 (" + DEMO_LABEL + ")",
+    "TEST REPORT AT-2611-0417",
     "Lab: AsiaTest Labs, Penang (accredited)",
     "Lot: LOT-A7",
     "Part: SPX-M32F4 32-bit MCU, LQFP-64",
@@ -144,7 +143,7 @@
     "Electrical test at 25 C: PASS",
     "Result: PASS"
   ].join("\n");
-  var REPORT_A7_HASH = "0x61b4e60a86695899e438ff7cc2d255f15c91864803759a72a38d7ec0a50e4a4c";
+  var REPORT_A7_HASH = "0x214b721d61e22ce7be323007ca28cd1c7b8d8cf02538dca8c7957b6f72a8ac7a";
 
   // ---- Chain state ---------------------------------------------------------
   var blocks = [];          // oldest first
@@ -588,7 +587,7 @@
     var root = familyRoot(lot);
     var pass = lot.status !== "Blocked";
     return [
-      "TEST REPORT AT-" + hashText(root.id, 6).toUpperCase() + " (" + DEMO_LABEL + ")",
+      "TEST REPORT AT-" + hashText(root.id, 6).toUpperCase() + "",
       "Lab: " + entities[lot.lab].name + " (accredited)",
       "Lot: " + root.id,
       "Part: " + lot.partNo + " " + lot.desc,
@@ -612,7 +611,6 @@
 
   window.SPChain = {
     BLOCK_MS: BLOCK_MS,
-    DEMO_LABEL: DEMO_LABEL,
     ROLE_LABEL: ROLE_LABEL,
     FN: FN,
     CONTRACT: CONTRACT,
