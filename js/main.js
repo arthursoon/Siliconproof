@@ -29,7 +29,6 @@
     "Scrapped": "badge-blocked", "Awaiting test": "badge-pending"
   };
   function statusBadge(s) { return '<span class="badge ' + (STATUS_CLASS[s] || "badge-planned") + '">' + esc(s) + "</span>"; }
-  function demoTag() { return '<span class="demo-tag">Demo – simulated data</span>'; }
   function qtyText(q) { return num(q) + (q === 1 ? " chip" : " pcs"); }
 
   function copyBtn(text) { return '<button type="button" class="scan-copy" data-copy="' + esc(text) + '" aria-label="Copy to clipboard">Copy</button>'; }
@@ -52,7 +51,7 @@
     });
   }
 
-  /* ---- Count-up numbers (simulated network page) ------------------------ */
+  /* ---- Count-up numbers (simulated network) ------------------------ */
   function countUp(el, target, opts) {
     opts = opts || {};
     var prefix = el.getAttribute("data-prefix") || "";
@@ -168,7 +167,7 @@
     }, function () {});
   });
 
-  /* ---- Alert inbox storage (simulated network page) ------------------------ */
+  /* ---- Alert inbox storage (simulated network) ------------------------ */
   var KEY = "sp-demo-alerts";
   function loadAlerts() { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function saveAlerts(list) { try { sessionStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} document.dispatchEvent(new CustomEvent("sp-alerts")); }
@@ -177,7 +176,7 @@
 
   window.SPUI = {
     esc: esc, num: num, short: short, ago: ago, qtyText: qtyText,
-    statusBadge: statusBadge, demoTag: demoTag, reducedMotion: reducedMotion,
+    statusBadge: statusBadge, reducedMotion: reducedMotion,
     withChain: withChain,
     countUp: countUp, addAlerts: addAlerts, clearAlerts: clearAlerts, loadAlerts: loadAlerts,
     copyBtn: copyBtn

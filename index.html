@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%231D4ED8'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=45cd0a64">
 </head>
 <body data-page="index">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,8 +36,8 @@
       <div class="container hero-grid">
         <div>
           <h1 id="hero-h">Cryptographic provenance for open-market semiconductors</h1>
-          <p class="lead">SiliconProof links one accredited-lab report to a chip lot. Every handover is then checked for the right holder, seal and quantity.</p>
-          <label class="verify-label" for="hero-q">Verify a lot on our Sepolia contract</label>
+          <p class="lead">One accredited lab report, checked at every handover.</p>
+          <label class="verify-label" for="hero-q">Verify a lot</label>
           <form class="verify-form" data-hero-verify role="search">
             <input id="hero-q" type="text" value="LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
             <button class="btn btn-primary" type="submit">Verify</button>
@@ -66,21 +66,21 @@
     <section class="section tint" aria-labelledby="gap-h">
       <div class="container split">
         <div class="head">
-          <h2 id="gap-h">Evidence does not travel with the chips</h2>
-          <p>When supply is short, buyers turn to the open market. Each one re-tests the same lot, because the last buyer’s paperwork cannot be checked.</p>
-          <div class="figure-line"><strong>1,055</strong><span class="muted">suspect counterfeit and nonconforming parts reported to ERAI in 2024, up 25% on 2023.</span>
+          <h2 id="gap-h">Lab evidence stops at handover</h2>
+          <p>So every new buyer tests the same lot again.</p>
+          <div class="figure-line"><strong>1,055</strong><span class="muted">suspect or nonconforming parts reported in 2024</span>
             <p class="source">Source: <a href="https://www.erai.com/erai_blog/3187/2024_annual_report" target="_blank" rel="noopener">ERAI 2024 Annual Report</a></p></div>
         </div>
         <div class="panel">
           <table class="coverage stackable">
             <caption class="sr-only">What each part of the industry covers today</caption>
-            <thead><tr><th scope="col">Source of trust</th><th scope="col">What it covers</th><th scope="col">Every handover</th></tr></thead>
+            <thead><tr><th scope="col">Source of trust</th><th scope="col">Covers</th><th scope="col">Every handover</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Accredited labs</th><td>Test the chips once, to <button type="button" class="term" data-term="AS6171">AS6171</button></td><td data-l="Every handover">No</td></tr>
-              <tr><th scope="row">Suspect-part databases</th><td>Record parts already reported</td><td data-l="Every handover">No</td></tr>
-              <tr><th scope="row">Parts data</th><td>Part numbers and lifecycle status</td><td data-l="Every handover">No</td></tr>
-              <tr><th scope="row">AI visual inspection</th><td>Checks parts at assembly</td><td data-l="Every handover">No</td></tr>
-              <tr class="is-us"><th scope="row">SiliconProof</th><td>Links the lab evidence to each holder</td><td data-l="Every handover"><span class="yes">Yes</span></td></tr>
+              <tr><th scope="row">Accredited labs</th><td>One <button type="button" class="term" data-term="AS6171">AS6171</button> test</td><td data-l="Every handover">No</td></tr>
+              <tr><th scope="row">Suspect-part databases</th><td>Known suspect parts</td><td data-l="Every handover">No</td></tr>
+              <tr><th scope="row">Parts data</th><td>Part numbers</td><td data-l="Every handover">No</td></tr>
+              <tr><th scope="row">AI visual inspection</th><td>Assembly line</td><td data-l="Every handover">No</td></tr>
+              <tr class="is-us"><th scope="row">SiliconProof</th><td>Lab evidence and custody</td><td data-l="Every handover"><span class="yes">Yes</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -89,55 +89,23 @@
 
     <section class="section" id="custody" aria-labelledby="cust-h">
       <div class="container">
-        <div class="head"><h2 id="cust-h">Custody and lot-split architecture</h2><p>Four rules carry a lab result from the first lot down to a single chip.</p></div>
-        <div class="custody" data-tabs>
-          <div class="custody-tabs" role="tablist" aria-label="Custody and split rules" aria-orientation="vertical">
-            <button type="button" role="tab" id="t-evidence" aria-controls="p-evidence" aria-selected="true"><strong>Anchor the lab report</strong><span>The report stays private. Its fingerprint is public.</span></button>
-            <button type="button" role="tab" id="t-transfer" aria-controls="p-transfer" aria-selected="false" tabindex="-1"><strong>Transfer under seal</strong><span>Holder, seal and quantity must all match.</span></button>
-            <button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="false" tabindex="-1"><strong>Split to one chip</strong><span>Units leave the parent exactly as they enter the child.</span></button>
-            <button type="button" role="tab" id="t-semi" aria-controls="p-semi" aria-selected="false" tabindex="-1"><strong>Follow SEMI T25 and T26</strong><span>Fields are designed around the industry’s ledger standards.</span></button>
+        <div class="head"><h2 id="cust-h">Custody and lot-split architecture</h2><p>From lab report to single chip.</p></div>
+        <div data-tabs>
+          <div class="flow-tabs" role="tablist" aria-label="Custody steps"><button type="button" role="tab" id="t-attest" aria-controls="p-attest" aria-selected="true">Lab Attestation</button><button type="button" role="tab" id="t-transfer" aria-controls="p-transfer" aria-selected="false" tabindex=-1>Sealed Transfer</button><button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="false" tabindex=-1>1-Chip Split</button></div>
+          <div class="panel flow" role="tabpanel" id="p-attest" aria-labelledby="t-attest">
+            <div class="flow-head"><h3>Anchor the lab report</h3><p>Private file, public hash.</p></div>
+            <div class="flow-grid"><div class="node"><div class="node-top"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#93B4FD" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 7h11l6 6v20H12z"/><path d="M23 7v6h6M16 19h9M16 24h9M16 29h5"/></svg><div><strong>AS6171 report</strong><small>Off-chain</small></div></div><dl><div><dt>Encryption</dt><dd>AES-256</dd></div><div><dt>Access</dt><dd>By approval</dd></div><div><dt>Lot</dt><dd class=mono>LOT-A7</dd></div></dl></div><div class="wire"><span>SHA-256</span></div><div class="node"><div class="node-top"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#93B4FD" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 6l12 6-12 6-12-6z"/><path d="M8 20l12 6 12-6M8 28l12 6 12-6"/></svg><div><strong>Sepolia registry</strong><small>On-chain</small></div></div><dl><div><dt>Report hash</dt><dd class=mono>0xe21a…5b7b</dd></div><div><dt>Attested by</dt><dd>Accredited lab</dd></div><div><dt>Status</dt><dd>Verified</dd></div></dl></div></div>
+            <div class="flow-foot"><span class="badge badge-done">Confirmed</span><span>Lab attestation on Sepolia</span><span data-tx="attest"></span></div>
           </div>
-          <div>
-            <div class="custody-panel" role="tabpanel" id="p-evidence" aria-labelledby="t-evidence">
-              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Anchor the lab report"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="The encrypted AS6171 lab report stays off-chain. Only its SHA-256 hash is written to the registry."><defs><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#1D4ED8" stroke-width="1.3"/></marker></defs>
-                <rect class="zone" x="1" y="1" width="318" height="328" rx="6"/><rect class="zone" x="441" y="1" width="318" height="328" rx="6"/>
-                <text class="s" x="24" y="36">Off-chain, access-controlled</text><text class="s" x="464" y="36">On-chain, shared</text>
-                <path class="box" d="M60 64h160l40 40v200H60z"/><path class="wire" d="M220 64v40h40"/><text class="b" x="82" y="106">AS6171 report</text>
-                <path class="wire dash" d="M82 136h150M82 162h150M82 188h108M82 214h150M82 240h86" stroke="#94A3B8"/><text class="s" x="82" y="284">AES-256 encrypted</text>
-                <path class="wire-a" d="M260 180H458" marker-end="url(#a1)"/><rect x="334" y="160" width="92" height="40" rx="4" fill="#fff"/><text class="m a" x="380" y="185" text-anchor="middle">SHA-256</text>
-                <rect class="box-a" x="464" y="112" width="272" height="136" rx="4"/><text class="b" x="484" y="146">reportSha256</text><text class="m a" x="484" y="180">e21a32887793662</text><text class="m a" x="484" y="204">3f2955ae257430f</text><text class="m a" x="484" y="228">1938bb5741d2cd7…</text>
-              </svg></div>
-              <div class="custody-proof"><span>Lab attestation on Sepolia</span><span data-tx="attest"></span></div>
-            </div>
-            <div class="custody-panel" role="tabpanel" id="p-transfer" aria-labelledby="t-transfer" hidden>
-              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Transfer under seal"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="Custody moves from distributor to broker only if holder, seal and quantity all match the registry."><defs><marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#1D4ED8" stroke-width="1.3"/></marker></defs>
-                <rect class="box" x="1" y="24" width="190" height="84" rx="5"/><text class="b" x="96" y="60" text-anchor="middle">Distributor</text><text class="s" x="96" y="86" text-anchor="middle">current holder</text>
-                <rect class="box" x="569" y="24" width="190" height="84" rx="5"/><text class="b" x="664" y="60" text-anchor="middle">Broker</text><text class="s" x="664" y="86" text-anchor="middle">new holder</text>
-                <path class="wire-a" d="M191 66H563" marker-end="url(#a2)"/><rect x="307" y="46" width="146" height="40" fill="#fff"/><text class="m a" x="380" y="71" text-anchor="middle">SEAL-417008</text>
-                <path class="wire dash" d="M380 90v44"/><rect class="zone" x="130" y="134" width="500" height="188" rx="6"/><text class="b" x="156" y="170">Registry checks</text>
-                <path d="M156 186h448" stroke="#E2E8F0"/>
-                <text x="156" y="216">Caller is the current holder</text><text x="156" y="256">Seal ID matches the record</text><text x="156" y="296">Quantity matches the record</text>
-                <text class="m" x="604" y="216" text-anchor="end">0xd932…1deF</text><text class="m" x="604" y="256" text-anchor="end">SEAL-417008</text><text class="m" x="604" y="296" text-anchor="end">1,400</text>
-              </svg></div>
-              <div class="custody-proof"><span>Custody transfer on Sepolia</span><span data-tx="transfer"></span></div>
-            </div>
-            <div class="custody-panel" role="tabpanel" id="p-split" aria-labelledby="t-split" hidden>
-              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Split to one chip"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="One chip splits from LOT-A7. The parent keeps 1,399 chips, the child holds 1, and the total stays 1,400."><defs><marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#1D4ED8" stroke-width="1.3"/></marker></defs>
-                <text class="b" x="1" y="24">LOT-A7</text><text class="s" x="1" y="48">parent lot</text><rect class="die" x="1" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="216" width="20" height="20" rx="1.5"/>
-                <rect x="326" y="141" width="20" height="20" rx="1.5" fill="none" stroke="#1D4ED8" stroke-dasharray="3 3"/>
-                <path class="wire-a" d="M352 151H552" marker-end="url(#a3)"/><rect x="396" y="131" width="106" height="40" fill="#fff"/><text class="m a" x="449" y="156" text-anchor="middle">splitLot()</text>
-                <text class="b" x="566" y="78">LOT-A7-1</text><text class="s" x="566" y="102">child lot, own seal</text><rect class="die-a" x="566" y="122" width="58" height="58" rx="3"/>
-                <path d="M1 262h758" stroke="#E2E8F0"/><text class="s" x="1" y="288">Quantity is conserved</text>
-                <text class="m b" x="1" y="316">1,399 + 1 = 1,400</text><text class="s" x="759" y="316" text-anchor="end">Report hash and custody history carry over</text>
-              </svg></div>
-              <div class="custody-proof"><span>Lot split on Sepolia</span><span data-tx="split"></span></div>
-            </div>
-            <div class="custody-panel" role="tabpanel" id="p-semi" aria-labelledby="t-semi" hidden>
-              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Follow SEMI T25 and T26"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="How traceability concepts map to fields in the SiliconProof registry.">
-                <text class="s" x="1" y="24">Traceability concept</text><text class="s" x="430" y="24">Registry field</text><rect class="box" x="1" y="44" width="290" height="54" rx="5"/><text class="b" x="20" y="77">Lot and part identity</text><path class="wire-a" d="M291 71H430"/><circle cx="291" cy="71" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="71" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="44" width="329" height="54" rx="5"/><text class="m" x="450" y="76">lotId, partHash</text><rect class="box" x="1" y="116" width="290" height="54" rx="5"/><text class="b" x="20" y="149">Custody event</text><path class="wire-a" d="M291 143H430"/><circle cx="291" cy="143" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="143" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="116" width="329" height="54" rx="5"/><text class="m" x="450" y="148">actor, holder, timestamp</text><rect class="box" x="1" y="188" width="290" height="54" rx="5"/><text class="b" x="20" y="221">Lot genealogy</text><path class="wire-a" d="M291 215H430"/><circle cx="291" cy="215" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="215" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="188" width="329" height="54" rx="5"/><text class="m" x="450" y="220">parentId, quantity</text><rect class="box" x="1" y="260" width="290" height="54" rx="5"/><text class="b" x="20" y="293">Evidence reference</text><path class="wire-a" d="M291 287H430"/><circle cx="291" cy="287" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="287" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="260" width="329" height="54" rx="5"/><text class="m" x="450" y="292">reportSha256, lab</text>
-              </svg></div>
-              <div class="custody-proof"><span>Design intent only. We have not been assessed against either standard.</span></div>
-            </div>
+          <div class="panel flow" role="tabpanel" id="p-transfer" aria-labelledby="t-transfer" hidden>
+            <div class="flow-head"><h3>Transfer under seal</h3><p>All three checks must match.</p></div>
+            <div class="flow-grid"><div class="node"><div class="node-top"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#93B4FD" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 33h26M10 33V16l10-7 10 7v17"/><path d="M17 33v-7h6v7M15 19h2M23 19h2"/></svg><div><strong>Distributor</strong><small>Current holder</small></div></div><dl><div><dt>Holder</dt><dd class=mono>0xd932…1deF</dd></div><div><dt>Seal</dt><dd class=mono>SEAL-417008</dd></div><div><dt>Quantity</dt><dd class=mono>1,400</dd></div></dl></div><div class="wire"><span>transfer</span></div><div class="node"><div class="node-top"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#93B4FD" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 33h26M10 33V16l10-7 10 7v17"/><path d="M17 33v-7h6v7M15 19h2M23 19h2"/></svg><div><strong>Broker</strong><small>New holder</small></div></div><dl><div><dt>Holder</dt><dd class=mono>0xf933…b570</dd></div><div><dt>Seal</dt><dd class=mono>SEAL-417008</dd></div><div><dt>Quantity</dt><dd class=mono>1,400</dd></div></dl></div></div>
+            <div class="flow-foot"><span class="badge badge-done">Confirmed</span><span>Custody transfer on Sepolia</span><span data-tx="transfer"></span></div>
+          </div>
+          <div class="panel flow" role="tabpanel" id="p-split" aria-labelledby="t-split" hidden>
+            <div class="flow-head"><h3>Split to one chip</h3><p>1,399 + 1 = 1,400. Always.</p></div>
+            <div class="flow-grid"><div class="node"><div class="node-top"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#93B4FD" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="10" height="10" rx="1.5"/><rect x="22" y="8" width="10" height="10" rx="1.5"/><rect x="8" y="22" width="10" height="10" rx="1.5"/><rect x="22" y="22" width="10" height="10" rx="1.5"/></svg><div><strong>LOT-A7</strong><small>Parent lot</small></div></div><svg class="dies" viewBox="0 0 335 63" fill="none" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="15" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="29" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="43" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="57" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="71" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="85" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="99" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="113" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="127" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="141" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="155" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="169" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="183" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="197" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="211" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="225" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="239" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="253" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="267" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="281" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="295" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="309" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="323" y="1" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="1" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="15" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="29" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="43" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="57" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="71" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="85" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="99" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="113" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="127" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="141" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="155" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="169" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="183" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="197" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="211" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="225" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="239" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="253" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="267" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="281" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="295" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="309" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="323" y="15" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="1" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="15" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="29" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="43" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="57" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="71" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="85" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="99" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="113" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="127" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="141" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="155" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="169" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="183" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="197" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="211" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="225" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="239" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="253" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="267" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="281" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="295" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="309" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="323" y="29" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="1" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="15" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="29" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="43" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="57" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="71" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="85" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="99" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="113" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="127" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="141" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="155" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="169" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="183" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="197" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="211" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="225" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="239" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="253" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="267" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="281" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="295" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="309" y="43" width="10" height="10" rx="1.5" fill="#334155" stroke="#64748B"/><rect x="323" y="43" width="10" height="10" rx="1.5" stroke="#4F83F7" stroke-dasharray="2 2"/></svg><dl><div><dt>Before</dt><dd class=mono>1,400</dd></div><div><dt>After</dt><dd class=mono>1,399</dd></div></dl></div><div class="wire"><span>split</span></div><div class="node"><div class="node-top"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#93B4FD" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="11" y="11" width="18" height="18" rx="2.5"/><path d="M16 6v5M24 6v5M16 29v5M24 29v5M6 16h5M6 24h5M29 16h5M29 24h5"/></svg><div><strong>LOT-A7-1</strong><small>Child lot</small></div></div><svg class="dies" viewBox="0 0 335 63" fill="none" aria-hidden="true"><rect x="1" y="1" width="52" height="52" rx="5" fill="#1D4ED8" stroke="#93B4FD" stroke-width="1.5"/></svg><dl><div><dt>Quantity</dt><dd class=mono>1</dd></div><div><dt>Report hash</dt><dd>Inherited</dd></div></dl></div></div>
+            <div class="flow-foot"><span class="badge badge-done">Confirmed</span><span>Lot split on Sepolia</span><span data-tx="split"></span></div>
           </div>
         </div>
       </div>
@@ -145,20 +113,20 @@
 
     <section class="section tint" id="calculator" aria-labelledby="calc-h">
       <div class="container">
-        <div class="head"><h2 id="calc-h">AS6171 re-test cost avoidance</h2><p>Splitting a lot multiplies the number of buyers who would each test it again. This calculator is illustrative.</p></div>
+        <div class="head"><h2 id="calc-h">Re-test cost avoidance</h2></div>
         <div class="panel calc" data-calc>
           <div class="calc-inputs">
             <label class="calc-field"><span>AS6171 test cost per lot <output data-out="cost"></output></span>
               <input type="range" min="800" max="2000" step="50" value="1000" data-in="cost">
-              <small>Group estimate of US$800 to US$2,000. Source to be confirmed.</small></label>
+              <small>Group estimate, source to be confirmed</small></label>
             <label class="calc-field"><span>Sub-lots after splitting <output data-out="sublots"></output></span>
               <input type="range" min="1" max="10" value="2" data-in="sublots"></label>
             <label class="calc-field"><span>Handovers per sub-lot <output data-out="handovers"></output></span>
               <input type="range" min="1" max="6" value="3" data-in="handovers"></label>
           </div>
           <div>
-            <div class="calc-row"><span>Re-test every sub-lot at every handover</span><output data-out="before"></output><div class="calc-bar"><i style="width:100%"></i></div></div>
-            <div class="calc-row"><span>One lab test, then a US$30 check each time</span><output data-out="after"></output><div class="calc-bar"><i class="is-sp" data-bar></i></div></div>
+            <div class="calc-row"><span>Re-test at every handover</span><output data-out="before"></output><div class="calc-bar"><i style="width:100%"></i></div></div>
+            <div class="calc-row"><span>One test, then US$30 checks</span><output data-out="after"></output><div class="calc-bar"><i class="is-sp" data-bar></i></div></div>
             <div class="calc-total" aria-live="polite">
               <div><span>Cost avoided</span><output data-out="saved"></output></div>
               <div><span>Repeat tests avoided</span><output data-out="tests"></output></div>
@@ -166,14 +134,14 @@
             </div>
           </div>
         </div>
-        <p class="source">Illustrative. Assumes every buyer would otherwise re-test and pays per check. Subscription and per-lot fees are not included.</p>
+        <p class="source">Illustrative. Assumes every buyer would re-test. Excludes subscription and per-lot fees.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="live-h">
-      <div class="container split">
-        <div class="head"><h2 id="live-h">Check it on a public ledger</h2><p>Our contract runs on Ethereum Sepolia. Five lifecycle steps were confirmed, and three attacks were blocked.</p></div>
-        <div class="btn-row"><a class="btn btn-primary" href="explorer.html">Open the Sepolia Explorer</a><a class="btn btn-ghost" href="architecture.html">Read the architecture</a></div>
+      <div class="container closing">
+        <h2 id="live-h">Check it on Sepolia</h2>
+        <a class="btn btn-primary" href="explorer.html">Open the Explorer</a>
       </div>
     </section>
   </main>
@@ -186,9 +154,8 @@
         <li><a href="explorer.html">Sepolia Explorer</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="company.html">Company</a></li>
-        <li><a href="network.html">Simulated network</a></li>
       </ul>
-      <p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p>
+      <p class="disclaimer">Ngee Ann Polytechnic TMBI Project · Ethereum Sepolia Testnet · Illustrative cost estimates.</p>
     </div>
   </footer>
 
@@ -212,8 +179,9 @@
     </div>
   </dialog>
 
-  <script src="js/main.js"></script>
-  <script src="js/sepolia.js"></script>
-  <script src="js/demos.js"></script>
+  <script src="js/main.js?v=45cd0a64"></script>
+  <script src="js/poc-data.js?v=45cd0a64"></script>
+  <script src="js/sepolia.js?v=45cd0a64"></script>
+  <script src="js/demos.js?v=45cd0a64"></script>
 </body>
 </html>

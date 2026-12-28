@@ -1,4 +1,4 @@
-// Simulated network UI (network.html). All data comes from window.SPChain (js/chain.js).
+// Simulated network UI (section of explorer.html). All data comes from window.SPChain (js/chain.js).
 (function () {
   "use strict";
   var view = document.getElementById("scan-view");
@@ -55,7 +55,7 @@
   function row(label, value) {
     return '<div class="scan-row"><dt>' + label + "</dt><dd>" + value + "</dd></div>";
   }
-  function backLink() { return '<p class="scan-back"><a href="#">← Simulated network</a></p>'; }
+  function backLink() { return '<p class="scan-back"><a href="#network">← Simulated network</a></p>'; }
 
   // ---- Home ----------------------------------------------------------------
   function blockRow(b, fresh) {
@@ -95,18 +95,17 @@
   var LIST_ROWS = 10;
   var journey = null;   // live map instance while the home view is shown
   function renderHome() {
-    document.title = "Simulated network | SiliconProof";
+    document.title = "Sepolia Explorer | SiliconProof";
     view.innerHTML =
-      '<h2 class="sr-only">Network overview</h2>' +
       '<div class="scan-stats">' + statTiles() + "</div>" +
-      '<section class="scan-map" aria-labelledby="jm-h"><div class="scan-map-head"><h2 id="jm-h">Live chip journeys</h2>' +
-      '<p class="scan-note">Lots moving between companies on the demo network. Each transaction joins the feed below when its token arrives. Select a token to open its lot.</p></div>' +
+      '<section class="scan-map" aria-labelledby="jm-h"><div class="scan-map-head"><h3 id="jm-h">Live chip journeys</h3>' +
+      '<p class="scan-note">Select a moving lot to open its record.</p></div>' +
       '<div id="journey-box"></div></section>' +
       '<div class="scan-panels">' +
-      '<section class="scan-panel" aria-labelledby="lb-h"><h2 id="lb-h">Latest Blocks</h2>' +
+      '<section class="scan-panel" aria-labelledby="lb-h"><h3 id="lb-h">Latest Blocks</h3>' +
       '<table class="scan-table"><thead><tr><th scope="col">Block</th><th scope="col" class="opt">Sealed by</th><th scope="col" class="num">Txns</th></tr></thead>' +
       '<tbody id="lb-body">' + C.latestBlocks(LIST_ROWS).map(function (b) { return blockRow(b); }).join("") + "</tbody></table></section>" +
-      '<section class="scan-panel" aria-labelledby="lt-h"><h2 id="lt-h">Latest Transactions</h2>' +
+      '<section class="scan-panel" aria-labelledby="lt-h"><h3 id="lt-h">Latest Transactions</h3>' +
       '<table class="scan-table"><thead><tr><th scope="col">Tx hash</th><th scope="col">Method / lot</th><th scope="col" class="opt">From / to</th><th scope="col">Status</th></tr></thead>' +
       '<tbody id="lt-body">' + C.latestTxs(LIST_ROWS).map(function (t) { return txRow(t); }).join("") + "</tbody></table></section>" +
       "</div>";
@@ -134,7 +133,7 @@
   ];
   function attackSection() {
     return '<section class="attack" id="attack" aria-labelledby="attack-h">' +
-      '<div class="scan-map-head"><h2 id="attack-h">Attack simulator</h2><p class="scan-note">Try to break the rules. The smart contract checks every move. ' + UI_demoTag() + "</p></div>" +
+      '<div class="scan-map-head"><h3 id="attack-h">Attack simulator</h3><p class="scan-note">Try to break the rules.' + "</p></div>" +
       '<div class="attack-btns">' + ATTACKS.map(function (a) {
         return '<button type="button" class="attack-btn" data-attack="' + a.key + '">' + esc(a.label) + "</button>";
       }).join("") + "</div>" +
@@ -353,12 +352,10 @@
     var on = isFlagged(root);
     return '<div class="alert-demo" id="lot-alerts">' +
       '<div class="alert-demo-head"><button type="button" class="btn btn-small alert-btn" data-flag-family' + (on ? " disabled" : "") + '>Lab flags ' + esc(root.id) + "</button>" +
-      (on ? '<button type="button" class="btn btn-ghost btn-small" data-flag-reset>Reset demo</button>' : "") +
-      UI_demoTag() + "</div>" +
+      (on ? '<button type="button" class="btn btn-ghost btn-small" data-flag-reset>Reset</button>' : "") + "</div>" +
       '<p class="scan-note">The smart contract records the flag; our API alerts every holder of affected sub-lots instantly.</p>' +
       '<h4 class="alert-inbox-h">Alert inbox</h4><ol class="alert-inbox" data-inbox aria-live="polite"></ol></div>';
   }
-  function UI_demoTag() { return UI ? UI.demoTag() : ""; }
   function renderInbox(lot) {
     var box = view.querySelector("[data-inbox]");
     if (!box || !UI) return;
@@ -400,7 +397,7 @@
       var maxDepth = members.reduce(function (a, m) { return Math.max(a, m.id.split("-").length - 2); }, 0);
       setTimeout(function () {
         if (UI) UI.addAlerts(members.map(function (m) {
-          return { lot: m.id, text: "flagged – re-test required", company: nameOf(m.owner), href: "network.html#lot/" + m.id };
+          return { lot: m.id, text: "flagged – re-test required", company: nameOf(m.owner), href: "explorer.html#lot/" + m.id };
         }));
         rerenderLot(lot, "lot-alerts");
       }, animate ? maxDepth * 380 + 500 : 0);
@@ -464,7 +461,7 @@
       alertSection(lot) +
       '<form class="ft-try" id="ft-try" novalidate>' +
       '<h4>Try a split</h4>' +
-      '<p class="scan-note">Runs the contract\u2019s split checks in your browser. Preview only: nothing is written to the demo network.</p>' +
+      '<p class="scan-note">Runs the contract\u2019s split checks in your browser. Preview only.</p>' +
       '<div class="ft-fields">' +
       '<label>Lot <select id="ft-lot">' + options + "</select></label>" +
       '<label>Chips to split off <input id="ft-qty" type="number" inputmode="numeric" min="1" step="1" value="' + startQty + '"></label>' +
@@ -641,7 +638,7 @@
   // ---- Block ---------------------------------------------------------------
   function renderBlock(n) {
     var b = C.blockAt(parseInt(n, 10));
-    if (!b) return renderNotFound(n, parseInt(n, 10) < C.firstBlock() ? "The demo explorer only keeps about the last 24 hours of blocks." : "");
+    if (!b) return renderNotFound(n, parseInt(n, 10) < C.firstBlock() ? "The network only keeps about the last 24 hours of blocks." : "");
     document.title = "Block " + num(b.number) + " | SiliconProof";
     var list = b.txs.map(function (h) { return C.txs[h]; });
     var prev = C.blockAt(b.number - 1), next = C.blockAt(b.number + 1);
@@ -668,7 +665,7 @@
     document.title = "Not found | SiliconProof";
     view.innerHTML = backLink() +
       '<div class="scan-card scan-empty"><h2 class="scan-title">No results</h2>' +
-      "<p>Nothing on the demo network matches <span class=\"mono scan-break\">" + esc(q) + "</span>.</p>" +
+      "<p>Nothing matches <span class=\"mono scan-break\">" + esc(q) + "</span>.</p>" +
       (extra ? "<p class=\"muted\">" + esc(extra) + "</p>" : "") +
       '<p class="muted">Search by lot ID (for example <span class="mono">LOT-A7</span>), a transaction hash (0x + 64 characters), a company address (0x + 40 characters), a block number or a company name.</p></div>';
   }
@@ -721,7 +718,7 @@
       view.focus({ preventScroll: true });
     } else if (current.name !== "home" || !wasHome) {
       var top = document.getElementById("scan-top");
-      if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView();
+      if (top) top.scrollIntoView({ behavior: "instant" });
       view.focus({ preventScroll: true });
     }
   }
