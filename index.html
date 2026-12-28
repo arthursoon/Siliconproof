@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05070E">
+  <script>document.documentElement.classList.add("js")</script>
   <title>SiliconProof | Chip lot provenance</title>
   <meta name="description" content="Check whether a chip lot has valid accredited-lab evidence and an unbroken chain of custody.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%231D4ED8'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=d89c20cf">
+  <link rel="stylesheet" href="css/styles.css?v=0544743b">
   <script type="importmap">
   { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
   } }
   </script>
-  <script type="module" src="js/chip3d.js?v=d89c20cf"></script>
+  <script type="module" src="js/chip3d.js?v=0544743b"></script>
 </head>
 <body data-page="index">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="telemetry">
     <div class="container">
-      <span class="rpc" data-rpc="connecting"><i></i><b>CONNECTING TO SEPOLIA RPC</b></span>
+      <span class="rpc" data-rpc="recorded"><i></i><b>SEPOLIA · 8 TRANSACTIONS MINED</b></span>
       <a class="opt" href="https://sepolia.etherscan.io/address/0xAFe1082EE8a9AFb16Ba735891493fFeDBa4B9cFD" target="_blank" rel="noopener">CONTRACT 0xAFe1…9cFD</a>
     </div>
   </div>
@@ -40,7 +41,7 @@
           <li><a href="company.html">Company</a></li>
         </ul>
       </nav>
-      <button class="btn btn-primary" type="button" data-verify>Verify a Lot</button>
+      <button class="btn btn-primary needs-js" type="button" data-verify>Verify a Lot</button>
       <button class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
@@ -52,7 +53,7 @@
           <div>
             <h1 id="hero-h">Cryptographic provenance for open-market semiconductors</h1>
             <p class="lead">One accredited lab report, checked at every handover.</p>
-            <label class="verify-label" for="hero-q">Verify a lot</label>
+            <div class="needs-js"><label class="verify-label" for="hero-q">Verify a lot</label>
             <form class="verify-form" data-hero-verify role="search">
               <input id="hero-q" type="text" value="LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
               <button class="btn btn-primary" type="submit">Verify</button>
@@ -61,7 +62,7 @@
               <button type="button" data-hero-lot="LOT-A7">LOT-A7</button>
               <button type="button" data-hero-lot="LOT-A7-1">LOT-A7-1</button>
               <button type="button" data-hero-lot="LOT-C2">LOT-C2</button>
-            </div>
+            </div></div>
           </div>
           <div class="card stage" data-stage data-lot-status="Verified">
             <svg class="stage-fallback" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="translate(300 318) scale(1 .8) translate(-300 -300)">
@@ -70,11 +71,11 @@
             <circle cx="300" cy="300" r="150" fill="none" stroke="var(--status)" stroke-width="5"/><rect x="200" y="200" width="200" height="200" rx="7" fill="#101A2C" stroke="#2B3850"/><g fill="#E8B65A"><rect x="212" y="203" width="6" height="13"/><rect x="212" y="384" width="6" height="13"/><rect x="203" y="212" width="13" height="6"/><rect x="384" y="212" width="13" height="6"/><rect x="223" y="203" width="6" height="13"/><rect x="223" y="384" width="6" height="13"/><rect x="203" y="223" width="13" height="6"/><rect x="384" y="223" width="13" height="6"/><rect x="234" y="203" width="6" height="13"/><rect x="234" y="384" width="6" height="13"/><rect x="203" y="234" width="13" height="6"/><rect x="384" y="234" width="13" height="6"/><rect x="245" y="203" width="6" height="13"/><rect x="245" y="384" width="6" height="13"/><rect x="203" y="245" width="13" height="6"/><rect x="384" y="245" width="13" height="6"/><rect x="256" y="203" width="6" height="13"/><rect x="256" y="384" width="6" height="13"/><rect x="203" y="256" width="13" height="6"/><rect x="384" y="256" width="13" height="6"/><rect x="267" y="203" width="6" height="13"/><rect x="267" y="384" width="6" height="13"/><rect x="203" y="267" width="13" height="6"/><rect x="384" y="267" width="13" height="6"/><rect x="278" y="203" width="6" height="13"/><rect x="278" y="384" width="6" height="13"/><rect x="203" y="278" width="13" height="6"/><rect x="384" y="278" width="13" height="6"/><rect x="289" y="203" width="6" height="13"/><rect x="289" y="384" width="6" height="13"/><rect x="203" y="289" width="13" height="6"/><rect x="384" y="289" width="13" height="6"/><rect x="300" y="203" width="6" height="13"/><rect x="300" y="384" width="6" height="13"/><rect x="203" y="300" width="13" height="6"/><rect x="384" y="300" width="13" height="6"/><rect x="311" y="203" width="6" height="13"/><rect x="311" y="384" width="6" height="13"/><rect x="203" y="311" width="13" height="6"/><rect x="384" y="311" width="13" height="6"/><rect x="322" y="203" width="6" height="13"/><rect x="322" y="384" width="6" height="13"/><rect x="203" y="322" width="13" height="6"/><rect x="384" y="322" width="13" height="6"/><rect x="333" y="203" width="6" height="13"/><rect x="333" y="384" width="6" height="13"/><rect x="203" y="333" width="13" height="6"/><rect x="384" y="333" width="13" height="6"/><rect x="344" y="203" width="6" height="13"/><rect x="344" y="384" width="6" height="13"/><rect x="203" y="344" width="13" height="6"/><rect x="384" y="344" width="13" height="6"/><rect x="355" y="203" width="6" height="13"/><rect x="355" y="384" width="6" height="13"/><rect x="203" y="355" width="13" height="6"/><rect x="384" y="355" width="13" height="6"/><rect x="366" y="203" width="6" height="13"/><rect x="366" y="384" width="6" height="13"/><rect x="203" y="366" width="13" height="6"/><rect x="384" y="366" width="13" height="6"/><rect x="377" y="203" width="6" height="13"/><rect x="377" y="384" width="6" height="13"/><rect x="203" y="377" width="13" height="6"/><rect x="384" y="377" width="13" height="6"/><rect x="388" y="203" width="6" height="13"/><rect x="388" y="384" width="6" height="13"/><rect x="203" y="388" width="13" height="6"/><rect x="384" y="388" width="13" height="6"/></g>
             <rect x="224" y="224" width="152" height="152" rx="6" fill="#07090F" stroke="#39445C"/><text x="300" y="302" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="17" fill="#E8EDF7">SILICONPROOF</text><text x="300" y="322" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#97A3B9">AS6171 · SHA-256</text></g></svg>
             <canvas id="sp-3d-chip" tabindex="0" role="img" aria-label="3D silicon wafer and chip package"></canvas>
-            <div class="stage-hud" data-hud></div>
+            <div class="stage-hud" data-hud><strong class="mono">LOT-A7</strong><span class="badge badge-verified">Verified</span><small>1,399 of 1,400 chips</small></div>
             <p class="stage-hint">Drag to rotate</p>
           </div>
         </div>
-        <div id="hero-result" class="hero-record" aria-live="polite"><noscript><p>The lot check needs JavaScript.</p></noscript></div>
+        <div id="hero-result" class="hero-record" aria-live="polite"><article class="record"><header class="record-head"><span class="mono">LOT-A7</span><span class="badge badge-verified">Verified</span><span class="live-check" data-live-check="">Recorded 2026-12-28</span></header><div class="record-body"><div class="record-main"><p class="record-note">Valid lab evidence and unbroken custody. Not a guarantee that every chip is authentic.</p><dl><div><dt>Quantity</dt><dd>1,399 of 1,400 chips</dd></div><div><dt>Holder</dt><dd>Broker <a class="mono" href="https://sepolia.etherscan.io/address/0xf93341A7bC61C205358376Dc015B4B49D748b570" target="_blank" rel="noopener">0xf93341…48b570</a></dd></div><div><dt>Lab</dt><dd><a class="mono" href="https://sepolia.etherscan.io/address/0xF3a28Ae577c0E57fe12bAA512935f6112d447bDc" target="_blank" rel="noopener">0xF3a28A…447bDc</a></dd></div><div><dt>SHA-256</dt><dd><span class="mono">0xe21a32887793…eafe3d5b7b</span></dd></div><div><dt>Seal</dt><dd><span class="mono">SEAL-417009</span></dd></div></dl></div><ol class="trail" aria-label="Custody history"><li><span>Registered</span><a class="mono" href="https://sepolia.etherscan.io/tx/0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2" target="_blank" rel="noopener" aria-label="Open transaction 0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2 on Etherscan">0x55225c…3cf2</a></li><li><span>Lab report anchored</span><a class="mono" href="https://sepolia.etherscan.io/tx/0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70" target="_blank" rel="noopener" aria-label="Open transaction 0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70 on Etherscan">0xa61318…0a70</a></li><li><span>Transferred to broker</span><a class="mono" href="https://sepolia.etherscan.io/tx/0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2" target="_blank" rel="noopener" aria-label="Open transaction 0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2 on Etherscan">0xd20a3e…ead2</a></li><li><span>One chip split off</span><a class="mono" href="https://sepolia.etherscan.io/tx/0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce" target="_blank" rel="noopener" aria-label="Open transaction 0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce on Etherscan">0xf2ecb1…d5ce</a></li><li class="is-bad"><span>Repeat sale blocked</span><a class="mono" href="https://sepolia.etherscan.io/tx/0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3" target="_blank" rel="noopener" aria-label="Open transaction 0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3 on Etherscan">0xb1b819…e7b3</a></li><li class="is-bad"><span>Broken seal blocked</span><a class="mono" href="https://sepolia.etherscan.io/tx/0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e" target="_blank" rel="noopener" aria-label="Open transaction 0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e on Etherscan">0x665215…935e</a></li></ol></div></article></div>
       </div>
     </section>
 
@@ -108,12 +109,12 @@
       <div class="container" data-reveal>
         <div class="head"><h2 id="cust-h">From wafer lot to one chip</h2><p>Split it, break it, or change one character.</p></div>
         <div data-tabs>
-          <div class="tabs" role="tablist" aria-label="Sandbox"><button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="true">1-Chip Split &amp; Lineage</button><button type="button" role="tab" id="t-breach" aria-controls="p-breach" aria-selected="false" tabindex=-1>Tamper &amp; Breach Quarantine</button><button type="button" role="tab" id="t-hash" aria-controls="p-hash" aria-selected="false" tabindex=-1>Live SHA-256 Avalanche</button></div>
+          <div class="tabs needs-js" role="tablist" aria-label="Sandbox"><button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="true">1-Chip Split &amp; Lineage</button><button type="button" role="tab" id="t-breach" aria-controls="p-breach" aria-selected="false" tabindex=-1>Tamper &amp; Breach Quarantine</button><button type="button" role="tab" id="t-hash" aria-controls="p-hash" aria-selected="false" tabindex=-1>Live SHA-256 Avalanche</button></div>
           <div class="card sandbox" role="tabpanel" id="p-split" aria-labelledby="t-split" data-lineage data-at="4">
             <div class="sandbox-head"><h3>Every unit accounted for</h3><p>The chip keeps its lab evidence.</p></div>
             <svg class="lineage is-wide" viewBox="0 0 1120 300" role="img" aria-label="LOT-A7, 1,400 units, is registered, attested by a lab, transferred under SEAL-417008, then split into LOT-A7-1 with 1 chip and LOT-A7 with 1,399 units."><path data-step="2" class="wire" d="M212 150H288"/><path data-step="3" class="wire" d="M502 150H578"/><path data-step="4" class="wire" d="M792 150C840 150 820 62 868 62"/><path data-step="4" class="wire" d="M792 150C840 150 820 238 868 238"/><g data-step="1" class=""><rect class="box" x="10" y="103" width="202" height="94" rx="12"/><text class="t" x="26" y="135">LOT-A7</text><text x="26" y="159">1,400 units</text><text class="h" x="26" y="180">SEAL-417007</text></g><g data-step="2" class=""><rect class="box" x="290" y="103" width="212" height="94" rx="12"/><text class="t" x="306" y="135">AS6171 lab hash</text><text x="306" y="159">0xe21a…5b7b</text><text class="h" x="306" y="180">SHA-256 anchored</text></g><g data-step="3" class=""><rect class="box" x="580" y="103" width="212" height="94" rx="12"/><text class="t" x="596" y="135">Sealed transfer</text><text x="596" y="159">To the broker</text><text class="h" x="596" y="180">SEAL-417008</text></g><g data-step="4" class="done"><rect class="box" x="870" y="15" width="240" height="94" rx="12"/><text class="t" x="886" y="47">LOT-A7-1</text><text x="886" y="71">1 chip</text><text class="h" x="886" y="92">SEAL-417010</text></g><g data-step="4" class="done"><rect class="box" x="870" y="191" width="240" height="94" rx="12"/><text class="t" x="886" y="223">LOT-A7</text><text x="886" y="247">1,399 units</text><text class="h" x="886" y="268">SEAL-417009</text></g><text data-step="4" x="990" y="155" text-anchor="middle">1 + 1,399 = 1,400</text></svg>
             <svg class="lineage is-tall" viewBox="0 0 310 580" aria-hidden="true"><path data-step="2" class="wire" d="M155 104V128"/><path data-step="3" class="wire" d="M155 234V258"/><path data-step="4" class="wire" d="M155 364C155 392 75 380 75 408"/><path data-step="4" class="wire" d="M155 364C155 392 235 380 235 408"/><g data-step="1" class=""><rect class="box" x="5" y="10" width="300" height="94" rx="12"/><text class="t" x="21" y="42">LOT-A7</text><text x="21" y="66">1,400 units</text><text class="h" x="21" y="87">SEAL-417007</text></g><g data-step="2" class=""><rect class="box" x="5" y="140" width="300" height="94" rx="12"/><text class="t" x="21" y="172">AS6171 lab hash</text><text x="21" y="196">0xe21a…5b7b</text><text class="h" x="21" y="217">SHA-256 anchored</text></g><g data-step="3" class=""><rect class="box" x="5" y="270" width="300" height="94" rx="12"/><text class="t" x="21" y="302">Sealed transfer</text><text x="21" y="326">To the broker</text><text class="h" x="21" y="347">SEAL-417008</text></g><g data-step="4" class="done"><rect class="box" x="5" y="420" width="143" height="94" rx="12"/><text class="t" x="21" y="452">LOT-A7-1</text><text x="21" y="476">1 chip</text><text class="h" x="21" y="497">SEAL-417010</text></g><g data-step="4" class="done"><rect class="box" x="162" y="420" width="143" height="94" rx="12"/><text class="t" x="178" y="452">LOT-A7</text><text x="178" y="476">1,399 units</text><text class="h" x="178" y="497">SEAL-417009</text></g><text data-step="4" x="155" y="550" text-anchor="middle">1 + 1,399 = 1,400</text></svg>
-            <div class="sandbox-foot"><div class="seg" aria-label="Lineage steps"><button type="button" data-step-btn="1">Register</button><button type="button" data-step-btn="2">Attest</button><button type="button" data-step-btn="3">Transfer</button><button type="button" data-step-btn="4">Split</button></div><button type="button" class="btn btn-ghost btn-small" data-replay>Replay</button><span>On Sepolia: <span data-step-proof></span></span></div>
+            <div class="sandbox-foot"><div class="seg needs-js" aria-label="Lineage steps"><button type="button" data-step-btn="1">Register</button><button type="button" data-step-btn="2">Attest</button><button type="button" data-step-btn="3">Transfer</button><button type="button" data-step-btn="4">Split</button></div><button type="button" class="btn btn-ghost btn-small needs-js" data-replay>Replay</button><span>On Sepolia: <span data-step-proof><a class="mono" href="https://sepolia.etherscan.io/tx/0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce" target="_blank" rel="noopener" aria-label="Open transaction 0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce on Etherscan">0xf2ecb1…d5ce</a></span></span></div>
           </div>
           <div class="card sandbox" role="tabpanel" id="p-breach" aria-labelledby="t-breach" data-quarantine hidden>
             <div class="sandbox-head"><h3>One bad branch, locked</h3><p>Select any lot to break its seal.</p></div>
@@ -181,10 +182,10 @@ Result: PASS</textarea>
     </div>
   </dialog>
 
-  <script src="js/app.js?v=d89c20cf"></script>
-  <script src="js/poc-data.js?v=d89c20cf"></script>
-  <script src="js/rpc.js?v=d89c20cf"></script>
-  <script src="js/sepolia.js?v=d89c20cf"></script>
-  <script src="js/demos.js?v=d89c20cf"></script>
+  <script src="js/app.js?v=0544743b"></script>
+  <script src="js/poc-data.js?v=0544743b"></script>
+  <script src="js/rpc.js?v=0544743b"></script>
+  <script src="js/sepolia.js?v=0544743b"></script>
+  <script src="js/demos.js?v=0544743b"></script>
 </body>
 </html>

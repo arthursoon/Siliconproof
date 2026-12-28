@@ -12,7 +12,9 @@ if (stage && probe) {
   if (lose) lose.loseContext();
   // Wait for the page fonts, because the package markings are drawn with them.
   const fonts = document.fonts ? Promise.all([document.fonts.load('700 40px "Plus Jakarta Sans"'), document.fonts.load('500 40px "JetBrains Mono"')]) : Promise.resolve();
-  Promise.race([fonts.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(start);
+  Promise.race([fonts.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => {
+    try { start(); } catch (e) { delete stage.dataset.gl; }     // the SVG stays
+  });
 }
 
 function start() {
@@ -256,6 +258,9 @@ function start() {
   function settle() { Object.assign(view, goal); ringMat.color.copy(target); orbitMat.color.copy(orbitTarget); }
   function frame(now) {
     queued = false;
+    try { draw3d(now); } catch (e) { visible = false; delete stage.dataset.gl; }
+  }
+  function draw3d(now) {
     const raw = last ? (now - last) / 1000 : .016, dt = Math.min(.05, raw); last = now;
     if (reduced.matches) settle(); else {
       time += dt;
