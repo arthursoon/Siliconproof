@@ -22,8 +22,9 @@ description: Arthur's daily run - run every research skill, write the morning br
    - Follow CLAUDE.md and every Wording rule. One focused change; no rewrites of unrelated pages.
    - Commit site files only. `brain/` will show as changed (step 2 loaded it); never add `brain/` or `briefs/` to this branch.
    - Test it: `node .claude/skills/critic/shoot.mjs` against the changed page, no new console errors, readable at 375 px.
-   - Push the branch and open a pull request titled `Daily <date>: <action>`, with before/after screenshots and what you tested. Never merge it; Arthur reviews and merges.
-   - If yesterday's daily PR is still open and unmerged, do NOT open another one - put action #1 in the brief instead.
+   - Use the REST API for pull requests, never `gh pr create`, `gh pr list` or `gh pr view`. Start each command exactly as written here, so it matches the allow list.
+   - Before building anything, check for an open daily PR: `gh api repos/arthursoon/Siliconproof/pulls -X GET -f state=open --jq '.[] | [.number, .head.ref, .html_url]'`. If any branch starts with `daily/`, do NOT open another PR - put action #1 in the brief instead.
+   - Push the branch, then open the pull request, with before/after screenshots and what you tested in the body: `gh api repos/arthursoon/Siliconproof/pulls -f title='Daily <date>: <action>' -f head=daily/<date> -f base=main -f body='<body>' --jq .html_url`. Never merge it, through the API or any other way; Arthur reviews and merges.
 6. **Write** `briefs/<date>.md` (phone-friendly, under 250 words):
    - `SiliconProof brief - <date> - <N> days to <deadline>`
    - **IMPORTANT** (only if urgent)

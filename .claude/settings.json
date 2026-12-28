@@ -50,7 +50,8 @@
       "Bash(mkdir -p .briefs-tmp/:*)",
       "Bash(npm install --no-save playwright:*)",
       "Bash(npx playwright install chromium:*)",
-      "Bash(gh auth status:*)"
+      "Bash(gh auth status:*)",
+      "Bash(gh api repos/arthursoon/Siliconproof/pulls:*)"
     ],
     "ask": [],
     "deny": [
