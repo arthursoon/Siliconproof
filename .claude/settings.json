@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Skill",
+      "mcp__memory",
+      "Write(briefs/**)",
+      "Edit(briefs/**)",
+      "Edit(brain/**)",
+      "Bash(git status:*)",
+      "Bash(git checkout briefs:*)",
+      "Bash(git checkout -b briefs:*)",
+      "Bash(git add briefs/:*)",
+      "Bash(git add brain/:*)",
+      "Bash(git commit:*)",
+      "Bash(git push origin briefs:*)",
+      "Bash(git pull:*)",
+      "Bash(git fetch:*)",
+      "Bash(npx playwright:*)",
+      "Bash(node .claude/skills/critic/shoot.mjs:*)",
+      "Bash(mkdir -p briefs/:*)",
+      "Bash(ls:*)",
+      "Bash(date:*)",
+      "Edit",
+      "Write",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)",
+      "Bash(git push origin daily/:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr list:*)",
+      "Bash(git restore:*)",
+      "Bash(git worktree:*)",
+      "Bash(git show:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(gh pr view:*)",
+      "Bash(cp:*)"
+    ],
+    "ask": [
+      "Edit(.claude/skills/**)"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git push --force:*)",
+      "Read(.env)"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}
