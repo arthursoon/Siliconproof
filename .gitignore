@@ -14,3 +14,7 @@ poc/cache/
 remotion/public/
 remotion/out/
 .remotion/
+
+# Daily run: temporary worktree and screenshots (PR screenshots go to the briefs branch)
+.briefs-tmp/
+briefs/shots/
