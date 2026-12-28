@@ -6,7 +6,10 @@ description: Arthur's daily run - run every research skill, write the morning br
 # Brief: the daily run (every day, all skills)
 
 1. **Date.** `date +%F`. Work out days to the next deadline in "Deadlines".
-2. **Update.** `git checkout main` then `git pull`. Read the brain: "Project facts", "Wording rules", "Already suggested", "Done".
+2. **Update.** `git checkout main` then `git pull`. Then load the latest memory, which lives on the `briefs` branch, not `main`:
+   - If `git status --short brain/` shows changes, a past run did not save. Note what they add before the next command overwrites them, and add it back after.
+   - `git fetch origin briefs` then `git restore --source=origin/briefs --worktree brain/memory.jsonl`. If the `briefs` branch does not exist yet, use the copy on `main`. If the fetch fails for any other reason, say so in the brief.
+   - Read the brain: "Project facts", "Wording rules", "Already suggested", "Done". For the last run's scores, find the newest brief with `git ls-tree --name-only origin/briefs briefs/` and read it with `git show origin/briefs:briefs/<date>.md`.
 3. **Delegate to the sub-agents in `.claude/agents/`.** Start critic first (the others use its screenshots), then scout, factcheck, rubric and designer in parallel. If sub-agents are not available, run the skills yourself. Either way, run all six, lean. To save usage, keep each one short:
    - **designer**: every day; produces today's design upgrade spec and the 7 design scores
    - **critic**: screenshots + errors + broken links; top 3 problems only
@@ -17,6 +20,7 @@ description: Arthur's daily run - run every research skill, write the morning br
 4. **Pick the 3 best actions** across all findings. Priority: broken pages or wrong facts > **the designer's upgrade** > rubric gaps > new ideas. The daily PR is the designer's upgrade unless something is broken or wrong - then fix that first and make the design upgrade action #2. Skip anything in "Already suggested" unless it is still broken.
 5. **Make today's change.** Implement ONLY action #1, on a new branch `daily/<date>`:
    - Follow CLAUDE.md and every Wording rule. One focused change; no rewrites of unrelated pages.
+   - Commit site files only. `brain/` will show as changed (step 2 loaded it); never add `brain/` or `briefs/` to this branch.
    - Test it: `node .claude/skills/critic/shoot.mjs` against the changed page, no new console errors, readable at 375 px.
    - Push the branch and open a pull request titled `Daily <date>: <action>`, with before/after screenshots and what you tested. Never merge it; Arthur reviews and merges.
    - If yesterday's daily PR is still open and unmerged, do NOT open another one - put action #1 in the brief instead.
@@ -29,7 +33,10 @@ description: Arthur's daily run - run every research skill, write the morning br
    - **Rubric**: one line with the scores
    - **Sources**: links actually opened
 7. **Remember.** Add the 3 actions to "Already suggested"; add merged daily PRs to "Done" and merged design PRs to "Design log".
-8. **Save.** Commit `briefs/` and `brain/` to the `briefs` branch and push that branch.
+8. **Save** to the `briefs` branch through a separate worktree, because switching branches fails while `brain/memory.jsonl` is changed:
+   - `git worktree add <temp folder> briefs` (first run ever: `git worktree add -b briefs <temp folder> origin/main`), then `git -C <temp folder> pull --ff-only`.
+   - Copy in `briefs/<date>.md`, `brain/memory.jsonl` and only the screenshots the PR uses (to `briefs/shots/<date>/`). Commit and push `briefs`.
+   - Only after the push succeeds: `git worktree remove <temp folder>`, `git checkout main`, then `git restore brain/memory.jsonl` so the next `git pull` is clean.
 9. **Reply** with the brief's first line, the PR link and the 2 next actions - that reply is the phone notification.
 
 Never push to main, never merge, never force-push, never change repo settings.
