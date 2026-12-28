@@ -1,0 +1,16 @@
+{
+  "name": "siliconproof-poc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "hardhat build",
+    "test": "hardhat build && node --test test/*.test.mjs",
+    "sepolia": "hardhat build && node scripts/run-poc.mjs",
+    "check": "node scripts/check-results.mjs"
+  },
+  "devDependencies": {
+    "ethers": "^6.18.0",
+    "hardhat": "^3.25.0"
+  }
+}

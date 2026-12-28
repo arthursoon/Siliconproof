@@ -1,0 +1,15 @@
+{
+  "status": "pending",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "explorer": "https://sepolia.etherscan.io",
+  "contractAddress": null,
+  "deployer": "0x43ea8b32d04220Dbb72b42473e2EC1C32bee1836",
+  "deployTxHash": null,
+  "deployBlock": null,
+  "deployedAt": null,
+  "reportSha256": null,
+  "roles": null,
+  "setup": [],
+  "scenarios": []
+}
