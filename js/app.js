@@ -1,5 +1,5 @@
 // SiliconProof: shared site script (every page).
-// Menu, term tooltips, the "Verify a Lot" modal, copy buttons and small helpers.
+// Menu, term tooltips, the "Verify a Lot" modal, copy buttons, card effects and small helpers.
 (function () {
   "use strict";
 
@@ -166,6 +166,30 @@
       setTimeout(function () { btn.textContent = "Copy"; }, 1500);
     }, function () {});
   });
+
+  /* ---- Cards: pointer glow and scroll reveal -------------------------------- */
+  document.addEventListener("pointermove", function (e) {
+    var card = e.pointerType === "mouse" && e.target.closest && e.target.closest(".card");
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", e.clientX - r.left + "px");
+    card.style.setProperty("--my", e.clientY - r.top + "px");
+  }, { passive: true });
+  // Only sections still below the fold are hidden, and any section at or above the
+  // bottom of the window is shown, so jumping down the page never leaves a gap.
+  var waiting = reducedMotion() ? [] : Array.prototype.filter.call(document.querySelectorAll("[data-reveal]"), function (el) {
+    return el.getBoundingClientRect().top > window.innerHeight && el.classList.add("will-reveal") === undefined;
+  });
+  function reveal(all) {
+    waiting = waiting.filter(function (el) {
+      if (all !== true && el.getBoundingClientRect().top > window.innerHeight * .94) return true;
+      el.classList.remove("will-reveal");
+      return false;
+    });
+  }
+  window.addEventListener("scroll", reveal, { passive: true });
+  window.addEventListener("resize", reveal);
+  window.addEventListener("beforeprint", function () { reveal(true); });
 
   /* ---- Alert inbox storage (simulated network) ------------------------ */
   var KEY = "sp-demo-alerts";

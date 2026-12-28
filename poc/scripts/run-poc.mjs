@@ -34,6 +34,6 @@ const json = JSON.stringify({
 writeFileSync(root("src/data/poc-results.json"), json + "\n");
 writeFileSync(root("js/poc-data.js"), `// Generated from src/data/poc-results.json by poc/scripts/run-poc.mjs. Do not edit by hand.
 // Embedded so the Sepolia records show at once, without waiting for a request.
-window.SP_POC = ${json};\n`);
+window.POC_DATA = ${json};\n`);
 console.log("wrote src/data/poc-results.json and js/poc-data.js");
 process.exit(0);

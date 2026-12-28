@@ -28,6 +28,74 @@
     });
   });
 
+  /* ===== Platform: lineage steps (real Sepolia transactions) ======================== */
+  demo("[data-lineage]", function (el) {
+    var btns = el.querySelectorAll("[data-step-btn]"), proof = $(el, "[data-step-proof]"), timer = null;
+    function go(n) {
+      el.dataset.at = n;
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-step-btn") === n); });
+      window.SPSepolia.load().then(function (d) { proof.innerHTML = window.SPSepolia.txLink(d.scenarios[n - 1]); });
+    }
+    function play() {
+      clearInterval(timer);
+      if (UI.reducedMotion()) { go(4); return; }
+      var n = 1; go(1);
+      timer = setInterval(function () { go(++n); if (n === 4) clearInterval(timer); }, 1100);
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { clearInterval(timer); go(+b.getAttribute("data-step-btn")); }); });
+    $(el, "[data-replay]").addEventListener("click", play);
+    go(4);
+  });
+
+  /* ===== Platform: quarantine (illustrative) ========================================= */
+  demo("[data-quarantine]", function (el) {
+    var nodes = Array.prototype.slice.call(el.querySelectorAll("[data-lot-node]")), sum = $(el, "[data-q-sum]"), broken = { "LOT-C2": true };
+    function hit(id) { return Object.keys(broken).some(function (b) { return broken[b] && (id === b || id.indexOf(b + "-") === 0); }); }
+    function paint() {
+      var bad = 0, good = 0;
+      nodes.forEach(function (n) {
+        var id = n.getAttribute("data-lot-node"), q = hit(id), units = +n.getAttribute("data-units");
+        if (q) bad += units; else good += units;
+        n.dataset.state = q ? "bad" : "ok";
+        n.setAttribute("aria-pressed", !!broken[id]);
+        $(n, "[data-lot-state]").textContent = q ? "Quarantined · Re-test required" : "Verified · Clear to trade";
+      });
+      sum.innerHTML = '<span class="is-bad"><b class="mono">' + UI.num(bad) + '</b> units locked</span><span class="is-ok"><b class="mono">' + UI.num(good) + "</b> units clear</span>";
+    }
+    nodes.forEach(function (n) { n.addEventListener("click", function () { var id = n.getAttribute("data-lot-node"); broken[id] = !broken[id]; paint(); }); });
+    paint();
+  });
+
+  /* ===== Platform: SHA-256 avalanche (sample report) ================================= */
+  demo("[data-avalanche]", function (el) {
+    var report = $(el, "[data-av-report]"), seal = $(el, "[data-av-seal]"), was = $(el, "[data-av-was]"), now = $(el, "[data-av-now]");
+    var grid = $(el, "[data-av-bits]"), count = $(el, "[data-av-count]"), verdict = $(el, "[data-av-verdict]"), base = null, first = [report.value, seal.value], run = 0;
+    if (!(window.crypto && crypto.subtle)) { verdict.textContent = "This check needs a secure (https) page."; return; }
+    var hex = function (b) { return Array.prototype.map.call(b, function (n) { return ("0" + n.toString(16)).slice(-2); }).join(""); };
+    grid.innerHTML = new Array(257).join("<i></i>");
+    function check() {
+      var me = ++run;
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(report.value + "\nSeal: " + seal.value)).then(function (buf) {
+        if (me !== run) return;
+        var b = new Uint8Array(buf), flips = 0;
+        if (!base) { base = b; was.textContent = hex(b); }
+        Array.prototype.forEach.call(grid.children, function (c, i) {
+          var bit = b[i >> 3] >> (7 - i % 8) & 1, diff = bit !== (base[i >> 3] >> (7 - i % 8) & 1);
+          if (diff) flips++;
+          c.className = diff ? "flip" : bit ? "on" : "";
+        });
+        var a = hex(base), h = hex(b);
+        now.innerHTML = h.split("").map(function (c, i) { return c === a[i] ? c : '<span class="diff">' + c + "</span>"; }).join("");
+        count.textContent = flips + " of 256 bits changed";
+        verdict.innerHTML = flips ? '<span class="badge badge-blocked">Verification broken</span>' : '<span class="badge badge-verified">Matches anchored hash</span>';
+      });
+    }
+    report.addEventListener("input", check); seal.addEventListener("input", check);
+    $(el, "[data-av-edit]").addEventListener("click", function () { report.value = report.value.replace(/1,400|1,401/, function (m) { return m === "1,400" ? "1,401" : "1,400"; }); check(); });
+    $(el, "[data-av-reset]").addEventListener("click", function () { report.value = first[0]; seal.value = first[1]; check(); });
+    check();
+  });
+
   /* ===== Re-test cost calculator (illustrative) =================================== */
   demo("[data-calc]", function (el) {
     var CHECK = 30, LAB_SHARE = 0.2;
@@ -83,7 +151,7 @@
       var buyers = [K.larkspur, K.tanjong, K.kanto];
       var sold = 0, seq = 0, busy = false, block = C.head().number;
       var stock = Object.keys(C.lots).map(function (id) { return C.lots[id]; })
-        .filter(function (l) { return l.owner === K.strait.addr && l.status === "Verified"; })
+        .filter(function (l) { return l.owner === K.strait.addr && l.status === "Verified" && l.qty >= 10; })
         .sort(function (a, b) { return b.created - a.created; }).slice(0, 4)
         .map(function (l) { return { id: l.id, desc: l.desc, qty: l.qty, seal: l.seal, next: l.children.length + 1 }; });
 
@@ -93,7 +161,7 @@
             '<span class="sync-desc">' + UI.esc(s.desc) + "</span>" +
             '<span class="mono sync-qty">' + UI.qtyText(s.qty) + "</span>" +
             '<span class="sync-btns"><button type="button" class="btn btn-small btn-primary" data-sell="' + i + '">Sell</button>' +
-            '<button type="button" class="btn btn-small btn-ghost" data-split="' + i + '">Split</button></span></li>';
+            '<button type="button" class="btn btn-small btn-ghost" data-split="' + i + '"' + (s.qty < 2 ? " disabled" : "") + '>Split</button></span></li>';
         }).join("") : '<li class="muted">All stock sold.</li>';
       }
       function json(o) { return JSON.stringify(o, null, 2); }

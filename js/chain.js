@@ -48,7 +48,7 @@
   function addrFor(name) { return "0x" + hashText(name, 40); }
   function demoHash(text) { return "0x" + hashText("demo:" + text, 64); }
 
-  // ---- Cities on the chip journey map (real coordinates; the map is stylised) --
+  // ---- Cities where the simulated companies are based --
   var CITIES = {
     shenzhen: { name: "Shenzhen", lat: 22.54, lon: 114.06 },
     hongkong: { name: "Hong Kong", lat: 22.32, lon: 114.17 },

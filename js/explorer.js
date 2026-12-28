@@ -4,7 +4,7 @@
   var view = document.getElementById("scan-view");
   if (!view || !window.SPChain) return;
   var C = window.SPChain;
-  var UI = window.SPUI || null;   // shared helpers from js/main.js
+  var UI = window.SPUI || null;   // shared helpers from js/app.js
   C.boot();
   var form = document.getElementById("scan-search");
   var input = document.getElementById("scan-q");
@@ -93,14 +93,10 @@
   }
 
   var LIST_ROWS = 10;
-  var journey = null;   // live map instance while the home view is shown
   function renderHome() {
     document.title = "Sepolia Explorer | SiliconProof";
     view.innerHTML =
       '<div class="scan-stats">' + statTiles() + "</div>" +
-      '<section class="scan-map" aria-labelledby="jm-h"><div class="scan-map-head"><h3 id="jm-h">Live chip journeys</h3>' +
-      '<p class="scan-note">Select a moving lot to open its record.</p></div>' +
-      '<div id="journey-box"></div></section>' +
       '<div class="scan-panels">' +
       '<section class="scan-panel" aria-labelledby="lb-h"><h3 id="lb-h">Latest Blocks</h3>' +
       '<table class="scan-table"><thead><tr><th scope="col">Block</th><th scope="col" class="opt">Sealed by</th><th scope="col" class="num">Txns</th></tr></thead>' +
@@ -109,8 +105,6 @@
       '<table class="scan-table"><thead><tr><th scope="col">Tx hash</th><th scope="col">Method / lot</th><th scope="col" class="opt">From / to</th><th scope="col">Status</th></tr></thead>' +
       '<tbody id="lt-body">' + C.latestTxs(LIST_ROWS).map(function (t) { return txRow(t); }).join("") + "</tbody></table></section>" +
       "</div>";
-    var box = document.getElementById("journey-box");
-    if (box && window.SPJourney) journey = window.SPJourney.mount(box, { linkPrefix: "" });
     view.insertAdjacentHTML("beforeend", attackSection());
     wireAttacks();
     if (UI) {
@@ -180,8 +174,7 @@
     fresh.forEach(function (b) {
       lb.insertAdjacentHTML("afterbegin", blockRow(b, true));
       b.txs.forEach(function (h) {
-        var t = C.txs[h];
-        if (journey) journey.play(t, addTxRow); else addTxRow(t);
+        addTxRow(C.txs[h]);
       });
     });
     while (lb.rows.length > LIST_ROWS) lb.deleteRow(-1);
@@ -700,7 +693,6 @@
     var name = slash < 0 ? h : h.slice(0, slash);
     var arg = slash < 0 ? "" : h.slice(slash + 1);
     var wasHome = current.name === "home";
-    if (journey) { journey.destroy(); journey = null; }
     current = { name: name || "home", arg: arg };
     var parts = arg.split("/");
     switch (name) {

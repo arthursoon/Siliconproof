@@ -1,6 +1,6 @@
 // Generated from src/data/poc-results.json by poc/scripts/run-poc.mjs. Do not edit by hand.
 // Embedded so the Sepolia records show at once, without waiting for a request.
-window.SP_POC = {
+window.POC_DATA = {
   "status": "live",
   "network": "Ethereum Sepolia",
   "chainId": 11155111,

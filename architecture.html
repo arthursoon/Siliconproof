@@ -3,20 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070E">
   <title>Architecture | SiliconProof</title>
-  <meta name="description" content="How SiliconProof keeps lab reports private while making lot custody verifiable.">
+  <meta name="description" content="How SiliconProof keeps reports private and lot records shared.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%231D4ED8'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=45cd0a64">
+  <link rel="stylesheet" href="css/styles.css?v=d89c20cf">
 </head>
 <body data-page="architecture">
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="telemetry">
+    <div class="container">
+      <span class="rpc" data-rpc="connecting"><i></i><b>CONNECTING TO SEPOLIA RPC</b></span>
+      <a class="opt" href="https://sepolia.etherscan.io/address/0xAFe1082EE8a9AFb16Ba735891493fFeDBa4B9cFD" target="_blank" rel="noopener">CONTRACT 0xAFe1…9cFD</a>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke="#0F172A" stroke-width="1.6"/><path d="M8.2 12.3l2.6 2.6 5-5.6" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5" stroke="#0F172A" stroke-width="1.4"/></svg><span>SiliconProof</span></a>
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#F1F5FB" stroke-width="1.6"/><path d="M8.2 12.3l2.6 2.6 5-5.6" stroke="#5B93FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5" stroke="#F1F5FB" stroke-width="1.4"/></svg><span>SiliconProof</span></a>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Platform</a></li>
@@ -33,35 +40,26 @@
 
   <main id="main">
     <section class="page-head" aria-labelledby="a-h">
-      <div class="container"><h1 id="a-h">Private evidence, shared verification</h1>
-        <p>Reports stay encrypted. A <button type="button" class="term" data-term="smart contract">smart contract</button> enforces custody.</p></div>
+      <div class="container"><h1 id="a-h">Private evidence, shared verification</h1><p>Reports stay encrypted. A <button type="button" class="term" data-term="smart contract">smart contract</button> enforces custody.</p></div>
     </section>
 
-    <section class="section tint" aria-labelledby="sys-h">
+    <section class="section" aria-labelledby="s-h">
       <div class="container">
-        <div class="head"><h2 id="sys-h">System design</h2><p>Production: Hyperledger Besu, a <button type="button" class="term" data-term="permissioned blockchain">permissioned blockchain</button>. Proof of concept: Ethereum Sepolia.</p></div>
-        <div class="stack">
-          <div class="stack-col">
-            <div class="stack-box"><strong>Distributors and brokers</strong>Register, transfer and split lots</div>
-            <div class="stack-box"><strong>Accredited labs</strong>Test lots and attest reports</div>
-            <div class="stack-box"><strong>Buyers</strong>Check a lot before paying</div>
-          </div>
+        <div class="head"><h2 id="s-h">System design</h2><p>Production: Hyperledger Besu, a <button type="button" class="term" data-term="permissioned blockchain">permissioned blockchain</button>. Proof of concept: Ethereum Sepolia.</p></div>
+        <div class="card stack">
+          <div class="stack-col"><div class="stack-box"><strong>Distributors and brokers</strong>Register, transfer and split lots</div><div class="stack-box"><strong>Accredited labs</strong>Test lots and attest reports</div><div class="stack-box"><strong>Buyers</strong>Check a lot before paying</div></div>
           <div class="stack-wire" aria-hidden="true"></div>
           <div class="stack-col"><div class="stack-box"><strong>SiliconProof <button type="button" class="term" data-term="API">API</button></strong>Connects stock systems and controls report access</div></div>
           <div class="stack-wire" aria-hidden="true"></div>
-          <div class="stack-col">
-            <div class="stack-box is-ledger"><strong>Hyperledger Besu ledger</strong>Status, holder, quantity, seal and report hash</div>
-            <div class="stack-box"><strong>Encrypted document store</strong>Full reports, opened by approval</div>
-          </div>
+          <div class="stack-col"><div class="stack-box is-ledger"><strong>Hyperledger Besu ledger</strong>Status, holder, quantity, seal and report hash</div><div class="stack-box"><strong>Encrypted document store</strong>Full reports, opened by approval</div></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="data" aria-labelledby="data-h">
-      <div class="container">
-        <div class="head"><h2 id="data-h">What goes on-chain</h2><p>Only what a buyer needs to check a lot.</p></div>
-        <div class="panel"><table class="stackable">
-          <caption class="sr-only">Where each data item is stored</caption>
+    <section class="section" id="data" aria-labelledby="d-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="d-h">What goes on-chain</h2><p>Only what a buyer needs to check a lot.</p></div>
+        <div class="card"><table class="stackable">
           <thead><tr><th scope="col">Data</th><th scope="col">Location</th><th scope="col">Why</th></tr></thead>
           <tbody>
             <tr><th scope="row">Lot, part and seal IDs</th><td>On-chain, as hashes</td><td>Matches the lot without exposing it</td></tr>
@@ -74,28 +72,24 @@
       </div>
     </section>
 
-    <section class="section tint" id="tamper" aria-labelledby="tam-h">
-      <div class="container">
-        <div class="head"><h2 id="tam-h">Test the report hash</h2><p>Change one byte and the <button type="button" class="term" data-term="SHA-256">SHA-256</button> no longer matches.</p></div>
-        <div class="panel tamper" data-tamper>
-          <div class="tamper-file"><h3>lab-report-LOT-A7.enc</h3><div class="hex" data-hex tabindex="0" role="region" aria-label="Encrypted file contents in hexadecimal"></div>
-            <button type="button" class="btn btn-ghost" data-flip>Change one byte</button></div>
-          <div><div data-verdict aria-live="polite">Calculating the hash.</div>
-            <p class="k">On Sepolia</p><p class="mono hash" data-chain></p>
-            <p class="k">This file</p><p class="mono hash" data-live></p>
-            <p class="k">Attested in <span data-tx="attest"></span></p></div>
+    <section class="section" id="tamper" aria-labelledby="t-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="t-h">Test the real report hash</h2><p>Change one byte and the <button type="button" class="term" data-term="SHA-256">SHA-256</button> no longer matches.</p></div>
+        <div class="card tamper" data-tamper>
+          <div class="tamper-file"><h3>lab-report-LOT-A7.enc</h3><p class="hex" data-hex></p><button type="button" class="btn btn-primary" data-flip>Change one byte</button></div>
+          <div><p data-verdict aria-live="polite"></p><p class="k">On Sepolia</p><p class="mono hash" data-chain></p><p class="k">This file</p><p class="mono hash" data-live></p><p class="k">Attested in <span data-tx="attest"></span></p></div>
         </div>
         <p class="source">Sample report.</p>
       </div>
     </section>
 
     <section class="section" id="sync" aria-labelledby="sync-h">
-      <div class="container">
+      <div class="container" data-reveal>
         <div class="head"><h2 id="sync-h">Inventory integration</h2><p>Sell or split sample stock. The API records it.</p></div>
-        <div class="panel sync" data-sync>
-          <div class="sync-panel"><h3>Inventory system</h3><ul class="sync-stock" data-stock aria-label="Stock list"></ul></div>
-          <div class="sync-panel"><h3>SiliconProof ledger</h3><ol class="sync-ledger" data-sync-ledger aria-live="polite"><li class="muted sync-empty">Sell or split stock to see it recorded here.</li></ol></div>
-          <div class="sync-code"><div class="sync-code-head"><span>API request</span><span data-sync-status class="sync-status"></span></div><pre class="code-scroll" tabindex="0"><code data-sync-code>POST /v1/transfers</code></pre></div>
+        <div class="card sync" data-sync>
+          <div class="sync-panel"><h3>Inventory system</h3><ul class="sync-stock" data-stock></ul></div>
+          <div class="sync-panel"><h3>SiliconProof ledger</h3><ul class="sync-ledger" data-sync-ledger aria-live="polite"><li class="sync-empty muted">Sell or split stock to see it recorded here.</li></ul></div>
+          <div class="sync-code"><div class="sync-code-head"><span>API request</span><span class="sync-status" data-sync-status></span></div><pre class="code-scroll mono" tabindex="0" data-sync-code>POST /v1/transfers</pre></div>
         </div>
       </div>
     </section>
@@ -134,10 +128,11 @@
     </div>
   </dialog>
 
-  <script src="js/chain.js?v=45cd0a64"></script>
-  <script src="js/main.js?v=45cd0a64"></script>
-  <script src="js/poc-data.js?v=45cd0a64"></script>
-  <script src="js/sepolia.js?v=45cd0a64"></script>
-  <script src="js/demos.js?v=45cd0a64"></script>
+  <script src="js/app.js?v=d89c20cf"></script>
+  <script src="js/poc-data.js?v=d89c20cf"></script>
+  <script src="js/rpc.js?v=d89c20cf"></script>
+  <script src="js/sepolia.js?v=d89c20cf"></script>
+  <script src="js/chain.js?v=d89c20cf"></script>
+  <script src="js/demos.js?v=d89c20cf"></script>
 </body>
 </html>
