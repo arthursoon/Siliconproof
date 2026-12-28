@@ -1,0 +1,25 @@
+{
+  "name": "siliconproof-films",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "voice": "python3 scripts/voiceover.py",
+    "chip": "node scripts/capture-chip.mjs",
+    "typecheck": "tsc --noEmit",
+    "render": "bash scripts/render.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/google-fonts": "4.0.552",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3"
+  }
+}

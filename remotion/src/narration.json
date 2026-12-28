@@ -1,0 +1,28 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+3%",
+  "pitch": "-2Hz",
+  "overview": [
+    { "id": "crisis", "text": "When chips run short, buyers turn to the open market, and counterfeits come with it. In 2024, the industry database ERAI recorded one thousand and fifty-five suspect or nonconforming parts.", "cues": { "market": "open market", "fake": "counterfeits", "stat": "one thousand" } },
+    { "id": "retest", "text": "Labs can catch them with AS6171 testing. We estimate each test costs eight hundred to two thousand US dollars. But that evidence stops at the next handover, so the next buyer tests again.", "cues": { "lab": "AS6171", "cost": "eight hundred", "stops": "evidence stops", "again": "tests again" } },
+    { "id": "besu", "text": "SiliconProof keeps one shared record. It is designed for Hyperledger Besu, a permissioned network where known members validate every block, under proof of authority.", "cues": { "record": "one shared", "besu": "Hyperledger", "members": "known members", "poa": "proof of authority" } },
+    { "id": "hash", "text": "The full report stays encrypted, off the chain. Only its SHA-256 hash goes on the ledger. Change one character, and the hash no longer matches.", "cues": { "report": "full report", "encrypt": "encrypted", "hash": "Only its", "change": "Change one", "fail": "no longer" } },
+    { "id": "custody", "text": "Every transfer must show the right seal and quantity. Split a lot, and the contract accounts for every unit, down to a single chip.", "cues": { "seal": "right seal", "qty": "quantity", "split": "Split a lot", "unit": "every unit", "chip": "single chip" } },
+    { "id": "standards", "text": "The design is built around SEMI T25 and T26 for traceability. Next on our roadmap, AI visual inspection, such as Cybord's, would check parts at assembly.", "cues": { "semi": "SEMI", "ai": "AI visual", "check": "check parts" } },
+    { "id": "pricing", "text": "Distributors pay four hundred and ninety-nine dollars a month, plus fifteen per lot. Buyers get ten free checks a month, then pay thirty each. Labs join free, and earn twenty percent of checks on their reports.", "cues": { "dist": "Distributors", "buyer": "Buyers", "lab": "Labs join" } },
+    { "id": "esg", "text": "Fewer repeat tests can mean less lab energy, and fewer good chips scrapped. Once measured, that record could support green finance.", "cues": { "energy": "lab energy", "scrap": "good chips", "finance": "green finance" } },
+    { "id": "close", "text": "SiliconProof. Test once. Check at every handover.", "cues": { "once": "Test once", "check": "Check at" } }
+  ],
+  "walkthrough": [
+    { "id": "intro", "text": "This is the SiliconProof registry, a smart contract live on Ethereum Sepolia, standing in for Hyperledger Besu. Four test wallets play the supply chain, and eight transactions tell the story.", "cues": { "contract": "smart contract", "besu": "Hyperledger", "wallets": "Four test", "eight": "eight transactions" } },
+    { "id": "register", "hold": 0.7, "text": "A distributor registers Lot A7, fourteen hundred chips from the open market. It starts unverified, so it cannot be sold.", "cues": { "qty": "fourteen hundred", "status": "unverified" } },
+    { "id": "attest", "hold": 0.7, "text": "The lab keeps its encrypted report off the chain, and writes the SHA-256 hash to the contract. The lot is now verified.", "cues": { "report": "encrypted report", "hash": "writes", "status": "now verified" } },
+    { "id": "transfer", "hold": 0.7, "text": "Custody moves to a broker only after the seal and the quantity both match the registry.", "cues": { "seal": "the seal", "qty": "the quantity", "move": "both match" } },
+    { "id": "split", "hold": 0.7, "text": "The broker splits off one chip. It gets its own record and seal, and the parent falls to thirteen hundred and ninety-nine. The total never changes.", "cues": { "child": "one chip", "parent": "the parent falls", "total": "The total" } },
+    { "id": "verify", "hold": 0.7, "text": "A buyer checks that single chip. The lab, the report hash and the seal all match, back to the original lot.", "cues": { "lab": "The lab", "hash": "report hash", "seal": "the seal", "lineage": "original lot" } },
+    { "id": "unauthorized", "hold": 0.7, "text": "Now, three attacks. The distributor tries to sell the same lot twice. It is no longer the holder, so the contract blocks it.", "cues": { "attack": "tries to sell", "revert": "contract blocks" } },
+    { "id": "rejected", "hold": 1.3, "text": "Next, a sale of Lot C2, which the lab rejected. Blocked.", "cues": { "attack": "Lot C2", "revert": "Blocked" } },
+    { "id": "seal", "hold": 1.3, "text": "Last, a shipment with a broken seal, and two hundred chips missing. Blocked again.", "cues": { "attack": "broken seal", "qty": "two hundred", "revert": "Blocked again" } },
+    { "id": "close", "text": "Five confirmed. Three blocked. All eight are on a public ledger, so open any hash on Etherscan, and check it yourself.", "cues": { "three": "Three blocked", "eight": "All eight", "check": "check it" } }
+  ]
+}

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%231D4ED8'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=0544743b">
+  <link rel="stylesheet" href="css/styles.css?v=d8db1560">
 </head>
 <body data-page="company">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,15 @@
     </section>
 
     <section class="section" aria-label="Background and vision">
-      <div class="container"><div class="bento c2"><div class="card"><h3>Background</h3><p>Buyers pay to re-test chips a lab has already tested.</p></div><div class="card"><h3>Vision</h3><p>Any buyer can check a lot before paying.</p></div><div class="card"><h3>Objectives</h3><p>Cut repeat tests, block rejected lots, keep reports private.</p></div><div class="card"><h3>Sustainability</h3><p>Less lab energy, fewer sound chips scrapped. Not yet measured.</p></div></div></div>
+      <div class="container"><div class="bento c3"><div class="card"><h3>Background</h3><p>Buyers pay to re-test chips a lab has already tested.</p></div><div class="card"><h3>Vision</h3><p>Any buyer can check a lot before paying.</p></div><div class="card"><h3>Objectives</h3><p>Cut repeat tests, block rejected lots, keep reports private.</p></div></div></div>
+    </section>
+
+    <section class="section" id="esg" aria-labelledby="e-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="e-h">ESG and green finance</h2><p>Expected benefits. Not yet measured.</p></div>
+        <div class="bento c4"><div class="card"><h3>Environmental</h3><p>Fewer repeat tests. Less lab energy and chip scrap.</p></div><div class="card"><h3>Social</h3><p>Fewer suspect parts reaching cars and medical devices.</p></div><div class="card"><h3>Governance</h3><p>Every handover is sealed, signed and recorded.</p></div><div class="card"><h3>Green finance</h3><p>Counted test savings could support green loan reporting.</p></div></div>
+        <p class="source"><a href="pricing.html#calculator">Estimate the tests avoided</a></p>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="i-h">
@@ -66,8 +74,15 @@
     <section class="section" id="collaboration" aria-labelledby="w-h">
       <div class="container" data-reveal>
         <!-- TODO: the group should confirm these match how you actually worked, and add one real example. -->
-        <div class="head"><h2 id="w-h">Collaboration and accountability</h2></div>
+        <div class="head"><h2 id="w-h">Team Collaboration &amp; Challenges Overcome</h2><p>How we work, and what we fixed.</p></div>
         <div class="bento c3"><div class="card"><h3>Collaboration</h3><p>One owner and one reviewer per deliverable.</p></div><div class="card"><h3>Conflict management</h3><p>Check the brief first. The owner decides and records why.</p></div><div class="card"><h3>Accountability</h3><p>Every website change goes through a pull request.</p></div></div>
+        <div class="card challenges"><table class="stackable">
+          <thead><tr><th scope="col">Challenge</th><th scope="col">What we changed</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Private reports, shared ledger</th><td>Only the report hash goes on-chain</td><td><a href="architecture.html#data">On-chain data</a></td></tr>
+            <tr><th scope="row">Records vanished without scripts</th><td>All eight now sit in the page</td><td><a href="https://github.com/arthursoon/Siliconproof/pull/15" target="_blank" rel="noopener">Pull request 15</a></td></tr>
+            <tr><th scope="row">Old styles broke new pages</th><td>Every style and script file is versioned</td><td><a href="https://github.com/arthursoon/Siliconproof/pull/13" target="_blank" rel="noopener">Pull request 13</a></td></tr>
+          </tbody></table></div>
       </div>
     </section>
   </main>
@@ -105,9 +120,9 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=0544743b"></script>
-  <script src="js/poc-data.js?v=0544743b"></script>
-  <script src="js/rpc.js?v=0544743b"></script>
-  <script src="js/sepolia.js?v=0544743b"></script>
+  <script src="js/app.js?v=d8db1560"></script>
+  <script src="js/poc-data.js?v=d8db1560"></script>
+  <script src="js/rpc.js?v=d8db1560"></script>
+  <script src="js/sepolia.js?v=d8db1560"></script>
 </body>
 </html>
