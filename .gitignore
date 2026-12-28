@@ -1,0 +1,11 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+poc/.report-key
+
+# Proof-of-concept tooling (the website itself has no build step)
+node_modules/
+poc/artifacts/
+poc/cache/
+.DS_Store
