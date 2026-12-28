@@ -1,42 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SiliconProof — Test once. Verify at every transfer.</title>
-  <meta name="description" content="SiliconProof: test a chip lot once, then verify it at every transfer.">
+  <title>SiliconProof | Cryptographic provenance for open-market semiconductors</title>
+  <meta name="description" content="SiliconProof links one accredited-lab report to a chip lot and checks it at every handover.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%231D4ED8'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="home">
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+<body data-page="index">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="SiliconProof home">
-        <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
-      </a>
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke="#0F172A" stroke-width="1.6"/><path d="M8.2 12.3l2.6 2.6 5-5.6" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5" stroke="#0F172A" stroke-width="1.4"/></svg><span>SiliconProof</span></a>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li class="nav-story"><a href="problem.html"><span class="nav-step" aria-hidden="true">1</span>Problem</a></li>
-          <li class="nav-story"><a href="solution.html"><span class="nav-step" aria-hidden="true">2</span>Solution</a></li>
-          <li class="nav-story"><a href="how-it-works.html"><span class="nav-step" aria-hidden="true">3</span>How it works</a></li>
-          <li class="nav-story"><a href="explorer.html"><span class="nav-step" aria-hidden="true">4</span>Explorer</a></li>
-          <li class="nav-story step-last"><a href="pricing.html"><span class="nav-step" aria-hidden="true">5</span>Pricing</a></li>
-          <li><a href="team.html">Team</a></li>
+          <li><a href="index.html" aria-current="page">Platform</a></li>
+          <li><a href="architecture.html">Architecture</a></li>
+          <li><a href="explorer.html">Sepolia Explorer</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="company.html">Company</a></li>
         </ul>
       </nav>
-      <button class="bell" type="button" aria-label="Alerts" aria-expanded="false" aria-controls="bell-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-count" hidden>0</span></button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    </div>
-    <div id="bell-panel" class="bell-panel" hidden>
-      <h2>Alerts <span class="demo-tag">Demo – simulated data</span></h2>
-      <ul></ul>
-      <button type="button" class="bell-clear">Clear alerts</button>
+      <button class="btn btn-primary" type="button" data-verify>Verify a Lot</button>
+      <button class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
 
@@ -44,218 +35,185 @@
     <section class="hero" aria-labelledby="hero-h">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Chip lot traceability</p>
-          <h1 id="hero-h">Test once. <span class="highlight">Verify at every transfer.</span></h1>
-          <p class="lead">One <button type="button" class="term" data-term="accredited lab">accredited-lab</button> report, linked to a chip lot and every handover on a <button type="button" class="term" data-term="permissioned blockchain">permissioned blockchain</button>.</p>
-          <ul class="who" aria-label="Who it's for">
-            <li><a href="solution.html#plans">Distributors</a></li>
-            <li><a href="solution.html#plans">Buyers</a></li>
-            <li><a href="solution.html#plans">Labs</a></li>
-          </ul>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="how-it-works.html">How it works</a>
-            <a class="btn btn-ghost" href="pricing.html">Pricing</a>
-            <button type="button" class="btn btn-ghost pitch-open" data-pitch-open aria-haspopup="dialog">&#9654; Pitch mode (60 sec)</button>
-          </div>
-        </div>
-        <div class="hero-verify">
-          <h2 class="hero-verify-h">Verify a lot</h2>
+          <h1 id="hero-h">Cryptographic provenance for open-market semiconductors</h1>
+          <p class="lead">SiliconProof links one accredited-lab report to a chip lot. Every handover is then checked for the right holder, seal and quantity.</p>
+          <label class="verify-label" for="hero-q">Verify a lot on our Sepolia contract</label>
           <form class="verify-form" data-hero-verify role="search">
-            <label class="sr-only" for="hero-q">Lot ID</label>
-            <input id="hero-q" type="text" placeholder="LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+            <input id="hero-q" type="text" value="LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
             <button class="btn btn-primary" type="submit">Verify</button>
           </form>
-          <div class="chips" aria-label="Sample lots">
-            <button type="button" class="chip" data-hero-lot="LOT-A7">LOT-A7</button>
-            <button type="button" class="chip" data-hero-lot="LOT-A7-1">LOT-A7-1</button>
-            <button type="button" class="chip" data-hero-lot="LOT-B5">LOT-B5</button>
-            <button type="button" class="chip" data-hero-lot="LOT-C2">LOT-C2</button>
+          <div class="samples">
+            <button type="button" data-hero-lot="LOT-A7">LOT-A7</button>
+            <button type="button" data-hero-lot="LOT-A7-1">LOT-A7-1</button>
+            <button type="button" data-hero-lot="LOT-C2">LOT-C2</button>
           </div>
-          <div class="verify-result" id="hero-result" aria-live="polite"></div>
         </div>
+        <div id="hero-result" aria-live="polite"><div class="record"><p class="record-empty">Loading the Sepolia record.</p></div></div>
       </div>
     </section>
 
-    <section class="trust" aria-label="Evidence behind SiliconProof">
+    <section class="film" aria-label="Overview film">
       <div class="container">
-        <ul class="trust-strip">
-          <li class="trust-badge"><span class="trust-icon" aria-hidden="true">&#10003;</span><a href="explorer.html#sepolia">Tested on Sepolia</a></li>
-          <li class="trust-badge"><span class="trust-icon" aria-hidden="true">&#10003;</span><a href="solution.html">Accredited-lab evidence</a> <span class="trust-std">(<button type="button" class="term" data-term="AS6081">AS6081</button> / <button type="button" class="term" data-term="AS6171">AS6171</button>)</span></li>
-          <li class="trust-badge"><span class="trust-icon" aria-hidden="true">&#10003;</span><a href="how-it-works.html">Every handover on-chain</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="story" aria-labelledby="story-h" data-story>
-      <h2 id="story-h" class="sr-only">The story in five scenes</h2>
-      <div class="story-stage" data-step="5">
-        <div class="container story-inner">
-          <svg class="story-svg" viewBox="0 0 800 450" role="img" aria-labelledby="story-cap">
-            <defs>
-              <clipPath id="lens-clip"><circle cx="0" cy="0" r="66"/></clipPath>
-              <filter id="red-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-            </defs>
-            <!-- Scene 1: memory stick -->
-            <g class="st-stick">
-              <rect x="130" y="150" width="540" height="130" rx="8" class="pcb"/>
-              <rect x="130" y="262" width="540" height="18" class="pcb-edge"/>
-              <g class="gold">
-                <rect x="150" y="266" width="8" height="12"/><rect x="166" y="266" width="8" height="12"/><rect x="182" y="266" width="8" height="12"/><rect x="198" y="266" width="8" height="12"/><rect x="214" y="266" width="8" height="12"/><rect x="230" y="266" width="8" height="12"/><rect x="246" y="266" width="8" height="12"/><rect x="262" y="266" width="8" height="12"/><rect x="278" y="266" width="8" height="12"/><rect x="294" y="266" width="8" height="12"/><rect x="310" y="266" width="8" height="12"/><rect x="326" y="266" width="8" height="12"/><rect x="342" y="266" width="8" height="12"/><rect x="358" y="266" width="8" height="12"/><rect x="374" y="266" width="8" height="12"/><rect x="390" y="266" width="8" height="12"/>
-                <rect x="418" y="266" width="8" height="12"/><rect x="434" y="266" width="8" height="12"/><rect x="450" y="266" width="8" height="12"/><rect x="466" y="266" width="8" height="12"/><rect x="482" y="266" width="8" height="12"/><rect x="498" y="266" width="8" height="12"/><rect x="514" y="266" width="8" height="12"/><rect x="530" y="266" width="8" height="12"/><rect x="546" y="266" width="8" height="12"/><rect x="562" y="266" width="8" height="12"/><rect x="578" y="266" width="8" height="12"/><rect x="594" y="266" width="8" height="12"/><rect x="610" y="266" width="8" height="12"/><rect x="626" y="266" width="8" height="12"/><rect x="642" y="266" width="8" height="12"/>
-              </g>
-            </g>
-            <!-- Chips on the stick; they later flow to the open market -->
-            <g class="st-chips">
-              <rect class="ic ic1" x="160" y="175" width="52" height="64" rx="4"/>
-              <rect class="ic ic2" x="224" y="175" width="52" height="64" rx="4"/>
-              <rect class="ic ic3 bad" x="288" y="175" width="52" height="64" rx="4"/>
-              <rect class="ic ic4" x="352" y="175" width="52" height="64" rx="4"/>
-              <rect class="ic ic5" x="460" y="175" width="52" height="64" rx="4"/>
-              <rect class="ic ic6 bad" x="524" y="175" width="52" height="64" rx="4"/>
-              <rect class="ic ic7" x="588" y="175" width="52" height="64" rx="4"/>
-            </g>
-            <!-- Scene 2: magnifier over chip 3 -->
-            <g class="st-lens">
-              <g transform="translate(314 207)">
-                <g clip-path="url(#lens-clip)">
-                  <rect x="-66" y="-66" width="132" height="132" class="lens-bg"/>
-                  <rect x="-44" y="-54" width="88" height="108" rx="6" class="lens-chip"/>
-                  <text x="0" y="-8" class="lens-text">NO DIE</text>
-                  <text x="0" y="14" class="lens-text small">plastic only</text>
-                </g>
-                <circle r="66" class="lens-ring"/>
-                <line x1="47" y1="47" x2="100" y2="100" class="lens-handle"/>
-              </g>
-            </g>
-            <!-- Scene 3-4: open market -->
-            <g class="st-market">
-              <rect x="560" y="320" width="200" height="90" rx="12" class="market-box"/>
-              <text x="660" y="308" class="market-label">OPEN MARKET</text>
-            </g>
-            <!-- Scene 5: SiliconProof -->
-            <g class="st-brand">
-              <rect x="330" y="120" width="140" height="140" rx="26" class="brand-outer"/>
-              <rect x="368" y="158" width="64" height="64" rx="10" class="brand-inner"/>
-              <text x="400" y="320" class="brand-word">Silicon<tspan class="brand-word-b">Proof</tspan></text>
-              <text x="400" y="362" class="brand-tag">Test once. Verify at every transfer.</text>
-            </g>
-          </svg>
-          <ol class="story-steps" aria-label="Scenes">
-            <li><button type="button" data-goto="1"><span>1</span> A memory stick arrives</button></li>
-            <li><button type="button" data-goto="2"><span>2</span> Look closer: plastic fakes</button></li>
-            <li><button type="button" data-goto="3"><span>3</span> Into the open market</button></li>
-            <li><button type="button" data-goto="4"><span>4</span> Some go bad</button></li>
-            <li><button type="button" data-goto="5"><span>5</span> SiliconProof</button></li>
-          </ol>
-          <p class="story-cap" id="story-cap" aria-live="polite">SiliconProof. Test once. Verify at every transfer.</p>
+        <!-- Overview film: replace the svg below with
+             <video controls preload="metadata" poster="assets/img/overview-poster.jpg" src="assets/video/siliconproof-overview.mp4"></video> -->
+        <div class="film-frame">
+          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="453" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="453" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="453" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="507" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="507" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="507" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="507" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="507" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="507" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="507" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="561" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="117" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="615" y="657" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="117" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="669" y="657" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="63" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="117" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="657" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="723" y="711" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="63" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="117" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="387" width="46" height="46" rx="2" fill="#1D4ED8" stroke="#1D4ED8"/><rect x="777" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="657" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="777" y="711" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="63" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="117" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="657" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="831" y="711" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="117" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="885" y="657" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="117" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="939" y="657" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="171" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="993" y="603" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1047" y="225" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1047" y="279" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1047" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1047" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1047" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1047" y="495" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1047" y="549" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1101" y="333" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1101" y="387" width="46" height="46" rx="2" fill="none" stroke="#334155"/><rect x="1101" y="441" width="46" height="46" rx="2" fill="none" stroke="#334155"/></svg>
+          <div class="film-cap"><span>SiliconProof overview</span><span>Film in production</span></div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="stats-h">
+    <section class="section tint" aria-labelledby="gap-h">
+      <div class="container split">
+        <div class="head">
+          <h2 id="gap-h">Evidence does not travel with the chips</h2>
+          <p>When supply is short, buyers turn to the open market. Each one re-tests the same lot, because the last buyer’s paperwork cannot be checked.</p>
+          <div class="figure-line"><strong>1,055</strong><span class="muted">suspect counterfeit and nonconforming parts reported to ERAI in 2024, up 25% on 2023.</span>
+            <p class="source">Source: <a href="https://www.erai.com/erai_blog/3187/2024_annual_report" target="_blank" rel="noopener">ERAI 2024 Annual Report</a></p></div>
+        </div>
+        <div class="panel">
+          <table class="coverage stackable">
+            <caption class="sr-only">What each part of the industry covers today</caption>
+            <thead><tr><th scope="col">Source of trust</th><th scope="col">What it covers</th><th scope="col">Every handover</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accredited labs</th><td>Test the chips once, to <button type="button" class="term" data-term="AS6171">AS6171</button></td><td data-l="Every handover">No</td></tr>
+              <tr><th scope="row">Suspect-part databases</th><td>Record parts already reported</td><td data-l="Every handover">No</td></tr>
+              <tr><th scope="row">Parts data</th><td>Part numbers and lifecycle status</td><td data-l="Every handover">No</td></tr>
+              <tr><th scope="row">AI visual inspection</th><td>Checks parts at assembly</td><td data-l="Every handover">No</td></tr>
+              <tr class="is-us"><th scope="row">SiliconProof</th><td>Links the lab evidence to each holder</td><td data-l="Every handover"><span class="yes">Yes</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="custody" aria-labelledby="cust-h">
       <div class="container">
-        <div class="section-head">
-          <h2 id="stats-h">The demo network right now</h2>
-          <p class="muted">Live numbers from our simulated network. <span class="demo-tag">Demo – simulated data</span></p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card stat"><div class="stat-value" data-home-stat="lots">0</div><p class="stat-label">lots registered</p></div>
-          <div class="card stat"><div class="stat-value is-green" data-home-stat="verified">0</div><p class="stat-label">lots verified</p></div>
-          <div class="card stat"><div class="stat-value" data-home-stat="tx24">0</div><p class="stat-label">transactions in 24 hours</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="live-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="live-heading">Watch lots change hands</h2>
-          <p class="muted">Each glowing token is a lot on the move. Tap one to follow it in the <a href="explorer.html">Explorer</a>.</p>
-        </div>
-        <div class="journey-home" data-journey="explorer.html">
-          <p class="muted">Loading the demo network&hellip;</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="video-h">
-      <div class="container">
-        <h2 id="video-h">Opening video</h2>
-        <!-- TODO: add the opening video. Under 10 MB: <video controls preload="metadata" src="assets/video/opening.mp4"></video>.
-             Longer: an unlisted YouTube embed via https://www.youtube-nocookie.com/embed/VIDEO_ID -->
-        <div class="video-frame"><div class="placeholder"><strong>Video coming soon</strong><span>SiliconProof opening video</span></div></div>
-      </div>
-    </section>
-    <dialog id="pitch-dialog" class="pitch-dialog" aria-labelledby="pitch-title">
-      <div class="dialog-inner">
-        <div class="dialog-head">
-          <h2 id="pitch-title">Pitch mode: LOT-A7 in five steps</h2>
-          <button class="dialog-close" type="button" data-pitch-close aria-label="Close">&times;</button>
-        </div>
-        <p class="pitch-sub"><span class="demo-tag">Demo – simulated data</span> <span class="muted">No wallet or signature needed.</span></p>
-        <div class="sim" data-sim-pitch>
-          <div class="sim-track">
-            <div class="sim-lane" data-lane="0"><span class="sim-role">Distributor</span><span class="sim-co" data-co="0"></span></div>
-            <div class="sim-lane" data-lane="1"><span class="sim-role">Lab</span><span class="sim-co" data-co="1"></span></div>
-            <div class="sim-lane" data-lane="2"><span class="sim-role">Broker</span><span class="sim-co" data-co="2"></span></div>
-            <div class="sim-lane" data-lane="3"><span class="sim-role">Buyer</span><span class="sim-co" data-co="3"></span></div>
-            <div class="sim-token" data-token aria-hidden="true"><span class="mono">A7</span></div>
-            <div class="sim-token sub" data-subtoken aria-hidden="true"><span class="mono">A7-1</span></div>
-            <div class="sim-check" data-check aria-hidden="true"></div>
+        <div class="head"><h2 id="cust-h">Custody and lot-split architecture</h2><p>Four rules carry a lab result from the first lot down to a single chip.</p></div>
+        <div class="custody" data-tabs>
+          <div class="custody-tabs" role="tablist" aria-label="Custody and split rules" aria-orientation="vertical">
+            <button type="button" role="tab" id="t-evidence" aria-controls="p-evidence" aria-selected="true"><strong>Anchor the lab report</strong><span>The report stays private. Its fingerprint is public.</span></button>
+            <button type="button" role="tab" id="t-transfer" aria-controls="p-transfer" aria-selected="false" tabindex="-1"><strong>Transfer under seal</strong><span>Holder, seal and quantity must all match.</span></button>
+            <button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="false" tabindex="-1"><strong>Split to one chip</strong><span>Units leave the parent exactly as they enter the child.</span></button>
+            <button type="button" role="tab" id="t-semi" aria-controls="p-semi" aria-selected="false" tabindex="-1"><strong>Follow SEMI T25 and T26</strong><span>Fields are designed around the industry’s ledger standards.</span></button>
           </div>
-          <p class="sim-cap" aria-live="polite"><span class="sim-n" data-sim-n>Step 1 of 5</span> <span data-sim-cap></span> <span data-sim-badge></span></p>
-          <div class="sim-controls">
-            <button type="button" class="btn btn-ghost" data-sim-back>Back</button>
-            <button type="button" class="btn btn-primary" data-sim-next>Next</button>
+          <div>
+            <div class="custody-panel" role="tabpanel" id="p-evidence" aria-labelledby="t-evidence">
+              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Anchor the lab report"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="The encrypted AS6171 lab report stays off-chain. Only its SHA-256 hash is written to the registry."><defs><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#1D4ED8" stroke-width="1.3"/></marker></defs>
+                <rect class="zone" x="1" y="1" width="318" height="328" rx="6"/><rect class="zone" x="441" y="1" width="318" height="328" rx="6"/>
+                <text class="s" x="24" y="36">Off-chain, access-controlled</text><text class="s" x="464" y="36">On-chain, shared</text>
+                <path class="box" d="M60 64h160l40 40v200H60z"/><path class="wire" d="M220 64v40h40"/><text class="b" x="82" y="106">AS6171 report</text>
+                <path class="wire dash" d="M82 136h150M82 162h150M82 188h108M82 214h150M82 240h86" stroke="#94A3B8"/><text class="s" x="82" y="284">AES-256 encrypted</text>
+                <path class="wire-a" d="M260 180H458" marker-end="url(#a1)"/><rect x="334" y="160" width="92" height="40" rx="4" fill="#fff"/><text class="m a" x="380" y="185" text-anchor="middle">SHA-256</text>
+                <rect class="box-a" x="464" y="112" width="272" height="136" rx="4"/><text class="b" x="484" y="146">reportSha256</text><text class="m a" x="484" y="180">e21a32887793662</text><text class="m a" x="484" y="204">3f2955ae257430f</text><text class="m a" x="484" y="228">1938bb5741d2cd7…</text>
+              </svg></div>
+              <div class="custody-proof"><span>Lab attestation on Sepolia</span><span data-tx="attest"></span></div>
+            </div>
+            <div class="custody-panel" role="tabpanel" id="p-transfer" aria-labelledby="t-transfer" hidden>
+              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Transfer under seal"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="Custody moves from distributor to broker only if holder, seal and quantity all match the registry."><defs><marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#1D4ED8" stroke-width="1.3"/></marker></defs>
+                <rect class="box" x="1" y="24" width="190" height="84" rx="5"/><text class="b" x="96" y="60" text-anchor="middle">Distributor</text><text class="s" x="96" y="86" text-anchor="middle">current holder</text>
+                <rect class="box" x="569" y="24" width="190" height="84" rx="5"/><text class="b" x="664" y="60" text-anchor="middle">Broker</text><text class="s" x="664" y="86" text-anchor="middle">new holder</text>
+                <path class="wire-a" d="M191 66H563" marker-end="url(#a2)"/><rect x="307" y="46" width="146" height="40" fill="#fff"/><text class="m a" x="380" y="71" text-anchor="middle">SEAL-417008</text>
+                <path class="wire dash" d="M380 90v44"/><rect class="zone" x="130" y="134" width="500" height="188" rx="6"/><text class="b" x="156" y="170">Registry checks</text>
+                <path d="M156 186h448" stroke="#E2E8F0"/>
+                <text x="156" y="216">Caller is the current holder</text><text x="156" y="256">Seal ID matches the record</text><text x="156" y="296">Quantity matches the record</text>
+                <text class="m" x="604" y="216" text-anchor="end">0xd932…1deF</text><text class="m" x="604" y="256" text-anchor="end">SEAL-417008</text><text class="m" x="604" y="296" text-anchor="end">1,400</text>
+              </svg></div>
+              <div class="custody-proof"><span>Custody transfer on Sepolia</span><span data-tx="transfer"></span></div>
+            </div>
+            <div class="custody-panel" role="tabpanel" id="p-split" aria-labelledby="t-split" hidden>
+              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Split to one chip"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="One chip splits from LOT-A7. The parent keeps 1,399 chips, the child holds 1, and the total stays 1,400."><defs><marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#1D4ED8" stroke-width="1.3"/></marker></defs>
+                <text class="b" x="1" y="24">LOT-A7</text><text class="s" x="1" y="48">parent lot</text><rect class="die" x="1" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="66" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="91" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="116" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="141" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="166" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="191" width="20" height="20" rx="1.5"/><rect class="die" x="1" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="26" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="51" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="76" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="101" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="126" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="151" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="176" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="201" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="226" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="251" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="276" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="301" y="216" width="20" height="20" rx="1.5"/><rect class="die" x="326" y="216" width="20" height="20" rx="1.5"/>
+                <rect x="326" y="141" width="20" height="20" rx="1.5" fill="none" stroke="#1D4ED8" stroke-dasharray="3 3"/>
+                <path class="wire-a" d="M352 151H552" marker-end="url(#a3)"/><rect x="396" y="131" width="106" height="40" fill="#fff"/><text class="m a" x="449" y="156" text-anchor="middle">splitLot()</text>
+                <text class="b" x="566" y="78">LOT-A7-1</text><text class="s" x="566" y="102">child lot, own seal</text><rect class="die-a" x="566" y="122" width="58" height="58" rx="3"/>
+                <path d="M1 262h758" stroke="#E2E8F0"/><text class="s" x="1" y="288">Quantity is conserved</text>
+                <text class="m b" x="1" y="316">1,399 + 1 = 1,400</text><text class="s" x="759" y="316" text-anchor="end">Report hash and custody history carry over</text>
+              </svg></div>
+              <div class="custody-proof"><span>Lot split on Sepolia</span><span data-tx="split"></span></div>
+            </div>
+            <div class="custody-panel" role="tabpanel" id="p-semi" aria-labelledby="t-semi" hidden>
+              <div class="sch-scroll" tabindex="0" role="group" aria-label="Schematic: Follow SEMI T25 and T26"><svg class="sch" viewBox="0 0 760 330" role="img" aria-label="How traceability concepts map to fields in the SiliconProof registry.">
+                <text class="s" x="1" y="24">Traceability concept</text><text class="s" x="430" y="24">Registry field</text><rect class="box" x="1" y="44" width="290" height="54" rx="5"/><text class="b" x="20" y="77">Lot and part identity</text><path class="wire-a" d="M291 71H430"/><circle cx="291" cy="71" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="71" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="44" width="329" height="54" rx="5"/><text class="m" x="450" y="76">lotId, partHash</text><rect class="box" x="1" y="116" width="290" height="54" rx="5"/><text class="b" x="20" y="149">Custody event</text><path class="wire-a" d="M291 143H430"/><circle cx="291" cy="143" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="143" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="116" width="329" height="54" rx="5"/><text class="m" x="450" y="148">actor, holder, timestamp</text><rect class="box" x="1" y="188" width="290" height="54" rx="5"/><text class="b" x="20" y="221">Lot genealogy</text><path class="wire-a" d="M291 215H430"/><circle cx="291" cy="215" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="215" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="188" width="329" height="54" rx="5"/><text class="m" x="450" y="220">parentId, quantity</text><rect class="box" x="1" y="260" width="290" height="54" rx="5"/><text class="b" x="20" y="293">Evidence reference</text><path class="wire-a" d="M291 287H430"/><circle cx="291" cy="287" r="3.5" fill="#1D4ED8"/><circle cx="430" cy="287" r="3.5" fill="#1D4ED8"/><rect class="box-a" x="430" y="260" width="329" height="54" rx="5"/><text class="m" x="450" y="292">reportSha256, lab</text>
+              </svg></div>
+              <div class="custody-proof"><span>Design intent only. We have not been assessed against either standard.</span></div>
+            </div>
           </div>
-          <h3 class="sim-ledger-h">Ledger</h3>
-          <ol class="sim-ledger" data-ledger aria-label="Ledger blocks"></ol>
         </div>
-        <a class="pitch-more" href="how-it-works.html#simulator">Open the full walkthrough &rarr;</a>
       </div>
-    </dialog>
+    </section>
+
+    <section class="section tint" id="calculator" aria-labelledby="calc-h">
+      <div class="container">
+        <div class="head"><h2 id="calc-h">AS6171 re-test cost avoidance</h2><p>Splitting a lot multiplies the number of buyers who would each test it again. This calculator is illustrative.</p></div>
+        <div class="panel calc" data-calc>
+          <div class="calc-inputs">
+            <label class="calc-field"><span>AS6171 test cost per lot <output data-out="cost"></output></span>
+              <input type="range" min="800" max="2000" step="50" value="1000" data-in="cost">
+              <small>Group estimate of US$800 to US$2,000. Source to be confirmed.</small></label>
+            <label class="calc-field"><span>Sub-lots after splitting <output data-out="sublots"></output></span>
+              <input type="range" min="1" max="10" value="2" data-in="sublots"></label>
+            <label class="calc-field"><span>Handovers per sub-lot <output data-out="handovers"></output></span>
+              <input type="range" min="1" max="6" value="3" data-in="handovers"></label>
+          </div>
+          <div>
+            <div class="calc-row"><span>Re-test every sub-lot at every handover</span><output data-out="before"></output><div class="calc-bar"><i style="width:100%"></i></div></div>
+            <div class="calc-row"><span>One lab test, then a US$30 check each time</span><output data-out="after"></output><div class="calc-bar"><i class="is-sp" data-bar></i></div></div>
+            <div class="calc-total" aria-live="polite">
+              <div><span>Cost avoided</span><output data-out="saved"></output></div>
+              <div><span>Repeat tests avoided</span><output data-out="tests"></output></div>
+              <div><span>Lab share of checks (20%)</span><output data-out="lab"></output></div>
+            </div>
+          </div>
+        </div>
+        <p class="source">Illustrative. Assumes every buyer would otherwise re-test and pays per check. Subscription and per-lot fees are not included.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="live-h">
+      <div class="container split">
+        <div class="head"><h2 id="live-h">Check it on a public ledger</h2><p>Our contract runs on Ethereum Sepolia. Five lifecycle steps were confirmed, and three attacks were blocked.</p></div>
+        <div class="btn-row"><a class="btn btn-primary" href="explorer.html">Open the Sepolia Explorer</a><a class="btn btn-ghost" href="architecture.html">Read the architecture</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <ul class="footer-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="problem.html">Problem</a></li>
-        <li><a href="solution.html">Solution</a></li>
-        <li><a href="how-it-works.html">How it works</a></li>
-        <li><a href="explorer.html">Explorer</a></li>
+        <li><a href="index.html">Platform</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="explorer.html">Sepolia Explorer</a></li>
         <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="team.html">Team</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="network.html">Simulated network</a></li>
       </ul>
       <p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p>
     </div>
   </footer>
 
-  <button class="verify-fab" type="button" data-verify=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Verify a lot</button>
   <dialog id="verify-dialog" class="verify-dialog" aria-labelledby="verify-title">
     <div class="dialog-inner">
       <div class="dialog-head">
-        <h2 id="verify-title">Verify a lot</h2>
+        <h2 id="verify-title">Verify a Lot</h2>
         <button class="dialog-close" type="button" aria-label="Close">&times;</button>
       </div>
       <form class="verify-form" role="search">
         <label class="sr-only" for="verify-q">Lot ID</label>
-        <input id="verify-q" type="text" placeholder="Lot ID, e.g. LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+        <input id="verify-q" type="text" placeholder="LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
         <button class="btn btn-primary" type="submit">Verify</button>
       </form>
-      <div class="chips" aria-label="Sample lots">
-        <button type="button" class="chip" data-lot="LOT-A7">LOT-A7</button>
-        <button type="button" class="chip" data-lot="LOT-A7-1">LOT-A7-1</button>
-        <button type="button" class="chip" data-lot="LOT-B5">LOT-B5</button>
-        <button type="button" class="chip" data-lot="LOT-C2">LOT-C2</button>
+      <div class="samples"><span>On Sepolia:</span>
+        <button type="button" data-lot="LOT-A7">LOT-A7</button>
+        <button type="button" data-lot="LOT-A7-1">LOT-A7-1</button>
+        <button type="button" data-lot="LOT-C2">LOT-C2</button>
       </div>
       <div class="verify-result" aria-live="polite"></div>
     </div>
   </dialog>
 
-  <script src="js/chain.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/journey.js"></script>
+  <script src="js/sepolia.js"></script>
   <script src="js/demos.js"></script>
 </body>
 </html>

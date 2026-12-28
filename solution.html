@@ -1,194 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solution — SiliconProof</title>
-  <meta name="description" content="SiliconProof fills the handover gap between labs, part data and inspection tools.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Platform | SiliconProof</title>
+  <link rel="canonical" href="index.html#custody">
+  <meta http-equiv="refresh" content="1; url=index.html#custody">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%231D4ED8'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <script>location.replace("index.html#custody");</script>
 </head>
-<body data-page="solution">
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="SiliconProof home">
-        <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Silicon<span>Proof</span></span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li class="nav-story"><a href="problem.html"><span class="nav-step" aria-hidden="true">1</span>Problem</a></li>
-          <li class="nav-story"><a href="solution.html" aria-current="page"><span class="nav-step" aria-hidden="true">2</span>Solution</a></li>
-          <li class="nav-story"><a href="how-it-works.html"><span class="nav-step" aria-hidden="true">3</span>How it works</a></li>
-          <li class="nav-story"><a href="explorer.html"><span class="nav-step" aria-hidden="true">4</span>Explorer</a></li>
-          <li class="nav-story step-last"><a href="pricing.html"><span class="nav-step" aria-hidden="true">5</span>Pricing</a></li>
-          <li><a href="team.html">Team</a></li>
-        </ul>
-      </nav>
-      <button class="bell" type="button" aria-label="Alerts" aria-expanded="false" aria-controls="bell-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-count" hidden>0</span></button>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    </div>
-    <div id="bell-panel" class="bell-panel" hidden>
-      <h2>Alerts <span class="demo-tag">Demo – simulated data</span></h2>
-      <ul></ul>
-      <button type="button" class="bell-clear">Clear alerts</button>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="page-hero" aria-labelledby="sol-h">
-      <div class="container">
-        <p class="eyebrow">The solution</p>
-        <h1 id="sol-h">A shared record that travels with the lot.</h1>
-        <p class="lead">It shows a lot has valid accredited-lab evidence and an unbroken <button type="button" class="term" data-term="chain of custody">chain of custody</button>.</p>
-        <ul class="not-pills" aria-label="What SiliconProof is not">
-          <li>Not a lab</li><li>Not a marketplace</li><li>Not hardware</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="gap-h">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="gap-h">Find the handover gap</h2>
-          <p class="muted">Tap each tool to see what it covers. The handovers stay dark until SiliconProof.</p>
-        </div>
-        <div class="gap-demo" data-gap>
-          <ol class="sol-chain" aria-label="Supply chain">
-            <li class="sol-node" data-node="maker"><span class="sol-dot" aria-hidden="true"></span>Manufacturer</li>
-            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
-            <li class="sol-node" data-node="lab"><span class="sol-dot" aria-hidden="true"></span>Lab</li>
-            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
-            <li class="sol-node" data-node="dist"><span class="sol-dot" aria-hidden="true"></span>Distributor</li>
-            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
-            <li class="sol-node" data-node="broker"><span class="sol-dot" aria-hidden="true"></span>Broker</li>
-            <li class="sol-link" data-link><span class="sr-only">Handover</span></li>
-            <li class="sol-node" data-node="buyer"><span class="sol-dot" aria-hidden="true"></span>Buyer</li>
-          </ol>
-          <p class="gap-status" data-gap-status aria-live="polite">Handover gap: <strong>not covered</strong></p>
-          <div class="tool-cards">
-            <button type="button" class="tool-card" data-covers="lab" aria-pressed="false"><strong>Accredited labs</strong><span>Test the chips once</span></button>
-            <button type="button" class="tool-card" data-covers="broker" aria-pressed="false"><strong>ERAI</strong><span>Suspect-part reports</span><em class="badge badge-planned">Planned</em></button>
-            <button type="button" class="tool-card" data-covers="maker" aria-pressed="false"><strong>Parts data</strong><span>Part numbers and lifecycle</span><em class="badge badge-planned">Planned</em></button>
-            <button type="button" class="tool-card" data-covers="buyer" aria-pressed="false"><strong>AI inspection</strong><span>Checks at assembly</span><em class="badge badge-planned">Planned</em></button>
-            <button type="button" class="tool-card sp" data-covers="gap" aria-pressed="false"><strong>SiliconProof</strong><span>Every handover</span></button>
-          </div>
-          <p class="source">Partnerships are planned, not confirmed. Data formats will follow SEMI T25/T26.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="ind-h">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="ind-h">Where fake chips hurt most</h2>
-          <p class="muted">Tap a buyer industry.</p>
-        </div>
-        <div class="industries" data-industries>
-          <div class="ind-chips" role="group" aria-label="Buyer industries">
-            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="A fake chip in a brake or airbag module could fail on the road, years after the car was built.">Automotive</button>
-            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="Factory controllers run for years, so a recycled chip can fail long after it was fitted.">Industrial</button>
-            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="Aircraft and defence systems need every part traced to its source, because one failure can cost lives.">Aerospace &amp; defence</button>
-            <button type="button" class="ind-chip" aria-pressed="false" aria-controls="ind-panel" data-why="A failed chip in a patient monitor or infusion pump can put a patient at risk.">Medical devices</button>
-          </div>
-          <div class="ind-panel" id="ind-panel" aria-live="polite">
-            <p class="ind-why muted">Pick an industry above.</p>
-            <!-- TODO: add one cited figure per industry (with its source) once the group has one. -->
-            <p class="ind-fig" hidden>Figure: <span class="todo">[TODO: cited figure]</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="plans-h" id="plans">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="plans-h">What you get, what you pay</h2>
-        </div>
-        <div class="tabs" data-tabs>
-          <div class="tab-list" role="tablist" aria-label="Customer type">
-            <button type="button" role="tab" id="tab-dist" aria-controls="panel-dist" aria-selected="true">Distributor</button>
-            <button type="button" role="tab" id="tab-buyer" aria-controls="panel-buyer" aria-selected="false" tabindex="-1">Buyer</button>
-            <button type="button" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1">Lab</button>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-dist" aria-labelledby="tab-dist" tabindex="0">
-            <ul class="gets"><li>Verified seller badge</li><li>Lots sold with their evidence attached</li><li>Sync from your inventory system</li></ul>
-            <p class="pays"><span class="mono">US$499</span>/month + <span class="mono">US$15</span> per lot</p>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-buyer" aria-labelledby="tab-buyer" tabindex="0" hidden>
-            <ul class="gets"><li>Check any lot in seconds</li><li>Instant alerts on flagged lots</li><li><button type="button" class="term" data-term="API">API</button> for procurement systems</li></ul>
-            <p class="pays">10 free checks/month, then <span class="mono">US$30</span> per check or <span class="mono">US$299</span>/month</p>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" tabindex="0" hidden>
-            <ul class="gets"><li>Publish a tamper-evident <button type="button" class="term" data-term="hash">hash</button></li><li>Full report stays private</li><li>Earn on every check that uses your report</li></ul>
-            <p class="pays">Free to join · earn <span class="mono">20%</span> of check fees</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="feat-h">
-      <div class="container">
-        <h2 id="feat-h">Try it yourself</h2>
-        <div class="grid grid-3 feature-tiles">
-          <a class="feature-tile" href="how-it-works.html#sync"><span class="feature-icon" aria-hidden="true">&#8644;</span><strong>Syncs with your inventory system</strong><span class="feature-go">Open demo &rarr;</span></a>
-          <a class="feature-tile" href="explorer.html#lot/LOT-A7/access"><span class="feature-icon" aria-hidden="true">&#128274;</span><strong>Each partner sees only what they should</strong><span class="feature-go">Open demo &rarr;</span></a>
-          <a class="feature-tile" href="explorer.html#lot/LOT-A7/alerts"><span class="feature-icon" aria-hidden="true">&#128276;</span><strong>Instant alerts on flagged lots</strong><span class="feature-go">Open demo &rarr;</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="pitch-next" aria-label="Next in the pitch">
-      <div class="container pitch-next-inner">
-        <span class="pitch-step">Pitch step 2 of 5</span>
-        <a class="btn btn-primary pitch-next-btn" href="how-it-works.html">Next: How it works &rarr;</a>
-      </div>
-    </section>
+<body>
+  <main class="container section">
+    <h1>This page has moved</h1>
+    <p><a href="index.html#custody">Continue to Platform</a></p>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <ul class="footer-nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="problem.html">Problem</a></li>
-        <li><a href="solution.html">Solution</a></li>
-        <li><a href="how-it-works.html">How it works</a></li>
-        <li><a href="explorer.html">Explorer</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="team.html">Team</a></li>
-      </ul>
-      <p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p>
-    </div>
-  </footer>
-
-  <button class="verify-fab" type="button" data-verify=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Verify a lot</button>
-  <dialog id="verify-dialog" class="verify-dialog" aria-labelledby="verify-title">
-    <div class="dialog-inner">
-      <div class="dialog-head">
-        <h2 id="verify-title">Verify a lot</h2>
-        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
-      </div>
-      <form class="verify-form" role="search">
-        <label class="sr-only" for="verify-q">Lot ID</label>
-        <input id="verify-q" type="text" placeholder="Lot ID, e.g. LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
-        <button class="btn btn-primary" type="submit">Verify</button>
-      </form>
-      <div class="chips" aria-label="Sample lots">
-        <button type="button" class="chip" data-lot="LOT-A7">LOT-A7</button>
-        <button type="button" class="chip" data-lot="LOT-A7-1">LOT-A7-1</button>
-        <button type="button" class="chip" data-lot="LOT-B5">LOT-B5</button>
-        <button type="button" class="chip" data-lot="LOT-C2">LOT-C2</button>
-      </div>
-      <div class="verify-result" aria-live="polite"></div>
-    </div>
-  </dialog>
-
-  <script src="js/chain.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/demos.js"></script>
+  <footer class="site-footer"><div class="container"><p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project. Figures: WSTS 2026, ERAI, NTS. Savings shown are illustrative.</p></div></footer>
 </body>
 </html>
