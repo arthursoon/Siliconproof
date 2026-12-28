@@ -1,19 +1,29 @@
 {
-  "frames": 2846,
+  "frames": 2798,
   "scenes": [
     {
-      "id": "crisis",
+      "id": "hook",
       "from": 0,
-      "frames": 379,
+      "frames": 199,
       "cues": {
-        "market": 82,
-        "fake": 112,
-        "stat": 252
+        "label": 71,
+        "close": 112,
+        "fake": 157
+      }
+    },
+    {
+      "id": "crisis",
+      "from": 199,
+      "frames": 356,
+      "cues": {
+        "short": 43,
+        "market": 99,
+        "stat": 229
       }
     },
     {
       "id": "retest",
-      "from": 379,
+      "from": 555,
       "frames": 380,
       "cues": {
         "lab": 47,
@@ -24,7 +34,7 @@
     },
     {
       "id": "besu",
-      "from": 759,
+      "from": 935,
       "frames": 310,
       "cues": {
         "record": 45,
@@ -35,7 +45,7 @@
     },
     {
       "id": "hash",
-      "from": 1069,
+      "from": 1245,
       "frames": 317,
       "cues": {
         "report": 19,
@@ -47,7 +57,7 @@
     },
     {
       "id": "custody",
-      "from": 1386,
+      "from": 1562,
       "frames": 263,
       "cues": {
         "seal": 55,
@@ -59,7 +69,7 @@
     },
     {
       "id": "standards",
-      "from": 1649,
+      "from": 1825,
       "frames": 347,
       "cues": {
         "semi": 52,
@@ -69,27 +79,29 @@
     },
     {
       "id": "pricing",
-      "from": 1996,
-      "frames": 395,
+      "from": 2172,
+      "frames": 157,
       "cues": {
         "dist": 13,
-        "buyer": 164,
-        "lab": 267
+        "buyer": 55,
+        "lab": 98
       }
     },
     {
       "id": "esg",
-      "from": 2391,
-      "frames": 262,
+      "from": 2329,
+      "frames": 276,
       "cues": {
-        "energy": 63,
-        "scrap": 102,
-        "finance": 203
+        "three": 29,
+        "one": 57,
+        "energy": 132,
+        "scrap": 161,
+        "finance": 211
       }
     },
     {
       "id": "close",
-      "from": 2653,
+      "from": 2605,
       "frames": 193,
       "cues": {
         "once": 52,

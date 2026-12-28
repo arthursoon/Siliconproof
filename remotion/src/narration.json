@@ -3,14 +3,15 @@
   "rate": "+3%",
   "pitch": "-2Hz",
   "overview": [
-    { "id": "crisis", "text": "When chips run short, buyers turn to the open market, and counterfeits come with it. In 2024, the industry database ERAI recorded one thousand and fifty-five suspect or nonconforming parts.", "cues": { "market": "open market", "fake": "counterfeits", "stat": "one thousand" } },
+    { "id": "hook", "text": "A buyer opens a new lot. The labels look right. But up close, one chip has been relabelled.", "cues": { "label": "labels look", "close": "up close", "fake": "relabelled" } },
+    { "id": "crisis", "text": "It happens when chips run short, and buyers turn to the open market. In 2024, the industry database ERAI recorded one thousand and fifty-five suspect or nonconforming parts.", "cues": { "short": "run short", "market": "open market", "stat": "one thousand" } },
     { "id": "retest", "text": "Labs can catch them with AS6171 testing. We estimate each test costs eight hundred to two thousand US dollars. But that evidence stops at the next handover, so the next buyer tests again.", "cues": { "lab": "AS6171", "cost": "eight hundred", "stops": "evidence stops", "again": "tests again" } },
     { "id": "besu", "text": "SiliconProof keeps one shared record. It is designed for Hyperledger Besu, a permissioned network where known members validate every block, under proof of authority.", "cues": { "record": "one shared", "besu": "Hyperledger", "members": "known members", "poa": "proof of authority" } },
     { "id": "hash", "text": "The full report stays encrypted, off the chain. Only its SHA-256 hash goes on the ledger. Change one character, and the hash no longer matches.", "cues": { "report": "full report", "encrypt": "encrypted", "hash": "Only its", "change": "Change one", "fail": "no longer" } },
     { "id": "custody", "text": "Every transfer must show the right seal and quantity. Split a lot, and the contract accounts for every unit, down to a single chip.", "cues": { "seal": "right seal", "qty": "quantity", "split": "Split a lot", "unit": "every unit", "chip": "single chip" } },
     { "id": "standards", "text": "The design is built around SEMI T25 and T26 for traceability. Next on our roadmap, AI visual inspection, such as Cybord's, would check parts at assembly.", "cues": { "semi": "SEMI", "ai": "AI visual", "check": "check parts" } },
-    { "id": "pricing", "text": "Distributors pay four hundred and ninety-nine dollars a month, plus fifteen per lot. Buyers get ten free checks a month, then pay thirty each. Labs join free, and earn twenty percent of checks on their reports.", "cues": { "dist": "Distributors", "buyer": "Buyers", "lab": "Labs join" } },
-    { "id": "esg", "text": "Fewer repeat tests can mean less lab energy, and fewer good chips scrapped. Once measured, that record could support green finance.", "cues": { "energy": "lab energy", "scrap": "good chips", "finance": "green finance" } },
+    { "id": "pricing", "text": "Sellers subscribe. Buyers pay per check. Labs earn a share.", "cues": { "dist": "Sellers", "buyer": "Buyers", "lab": "Labs earn" } },
+    { "id": "esg", "text": "Across three handovers, one lab test replaces three. That means less energy, less scrap, and a saving that green lenders could audit.", "cues": { "three": "three handovers", "one": "one lab test", "energy": "less energy", "scrap": "less scrap", "finance": "green lenders" } },
     { "id": "close", "text": "SiliconProof. Test once. Check at every handover.", "cues": { "once": "Test once", "check": "Check at" } }
   ],
   "walkthrough": [

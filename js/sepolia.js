@@ -81,7 +81,7 @@
       if (!el.isConnected) return;
       var ok = matches(lot, now);
       el.className = "live-check " + (ok ? "is-live" : "is-off");
-      el.textContent = ok ? "Live eth_call matches" : "Changed since recording";
+      el.textContent = ok ? "Checked live on Sepolia" : "Changed since recording";
     }, function () { el.textContent += " · RPC offline"; });
   }
   function showRecord(d, box, q) {
@@ -106,17 +106,16 @@
   var hero = document.querySelector("[data-hero-verify]");
   if (hero) withData("lot record", function (d) {
     var field = hero.querySelector("input"), box = document.getElementById("hero-result"), samples = document.querySelectorAll("[data-hero-lot]");
-    var stage = document.querySelector("[data-stage]"), hud = document.querySelector("[data-hud]");
+    var stage = document.querySelector("[data-stage]");
     var look = function (q) {
       if (!q.trim()) return;
       var lot = showRecord(d, box, q);
       samples.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-hero-lot") === lot.id); });
       stage.dataset.lotStatus = lot.status;
-      hud.innerHTML = '<strong class="mono">' + esc(lot.id) + '</strong><span class="badge ' + ({ Verified: "badge-verified", Rejected: "badge-blocked" }[lot.status] || "badge-flagged") + '">' + lot.status + "</span><small>" + esc(lot.qty) + "</small>";
       window.SP_LOT = lot;
       document.dispatchEvent(new CustomEvent("sp-lot", { detail: lot }));
     };
-    hero.addEventListener("submit", function (e) { e.preventDefault(); look(field.value); });
+    hero.addEventListener("submit", function (e) { e.preventDefault(); look(field.value); document.getElementById("try").scrollIntoView(); });
     samples.forEach(function (b) { b.addEventListener("click", function () { field.value = b.getAttribute("data-hero-lot"); look(field.value); }); });
     look(field.value);
   });

@@ -1,6 +1,6 @@
 // SiliconProof: interactive 3D wafer and BGA package (Platform hero).
 // three.js comes from the import map in index.html. If it cannot load, or WebGL is
-// missing, the SVG already in the page simply stays visible.
+// missing, the still image already in the page simply stays visible.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -13,14 +13,14 @@ if (stage && probe) {
   // Wait for the page fonts, because the package markings are drawn with them.
   const fonts = document.fonts ? Promise.all([document.fonts.load('700 40px "Plus Jakarta Sans"'), document.fonts.load('500 40px "JetBrains Mono"')]) : Promise.resolve();
   Promise.race([fonts.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => {
-    try { start(); } catch (e) { delete stage.dataset.gl; }     // the SVG stays
+    try { start(); } catch (e) { delete stage.dataset.gl; }     // the still stays
   });
 }
 
 function start() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const STATUS = { Verified: 0x10B981, Rejected: 0xF43F5E, Unknown: 0xF59E0B };
-  const COBALT = new THREE.Color(0x3B82F6), CRIMSON = new THREE.Color(0xF43F5E);
+  const ACCENT = new THREE.Color(0x10B981), CRIMSON = new THREE.Color(0xF43F5E);
   const REPORT_HASH = window.POC_DATA ? window.POC_DATA.reportSha256.slice(2) : "0".repeat(64);
   const GOLD = 0xE8B65A;
 
@@ -45,7 +45,7 @@ function start() {
     box(7, 2.2, 0, 8, -5, 0xffffff, 4.6);      // overhead strip, behind
     box(2, 7, -9, 4, 1, 0xBFD4FF, 5);        // cool left wall
     box(1.4, 6, 9, 3, -2, 0xFFE2B8, 4);      // warm right edge
-    box(9, 1.6, 0, 3, 9, 0x5B8CFF, 2);       // cobalt front fill
+    box(9, 1.6, 0, 3, 9, 0x4ADEB0, 1.4);     // green front fill
     box(16, 3, 0, 2.6, -10, 0x9DB8F5, 1.3);  // horizon, for low viewing angles
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(studio, .03).texture;
@@ -132,7 +132,7 @@ function start() {
   const waferSpin = new THREE.Group(); waferSpin.add(wafer); rig.add(waferSpin);
 
   // Signal pulses travelling along the traces.
-  const pulses = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 8, 6), new THREE.MeshBasicMaterial({ color: 0x9CC2FF }), routes.length);
+  const pulses = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 8, 6), new THREE.MeshBasicMaterial({ color: 0x9FF0D2 }), routes.length);
   waferSpin.add(pulses);
 
   /* ---- BGA package ------------------------------------------------------------------- */
@@ -186,19 +186,19 @@ function start() {
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), haloMat); halo.rotation.x = -Math.PI / 2; halo.position.y = -.03; rig.add(halo);
 
   // Orbit 1: 64 ticks, one per hex digit of the report's SHA-256. Height is the digit.
-  const orbitMat = flat(0x5B93FF, .9), orbitA = new THREE.Group(), orbitB = new THREE.Group();
+  const orbitMat = flat(0x34D399, .9), orbitA = new THREE.Group(), orbitB = new THREE.Group();
   const ticks = new THREE.InstancedMesh(new THREE.BoxGeometry(.022, 1, .022), orbitMat, 64);
   for (let i = 0; i < 64; i++) {
     const a = i / 64 * Math.PI * 2, h = .04 + parseInt(REPORT_HASH[i], 16) / 15 * .26;
     obj.position.set(Math.cos(a) * 2.22, h / 2, Math.sin(a) * 2.22); obj.rotation.set(0, -a, 0); obj.scale.set(1, h, 1); obj.updateMatrix(); ticks.setMatrixAt(i, obj.matrix);
   }
   obj.scale.set(1, 1, 1);
-  const thin = (r, o) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, .006, 6, 200), flat(0x5B93FF, o)); m.rotation.x = Math.PI / 2; return m; };
+  const thin = (r, o) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, .006, 6, 200), flat(0x34D399, o)); m.rotation.x = Math.PI / 2; return m; };
   orbitA.add(ticks, thin(2.22, .6));
   // Orbit 2: eight nodes, one per recorded Sepolia transaction. Three are blocked attacks.
   const track = thin(2.62, .35); orbitB.add(track);
   for (let i = 0; i < 8; i++) {
-    const a = i / 8 * Math.PI * 2, m = new THREE.Mesh(new THREE.OctahedronGeometry(.055), flat(i < 5 ? 0x9CC2FF : 0xF43F5E));
+    const a = i / 8 * Math.PI * 2, m = new THREE.Mesh(new THREE.OctahedronGeometry(.055), flat(i < 5 ? 0x9FF0D2 : 0xF43F5E));
     m.position.set(Math.cos(a) * 2.62, 0, Math.sin(a) * 2.62); orbitB.add(m);
   }
   orbitA.position.y = .12; orbitA.rotation.x = .1; orbitB.position.y = .2; orbitB.rotation.set(-.3, 0, .24);
@@ -206,10 +206,10 @@ function start() {
   const spinA = new THREE.Vector3(0, 1, 0);
 
   /* ---- Lot selector sync --------------------------------------------------------------- */
-  const target = new THREE.Color(STATUS.Verified), orbitTarget = COBALT.clone().lerp(new THREE.Color(0xffffff), .15);
+  const target = new THREE.Color(STATUS.Verified), orbitTarget = ACCENT.clone().lerp(new THREE.Color(0xffffff), .15);
   function setLot(d) {
     const hex = STATUS[d.status] || STATUS.Unknown;
-    target.setHex(hex); orbitTarget.copy(d.status === "Rejected" ? CRIMSON : COBALT);
+    target.setHex(hex); orbitTarget.copy(d.status === "Rejected" ? CRIMSON : ACCENT);
     engrave(d.id, "#" + new THREE.Color(hex).getHexString());
     canvas.setAttribute("aria-label", "3D silicon wafer and chip package. " + d.id + ": " + d.status + ". Drag or use the arrow keys to rotate.");
     stage.dataset.lotStatus = d.status;
