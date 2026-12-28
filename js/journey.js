@@ -166,7 +166,7 @@
     }, mapBox);
     var defs = el("defs", {}, svg);
     var pat = el("pattern", { id: "jm-dots", width: 12, height: 12, patternUnits: "userSpaceOnUse" }, defs);
-    el("circle", { cx: 6, cy: 6, r: 2.1, fill: "#2A3D60" }, pat);
+    el("circle", { cx: 6, cy: 6, r: 2.1, fill: "#CBD5E1" }, pat);
     var glow = el("filter", { id: "jm-glow", x: "-150%", y: "-150%", width: "400%", height: "400%" }, defs);
     el("feGaussianBlur", { stdDeviation: 7 }, glow);
 

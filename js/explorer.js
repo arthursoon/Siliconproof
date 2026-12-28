@@ -1,4 +1,4 @@
-// SiliconProofScan explorer UI. All data comes from window.SPChain (js/chain.js).
+// Simulated network UI (network.html). All data comes from window.SPChain (js/chain.js).
 (function () {
   "use strict";
   var view = document.getElementById("scan-view");
@@ -47,7 +47,7 @@
   };
   function statusBadge(s) { return '<span class="badge ' + (STATUS_CLASS[s] || "badge-planned") + '">' + esc(s) + "</span>"; }
   function resultBadge(t) {
-    return t.ok ? '<span class="badge badge-verified">Success</span>' : '<span class="badge badge-blocked">Failed</span>';
+    return t.ok ? '<span class="badge badge-done">Success</span>' : '<span class="badge badge-blocked">Failed</span>';
   }
   function method(type) { return '<span class="scan-method">' + esc(type) + "</span>"; }
   function roleBadge(role) { return '<span class="badge badge-role">' + esc(C.ROLE_LABEL[role] || role) + "</span>"; }
@@ -55,19 +55,19 @@
   function row(label, value) {
     return '<div class="scan-row"><dt>' + label + "</dt><dd>" + value + "</dd></div>";
   }
-  function backLink() { return '<p class="scan-back"><a href="#">← Explorer home</a></p>'; }
+  function backLink() { return '<p class="scan-back"><a href="#">← Simulated network</a></p>'; }
 
   // ---- Home ----------------------------------------------------------------
   function blockRow(b, fresh) {
     return '<tr' + (fresh ? ' class="scan-new"' : "") + ">" +
-      '<td><span class="scan-icon" aria-hidden="true">Bk</span>' + blockLink(b.number) + '<span class="scan-sub">' + age(b.time) + "</span></td>" +
+      '<td>' + blockLink(b.number) + '<span class="scan-sub">' + age(b.time) + "</span></td>" +
       '<td class="opt">' + addrLink(b.validator) + "</td>" +
       '<td class="num"><a href="#block/' + b.number + '">' + b.txs.length + (b.txs.length === 1 ? " txn" : " txns") + "</a></td>" +
       "</tr>";
   }
   function txRow(t, fresh) {
     return '<tr' + (fresh ? ' class="scan-new"' : "") + ">" +
-      '<td><span class="scan-icon" aria-hidden="true">Tx</span>' + txLink(t.hash) + '<span class="scan-sub">' + age(t.time) + "</span></td>" +
+      '<td>' + txLink(t.hash) + '<span class="scan-sub">' + age(t.time) + "</span></td>" +
       "<td>" + method(t.type) + '<span class="scan-sub">' + lotLink(t.lot) + "</span></td>" +
       '<td class="opt"><span class="scan-sub-label">From</span> ' + addrLink(t.from) +
       (t.to ? '<br><span class="scan-sub-label">To</span> ' + addrLink(t.to) : "") + "</td>" +
@@ -95,7 +95,7 @@
   var LIST_ROWS = 10;
   var journey = null;   // live map instance while the home view is shown
   function renderHome() {
-    document.title = "SiliconProofScan — SiliconProof";
+    document.title = "Simulated network | SiliconProof";
     view.innerHTML =
       '<h2 class="sr-only">Network overview</h2>' +
       '<div class="scan-stats">' + statTiles() + "</div>" +
@@ -112,7 +112,7 @@
       "</div>";
     var box = document.getElementById("journey-box");
     if (box && window.SPJourney) journey = window.SPJourney.mount(box, { linkPrefix: "" });
-    view.insertAdjacentHTML("beforeend", attackSection() + sepoliaSection());
+    view.insertAdjacentHTML("beforeend", attackSection());
     wireAttacks();
     if (UI) {
       var s = C.stats();
@@ -120,22 +120,7 @@
         UI.countUp(document.getElementById(p[0]), p[1], { duration: 900 });
       });
     }
-    Array.prototype.forEach.call(view.querySelectorAll("img[data-placeholder]"), function (img) {
-      if (img.complete && img.naturalWidth === 0) placeholder(img);
-      else img.addEventListener("error", function () { placeholder(img); });
-    });
   }
-  function placeholder(img) {
-    var box = document.createElement("div");
-    box.className = "placeholder";
-    box.setAttribute("role", "img");
-    box.setAttribute("aria-label", img.alt + " (image coming soon)");
-    box.innerHTML = "<strong>Image coming soon</strong><span></span><code></code>";
-    box.querySelector("span").textContent = img.alt;
-    box.querySelector("code").textContent = img.getAttribute("src");
-    img.replaceWith(box);
-  }
-
   // ---- Attack simulator ----------------------------------------------------------
   var ATTACKS = [
     { key: "steal", label: "Sell without owning it", lot: "LOT-A7", who: "kowloon",
@@ -186,23 +171,6 @@
         timers.push(setTimeout(function () { run.querySelector(".attack-result").hidden = false; }, step * (items.length + 1)));
       });
     });
-  }
-
-  function sepoliaSection() {
-    return '<section class="sepolia" id="sepolia" aria-labelledby="sep-h">' +
-      '<div class="scan-map-head"><h2 id="sep-h">Tested on Sepolia</h2><p class="scan-note">Our proof of concept runs the same rules on a public Ethereum test network.</p></div>' +
-      '<div class="sepolia-grid"><figure>' +
-      '<img src="assets/img/poc-flow.png" data-placeholder width="1600" height="900" loading="lazy" alt="The ten-step proof-of-concept flow, from registering a lot and recording the lab report hash through transfers, splits and a buyer check">' +
-      "<figcaption>The 10-step proof-of-concept flow.</figcaption></figure>" +
-      '<div class="scan-card sepolia-card"><dl class="scan-dl">' +
-      // TODO: replace with the deployed contract address and Etherscan links.
-      row("Contract", '<span class="mono scan-break">0x0000000000000000000000000000000000000000</span> <span class="badge badge-flagged">TODO</span>') +
-      row("Etherscan", '<span class="muted">Link added after deployment</span> <span class="badge badge-flagged">TODO</span>') +
-      "</dl>" +
-      '<details class="api-diagram"><summary>Etherscan screenshots</summary><div class="sepolia-shots">' +
-      '<img src="assets/img/etherscan-contract.png" data-placeholder width="1600" height="1000" loading="lazy" alt="Etherscan screenshot of the SiliconProof contract page">' +
-      '<img src="assets/img/etherscan-transaction.png" data-placeholder width="1600" height="1000" loading="lazy" alt="Etherscan screenshot of a lot transfer transaction">' +
-      "</div></details></div></div></section>";
   }
 
   function homeAddBlocks(fresh) {
@@ -267,7 +235,7 @@
   var access = {};          // lot id -> "pending" | "approved"
   var demoFlagged = {};     // family root id -> true while the alert demo is shown
   function can(level) { return RANK[viewAs] >= NEED[level]; }
-  function locked(who) { return '<span class="lock-chip"><span aria-hidden="true">🔒</span> ' + who + "</span>"; }
+  function locked(who) { return '<span class="lock-chip">' + who + "</span>"; }
   function gated(level, html) {
     if (can(level)) return html;
     return locked(level === "custody" ? "Buyers and above" : level === "report" ? "Approved buyers, owner and lab" : "Owner and lab only");
@@ -282,7 +250,7 @@
     if (!report) {
       box = '<p class="muted">No lab report yet: this lot is waiting for its test.</p>';
     } else if (can("report")) {
-      box = '<div class="report-box is-open' + (access[lot.id] === "just" ? " just-opened" : "") + '"><div class="report-head"><strong>Full lab report</strong> <span class="badge badge-verified">Access granted</span></div>' +
+      box = '<div class="report-box is-open' + (access[lot.id] === "just" ? " just-opened" : "") + '"><div class="report-head"><strong>Full lab report</strong> <span class="badge badge-done">Access granted</span></div>' +
         '<pre class="report-text">' + esc(report) + "</pre></div>";
       if (access[lot.id] === "just") access[lot.id] = "approved";
     } else {
@@ -294,7 +262,7 @@
         : '<button type="button" class="btn btn-primary btn-small" data-request-access>Request access</button>';
       box = '<div class="report-box is-locked"><div class="report-head"><strong>Full lab report</strong> ' + locked("Access-controlled") + "</div>" +
         '<pre class="report-text" aria-hidden="true">' + fake + "</pre>" +
-        '<div class="report-lock"><span class="report-lock-icon" aria-hidden="true">🔒</span>' + action + "</div></div>";
+        '<div class="report-lock">' + action + "</div></div>";
     }
     return '<section class="access-panel" id="lot-access" aria-labelledby="access-h">' +
       '<div class="access-head"><h3 id="access-h">View as</h3><div class="seg" role="group" aria-label="View this lot as">' + buttons + "</div></div>" +
@@ -306,7 +274,7 @@
     opts = opts || {};
     var lot = C.lots[id];
     if (!lot) return renderNotFound(id);
-    document.title = lot.id + " — SiliconProofScan";
+    document.title = lot.id + " | SiliconProof";
     var hist = C.lotHistory(lot);
     var timeline = hist.map(function (t) {
       var inherited = t.lot !== lot.id;
@@ -432,7 +400,7 @@
       var maxDepth = members.reduce(function (a, m) { return Math.max(a, m.id.split("-").length - 2); }, 0);
       setTimeout(function () {
         if (UI) UI.addAlerts(members.map(function (m) {
-          return { lot: m.id, text: "flagged – re-test required", company: nameOf(m.owner), href: "explorer.html#lot/" + m.id };
+          return { lot: m.id, text: "flagged – re-test required", company: nameOf(m.owner), href: "network.html#lot/" + m.id };
         }));
         rerenderLot(lot, "lot-alerts");
       }, animate ? maxDepth * 380 + 500 : 0);
@@ -576,7 +544,7 @@
   function renderTx(hash) {
     var t = C.txs[hash.toLowerCase()];
     if (!t) return renderNotFound(hash);
-    document.title = "Tx " + short(t.hash) + " — SiliconProofScan";
+    document.title = "Tx " + short(t.hash) + " | SiliconProof";
     var input = t.args.map(function (p) {
       var v = p[1];
       var shown;
@@ -624,7 +592,7 @@
     addr = addr.toLowerCase();
     var e = C.entities[addr];
     if (!e) return renderNotFound(addr);
-    document.title = e.name + " — SiliconProofScan";
+    document.title = e.name + " | SiliconProof";
     var rows = row("Name", esc(e.name)) +
       row("Role", roleBadge(e.role)) +
       row("Location", esc(e.place)) +
@@ -674,7 +642,7 @@
   function renderBlock(n) {
     var b = C.blockAt(parseInt(n, 10));
     if (!b) return renderNotFound(n, parseInt(n, 10) < C.firstBlock() ? "The demo explorer only keeps about the last 24 hours of blocks." : "");
-    document.title = "Block " + num(b.number) + " — SiliconProofScan";
+    document.title = "Block " + num(b.number) + " | SiliconProof";
     var list = b.txs.map(function (h) { return C.txs[h]; });
     var prev = C.blockAt(b.number - 1), next = C.blockAt(b.number + 1);
     view.innerHTML = backLink() +
@@ -697,7 +665,7 @@
 
   // ---- Not found / search --------------------------------------------------
   function renderNotFound(q, extra) {
-    document.title = "Not found — SiliconProofScan";
+    document.title = "Not found | SiliconProof";
     view.innerHTML = backLink() +
       '<div class="scan-card scan-empty"><h2 class="scan-title">No results</h2>' +
       "<p>Nothing on the demo network matches <span class=\"mono scan-break\">" + esc(q) + "</span>.</p>" +
@@ -740,7 +708,6 @@
     var parts = arg.split("/");
     switch (name) {
       case "lot": renderLot(parts[0].toUpperCase()); break;
-      case "sepolia": current.name = "home"; renderHome(); break;
       case "tx": renderTx(arg); break;
       case "addr": renderAddr(arg); break;
       case "block": renderBlock(arg); break;
@@ -748,7 +715,7 @@
       default: current.name = "home"; renderHome();
     }
     if (refresh) return;
-    var target = name === "sepolia" ? "sepolia" : name === "lot" && parts[1] === "access" ? "lot-access" : name === "lot" && parts[1] === "alerts" ? "lot-alerts" : null;
+    var target = name === "lot" && parts[1] === "access" ? "lot-access" : name === "lot" && parts[1] === "alerts" ? "lot-alerts" : null;
     if (target && document.getElementById(target)) {
       document.getElementById(target).scrollIntoView({ block: "start", behavior: "instant" });
       view.focus({ preventScroll: true });
@@ -794,15 +761,6 @@
     var els = document.querySelectorAll(".age[data-t]");
     for (var i = 0; i < els.length; i++) els[i].textContent = ago(+els[i].getAttribute("data-t"));
   }, 1000);
-
-  // Copy buttons.
-  document.addEventListener("click", function (ev) {
-    var btn = ev.target.closest && ev.target.closest(".scan-copy");
-    if (!btn) return;
-    var text = btn.getAttribute("data-copy");
-    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
-  });
 
   // Search.
   if (form && input) {

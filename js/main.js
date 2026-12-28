@@ -1,12 +1,7 @@
 // SiliconProof: shared site script (every page).
-// Scroll progress bar, fade-in sections, count-up numbers, term tooltips,
-// the "Verify a lot" modal, the alerts bell and smooth page transitions.
-// Lot data comes from window.SPChain (js/chain.js), built only when needed.
+// Menu, term tooltips, the "Verify a Lot" modal, copy buttons and small helpers.
 (function () {
   "use strict";
-  var doc = document.documentElement;
-  doc.classList.remove("no-js");
-  doc.classList.add("js");
 
   var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function reducedMotion() { return !!(reduceQuery && reduceQuery.matches); }
@@ -37,6 +32,8 @@
   function demoTag() { return '<span class="demo-tag">Demo – simulated data</span>'; }
   function qtyText(q) { return num(q) + (q === 1 ? " chip" : " pcs"); }
 
+  function copyBtn(text) { return '<button type="button" class="scan-copy" data-copy="' + esc(text) + '" aria-label="Copy to clipboard">Copy</button>'; }
+
   // Build the simulated network on first use (it takes a moment), then run cb.
   function withChain(cb) {
     var C = window.SPChain;
@@ -55,21 +52,7 @@
     });
   }
 
-  /* ---- Scroll progress bar --------------------------------------------- */
-  var bar = document.querySelector(".scroll-progress span");
-  if (bar) {
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      var max = doc.scrollHeight - window.innerHeight;
-      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
-    };
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener("resize", update);
-    update();
-  }
-
-  /* ---- Fade-in sections and count-up numbers --------------------------- */
+  /* ---- Count-up numbers (simulated network page) ------------------------ */
   function countUp(el, target, opts) {
     opts = opts || {};
     var prefix = el.getAttribute("data-prefix") || "";
@@ -82,26 +65,6 @@
       el.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(step);
     })(t0);
-  }
-
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll("main > section, .reveal"));
-  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
-  revealEls.forEach(function (el) { el.classList.add("reveal"); });
-  function seen(el) {
-    if (el.hasAttribute("data-count") && !el.dataset.counted) {
-      el.dataset.counted = "1";
-      countUp(el, parseFloat(el.getAttribute("data-count")));
-    } else {
-      el.classList.add("in");
-    }
-  }
-  if ("IntersectionObserver" in window && !reducedMotion()) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { seen(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    revealEls.concat(counters).forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.concat(counters).forEach(seen);
   }
 
   /* ---- Term tooltips ---------------------------------------------------- */
@@ -174,195 +137,49 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", function () { if (tipFor) showTip(tipFor); }, { passive: true });
 
-  /* ---- Lot result card (Verify a lot) ---------------------------------- */
-  function nameOf(C, addr) { return C.entities[addr] ? C.entities[addr].name : short(addr, 10, 6); }
-  function eventLine(C, t) {
-    var a = {};
-    t.args.forEach(function (p) { a[p[0]] = p[1]; });
-    var from = esc(nameOf(C, t.from)), to = t.to ? esc(nameOf(C, t.to)) : "";
-    switch (t.type) {
-      case "RegisterLot": return ["reg", "Registered by " + from + ", " + qtyText(a.qty)];
-      case "LabAttest": return [a.pass ? "ok" : "bad", (a.pass ? "Lab test passed" : "Lab test failed") + " · " + from];
-      case "Transfer": return t.ok ? ["move", "Sealed transfer: " + from + " → " + to] : ["bad", "Rejected: " + esc(t.reason)];
-      case "Split": return ["split", "Split off " + t.children.map(function (c) { return c + " (" + qtyText(C.lots[c].regQty) + ")"; }).join(", ")];
-      case "Scrap": return ["bad", "Scrapped by " + from];
-      case "Flag": return ["warn", "Flagged by " + from + ": " + esc(a.reason)];
-    }
-    return ["reg", esc(t.type)];
-  }
-  var STATUS_LINE = {
-    "Verified": "Valid accredited-lab evidence and an unbroken chain of custody.",
-    "Flagged": "Something didn’t match. A lab re-test is needed before it can move.",
-    "Blocked": "Failed its lab test. Transfers are blocked.",
-    "Scrapped": "Scrapped by its owner. Resale is blocked.",
-    "Awaiting test": "Registered. Waiting for an accredited lab test."
-  };
-  function lotCard(C, lot, opts) {
-    opts = opts || {};
-    var href = (opts.explorerHref || "explorer.html") + "#lot/" + lot.id;
-    var hist = C.lotHistory(lot);
-    return '<article class="lot-card">' +
-      '<header class="lot-card-head"><span class="mono lot-card-id">' + esc(lot.id) + "</span>" + statusBadge(lot.status) + demoTag() + "</header>" +
-      '<p class="lot-card-line">' + STATUS_LINE[lot.status] + "</p>" +
-      '<dl class="lot-card-grid">' +
-      "<div><dt>Owner</dt><dd>" + esc(nameOf(C, lot.owner)) + "</dd></div>" +
-      "<div><dt>Quantity</dt><dd>" + qtyText(lot.qty) + "</dd></div>" +
-      "<div><dt>Lab</dt><dd>" + (lot.lab ? esc(nameOf(C, lot.lab)) : "Not tested yet") + "</dd></div>" +
-      '<div><dt>Report <button type="button" class="term" data-term="hash">hash</button></dt><dd class="mono">' + (lot.report ? short(lot.report, 10, 6) : "—") + "</dd></div>" +
-      "</dl>" +
-      '<ol class="mini-timeline" aria-label="Custody timeline">' + hist.map(function (t) {
-        var ev = eventLine(C, t);
-        return '<li class="ev-' + ev[0] + '"><span>' + ev[1] + '</span><time>' + ago(t.time) + "</time></li>";
-      }).join("") + "</ol>" +
-      '<a class="lot-card-link" href="' + href + '">Open in Explorer →</a>' +
-      "</article>";
-  }
-  function notFound(q) {
-    return '<p class="lot-card-empty">No lot called <span class="mono">' + esc(q) + "</span> on the demo network. Try LOT-A7.</p>";
-  }
-  function renderVerify(box, q, opts) {
-    box.innerHTML = '<p class="muted">Checking the demo network…</p>';
-    withChain(function (C) {
-      var lot = C.findLot(q);
-      box.innerHTML = lot ? lotCard(C, lot, opts) : notFound(q);
-    });
-  }
-
-  /* ---- "Verify a lot" modal ---------------------------------------------- */
+  /* ---- "Verify a Lot" modal (Sepolia records, js/sepolia.js) --------------- */
   var dialog = document.getElementById("verify-dialog");
-  function openVerify(q) {
-    if (!dialog) return;
-    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
-    var input = dialog.querySelector("input");
-    if (q) { input.value = q; renderVerify(dialog.querySelector(".verify-result"), q, verifyOpts()); }
-    input.focus();
-  }
-  function verifyOpts() { return { explorerHref: document.body.getAttribute("data-page") === "explorer" ? "" : "explorer.html" }; }
   if (dialog) {
+    var field = dialog.querySelector("input"), result = dialog.querySelector(".verify-result");
+    var lookUp = function (q) {
+      q = q.trim();
+      if (!q) return;
+      field.value = q.toUpperCase();
+      window.SPSepolia.renderRecord(result, q);
+    };
     document.addEventListener("click", function (e) {
-      var o = e.target.closest && e.target.closest("[data-verify]");
-      if (o) { e.preventDefault(); openVerify(o.getAttribute("data-verify") || ""); }
+      if (e.target.closest("[data-verify]")) { dialog.showModal(); field.focus(); }
     });
-    dialog.querySelector("form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var q = dialog.querySelector("input").value.trim();
-      if (q) renderVerify(dialog.querySelector(".verify-result"), q, verifyOpts());
-    });
+    dialog.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); lookUp(field.value); });
     dialog.addEventListener("click", function (e) {
-      if (e.target === dialog) dialog.close();                // backdrop click
-      var chip = e.target.closest && e.target.closest("[data-lot]");
-      if (chip) {
-        dialog.querySelector("input").value = chip.getAttribute("data-lot");
-        renderVerify(dialog.querySelector(".verify-result"), chip.getAttribute("data-lot"), verifyOpts());
-      }
-      if (e.target.closest && e.target.closest(".lot-card-link")) dialog.close();
+      var sample = e.target.closest("[data-lot]");
+      if (sample) lookUp(sample.getAttribute("data-lot"));
+      if (e.target === dialog || e.target.closest(".dialog-close") || e.target.closest("a[href]:not([target])")) dialog.close();
     });
-    var closeBtn = dialog.querySelector(".dialog-close");
-    if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
   }
 
-  /* ---- Alerts bell ------------------------------------------------------- */
+  /* ---- Copy buttons ------------------------------------------------------- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".scan-copy");
+    if (!btn || !navigator.clipboard) return;
+    navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    }, function () {});
+  });
+
+  /* ---- Alert inbox storage (simulated network page) ------------------------ */
   var KEY = "sp-demo-alerts";
   function loadAlerts() { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } }
-  function saveAlerts(list) { try { sessionStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
-  var bell = document.querySelector(".bell");
-  var bellPanel = document.getElementById("bell-panel");
-  function renderBell(ring) {
-    if (!bell) return;
-    var list = loadAlerts();
-    var unread = list.filter(function (a) { return !a.read; }).length;
-    var count = bell.querySelector(".bell-count");
-    count.textContent = unread;
-    count.hidden = !unread;
-    bell.classList.toggle("has-alerts", unread > 0);
-    bell.setAttribute("aria-label", unread ? "Alerts, " + unread + " new" : "Alerts");
-    if (ring && !reducedMotion()) { bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring"); }
-    var ul = bellPanel.querySelector("ul");
-    ul.innerHTML = list.length ? list.slice().reverse().map(function (a) {
-      return '<li class="' + (a.read ? "" : "unread") + '"><a href="' + a.href + '"><strong class="mono">' + esc(a.lot) + "</strong> " + esc(a.text) +
-        '</a><span class="bell-meta">' + esc(a.company) + " · " + ago(a.time) + "</span></li>";
-    }).join("") : '<li class="bell-empty">No alerts yet. Try “Lab flags LOT-A7” in the Explorer.</li>';
-  }
-  function addAlerts(items) {
-    var list = loadAlerts().concat(items.map(function (a) { a.time = a.time || Date.now(); a.read = false; return a; }));
-    saveAlerts(list.slice(-30));
-    renderBell(true);
-    document.dispatchEvent(new CustomEvent("sp-alerts"));
-  }
-  function clearAlerts() { saveAlerts([]); renderBell(); document.dispatchEvent(new CustomEvent("sp-alerts")); }
-  if (bell && bellPanel) {
-    var pageHref = document.body.getAttribute("data-page") === "explorer" ? "" : "explorer.html";
-    bell.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var open = bellPanel.hidden;
-      bellPanel.hidden = !open;
-      bell.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) {
-        var list = loadAlerts();
-        renderBell();
-        list.forEach(function (a) { a.read = true; });
-        saveAlerts(list);
-        setTimeout(function () { renderBell(); }, 1500);
-      }
-    });
-    bellPanel.querySelector(".bell-clear").addEventListener("click", clearAlerts);
-    document.addEventListener("click", function (e) {
-      if (!bellPanel.hidden && !bellPanel.contains(e.target) && e.target !== bell) { bellPanel.hidden = true; bell.setAttribute("aria-expanded", "false"); }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !bellPanel.hidden) { bellPanel.hidden = true; bell.setAttribute("aria-expanded", "false"); bell.focus(); }
-    });
-    bellPanel.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a");
-      if (a && pageHref === "") { bellPanel.hidden = true; }
-    });
-    // Alert links point at the explorer; fix them up for the current page.
-    var origRender = renderBell;
-    renderBell = function (ring) {
-      origRender(ring);
-      Array.prototype.forEach.call(bellPanel.querySelectorAll("a"), function (a) {
-        a.setAttribute("href", pageHref + a.getAttribute("href").replace(/^explorer\.html/, ""));
-      });
-    };
-    renderBell();
-  }
-
-  /* ---- Images not uploaded yet: show a labelled placeholder ------------------- */
-  function showPlaceholder(img) {
-    var box = document.createElement("div");
-    box.className = "placeholder";
-    box.setAttribute("role", "img");
-    box.setAttribute("aria-label", img.alt + " (image coming soon)");
-    box.innerHTML = "<strong>Image coming soon</strong><span></span><code></code>";
-    box.querySelector("span").textContent = img.alt;
-    box.querySelector("code").textContent = img.getAttribute("src");
-    img.replaceWith(box);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("img[data-placeholder]"), function (img) {
-    if (img.complete && img.naturalWidth === 0) showPlaceholder(img);
-    else img.addEventListener("error", function () { showPlaceholder(img); });
-  });
-
-  /* ---- Smooth page transitions --------------------------------------------- */
-  // A short fade-out before leaving the page; the next page fades in (style.css).
-  document.addEventListener("click", function (e) {
-    if (reducedMotion() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest("a[href]");
-    if (!a || a.target || a.hasAttribute("download")) return;
-    var href = a.getAttribute("href");
-    if (!/^[\w-]+\.html(#.*)?$/.test(href)) return;               // only our own pages
-    if (href.split("#")[0] === location.pathname.split("/").pop()) return;
-    e.preventDefault();
-    document.body.classList.add("leaving");
-    setTimeout(function () { location.href = href; }, 160);
-  });
-  window.addEventListener("pageshow", function () { document.body.classList.remove("leaving"); });
+  function saveAlerts(list) { try { sessionStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} document.dispatchEvent(new CustomEvent("sp-alerts")); }
+  function addAlerts(items) { saveAlerts(loadAlerts().concat(items.map(function (a) { a.time = a.time || Date.now(); return a; })).slice(-30)); }
+  function clearAlerts() { saveAlerts([]); }
 
   window.SPUI = {
     esc: esc, num: num, short: short, ago: ago, qtyText: qtyText,
     statusBadge: statusBadge, demoTag: demoTag, reducedMotion: reducedMotion,
-    withChain: withChain, lotCard: lotCard, renderVerify: renderVerify, openVerify: openVerify,
+    withChain: withChain,
     countUp: countUp, addAlerts: addAlerts, clearAlerts: clearAlerts, loadAlerts: loadAlerts,
-    glossary: GLOSSARY
+    copyBtn: copyBtn
   };
 })();
