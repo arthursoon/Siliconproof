@@ -5,7 +5,9 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 ## Tech rules
 - Plain HTML, CSS and a little vanilla JavaScript. No frameworks, no build step, no npm.
 - Hosted on GitHub Pages from the `main` branch, repo root. Use relative links (`about.html`, `assets/img/x.png`), never absolute `/` paths.
-- One shared stylesheet `css/style.css` and one shared `js/main.js` (menu, term tooltips, "Verify a Lot" modal, copy buttons). Other scripts: `js/sepolia.js` (real records), `js/demos.js` (tabs, calculator, hash test, inventory demo), and for the simulated network `js/chain.js`, `js/journey.js` and `js/explorer.js`.
+- One shared stylesheet `css/styles.css` and one shared `js/app.js` (menu, term tooltips, "Verify a Lot" modal, copy buttons, card glow, scroll reveal). Other scripts: `js/rpc.js` (live Sepolia reader), `js/sepolia.js` (real records, transaction drawer, seal scanner), `js/demos.js` (tabs, sandbox, calculator, hash tests, inventory demo), `js/chip3d.js` (3D hero, ES module), and `js/chain.js` and `js/explorer.js` for the simulated network.
+- three.js is the only library. It loads from jsDelivr through the import map in `index.html`, pinned to one version. The hero must still work without it: the SVG in the stage stays visible if WebGL or the CDN fails.
+- Pages must never wait for the live RPC. Show recorded data first, then add the live check. It is read-only: no wallet, no keys.
 - **Whenever any CSS or JS file changes, change the `?v=` value on every stylesheet and script link in every page.** GitHub Pages lets browsers cache files for 10 minutes, so without this a new page can load with old CSS or JS and look broken.
 - The site itself uses no npm. The contract tooling in `poc/` does, and is never loaded by the site.
 - Respect `prefers-reduced-motion` in every animation.
@@ -15,19 +17,21 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Work on a new branch and open a pull request for each change; never push straight to `main`.
 
 ## Look
-- Institutional and light: white (#FFFFFF) and #F8FAFC surfaces, slate ink (#0F172A), 1px #E2E8F0 hairline borders, cobalt accent (#1D4ED8). No gradients, glows or decorative animation.
-- Emerald (#059669) is only for "Verified" status. Red is for blocked or rejected, amber for flagged or pending. A successful transaction is cobalt, not green.
-- Fonts: Inter for text (headings at -0.025em tracking), JetBrains Mono with tabular numbers for lot IDs, hashes, timestamps and addresses (Google Fonts).
+- Dark: `#05070E` canvas with a 48px grid, `#0B0F1A` cards (`.card`) with an 8% white hairline, a 1px specular top edge and a pointer glow. A soft cobalt glow sits behind heroes only.
+- Cobalt (`#2563EB`) is the accent. Emerald (`#10B981`) is only for "Verified" and live-RPC status. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. A successful transaction is cobalt, not green.
+- Fonts: Plus Jakarta Sans for headings (-0.035em), Inter for text, JetBrains Mono with tabular numbers for lot IDs, hashes, blocks and addresses (Google Fonts).
+- Headings: 6 words at most. Sublines: 12 words at most. At least 100px between sections.
+- No geographic maps.
 
 ## Interactive, not text
 - Every page has one interactive centrepiece. No section has more than 2 short sentences of text.
-- Technical terms (hash, smart contract, sub-lot, permissioned blockchain, API, AS6081, AS6171) are hover/tap tooltips (`<button class="term" data-term="...">`), not paragraphs. Definitions live in `js/main.js`.
+- Technical terms (hash, smart contract, sub-lot, permissioned blockchain, API, AS6081, AS6171) are hover/tap tooltips (`<button class="term" data-term="...">`), not paragraphs. Definitions live in `js/app.js`.
 - Fictional company names only. No "demo" or "fictional" pills or banners. The simulated network is identified by its section heading, and calculators say "Illustrative".
 
 ## Pages (shared header nav, one "Verify a Lot" button and footer on every page)
-1. `index.html` Platform: hero with inline lot check, 16:9 overview film frame, ERAI figure and coverage table, custody and lot-split schematics, re-test cost calculator.
+1. `index.html` Platform: hero with lot check and 3D wafer and chip, lot record, ERAI figure and coverage table, sandbox (split and lineage, quarantine, SHA-256 avalanche).
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.
-3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): the eight real transactions first, then the "Simulated network" section below. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
+3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
 4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, earn 20% of check fees that use their report. Calculator (illustrative).
 5. `company.html` Company: background, vision, planned integrations, team (placeholders until the group confirms), collaboration and accountability.
 
@@ -35,6 +39,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 
 ## Real and simulated data
 - Real: `src/data/poc-results.json`, with an identical embedded copy in `js/poc-data.js` that `js/sepolia.js` reads first. Used by the lot check, the "Verify a Lot" modal and the Explorer. Never edit either by hand; `poc/` writes both (see `poc/README.md`).
+- LOT-A7's current seal on Sepolia is SEAL-417009. SEAL-417008 was replaced by the split, so the contract now rejects it.
 - Simulated: `js/chain.js`, used only by the "Simulated network" section and the inventory demo. Never mix the two in one table, and keep that heading. Lot IDs such as LOT-A7 exist in both with different details.
 
 Footer on every page: "Ngee Ann Polytechnic TMBI Project · Ethereum Sepolia Testnet · Illustrative cost estimates."
