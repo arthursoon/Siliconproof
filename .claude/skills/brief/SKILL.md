@@ -33,10 +33,12 @@ description: Arthur's daily run - run every research skill, write the morning br
    - **Rubric**: one line with the scores
    - **Sources**: links actually opened
 7. **Remember.** Add the 3 actions to "Already suggested"; add merged daily PRs to "Done" and merged design PRs to "Design log".
-8. **Save** to the `briefs` branch through a separate worktree, because switching branches fails while `brain/memory.jsonl` is changed:
-   - `git worktree add <temp folder> briefs` (first run ever: `git worktree add -b briefs <temp folder> origin/main`), then `git -C <temp folder> pull --ff-only`.
-   - Copy in `briefs/<date>.md`, `brain/memory.jsonl` and only the screenshots the PR uses (to `briefs/shots/<date>/`). Commit and push `briefs`.
-   - Only after the push succeeds: `git worktree remove <temp folder>`, `git checkout main`, then `git restore brain/memory.jsonl` so the next `git pull` is clean.
+8. **Save** to the `briefs` branch through a temporary worktree inside the repo, because switching branches fails while `brain/memory.jsonl` is changed. Run each command on its own, with plain `git` (never `git -C`, which would slip past the deny rules):
+   - From the repo root: `git worktree add .briefs-tmp briefs` (first run ever: `git worktree add -b briefs .briefs-tmp origin/main`). If `.briefs-tmp` is left over from a failed run, reuse it.
+   - `cd .briefs-tmp`, `git pull --ff-only origin briefs` (skip on the first run ever), `cd ..`.
+   - Copy `briefs/<date>.md`, `brain/memory.jsonl` and only the screenshots the PR uses (to `briefs/shots/<date>/`) into the same paths under `.briefs-tmp/`.
+   - `cd .briefs-tmp`, check with `git branch --show-current` that you are on `briefs`, then `git add briefs/ brain/`, `git commit` and `git push origin briefs`. Then `cd ..`.
+   - Only after the push succeeds, from the repo root: `git worktree remove .briefs-tmp`, `git checkout main`, then `git restore brain/memory.jsonl` so the next `git pull` is clean.
 9. **Reply** with the brief's first line, the PR link and the 2 next actions - that reply is the phone notification.
 
 Never push to main, never merge, never force-push, never change repo settings.
