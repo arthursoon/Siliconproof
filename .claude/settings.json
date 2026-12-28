@@ -31,7 +31,15 @@
       "Bash(git add:*)",
       "Bash(git push origin daily/:*)",
       "Bash(gh pr create:*)",
-      "Bash(gh pr list:*)"
+      "Bash(gh pr list:*)",
+      "Bash(git restore:*)",
+      "Bash(git worktree:*)",
+      "Bash(git show:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git -C:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(gh pr view:*)"
     ],
     "ask": [
       "Edit(.claude/skills/**)"
