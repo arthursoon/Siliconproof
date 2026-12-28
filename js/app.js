@@ -31,7 +31,7 @@
   function statusBadge(s) { return '<span class="badge ' + (STATUS_CLASS[s] || "badge-planned") + '">' + esc(s) + "</span>"; }
   function qtyText(q) { return num(q) + (q === 1 ? " chip" : " pcs"); }
 
-  function copyBtn(text) { return '<button type="button" class="scan-copy" data-copy="' + esc(text) + '" aria-label="Copy to clipboard">Copy</button>'; }
+  function copyBtn(text) { return '<button type="button" class="scan-copy" data-copy="' + esc(text) + '" aria-label="Copy to clipboard"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="i-copy" d="M5.500 5.500V3A1 1 0 0 1 6.500 2H13a1 1 0 0 1 1 1v6.500a1 1 0 0 1-1 1h-2.500M3 5.500h6.500a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1z"/><path class="i-done" d="M3 8.500l3.200 3.200L13 4.800"/></svg></button>'; }
 
   // Build the simulated network on first use (it takes a moment), then run cb.
   function withChain(cb) {
@@ -144,7 +144,7 @@
       q = q.trim();
       if (!q) return;
       field.value = q.toUpperCase();
-      window.SPSepolia.renderRecord(result, q);
+      if (window.SPSepolia) window.SPSepolia.renderRecord(result, q);
     };
     document.addEventListener("click", function (e) {
       if (e.target.closest("[data-verify]")) { dialog.showModal(); field.focus(); }
@@ -162,8 +162,8 @@
     var btn = e.target.closest(".scan-copy");
     if (!btn || !navigator.clipboard) return;
     navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
-      btn.textContent = "Copied";
-      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      btn.classList.add("is-done"); btn.setAttribute("aria-label", "Copied");
+      setTimeout(function () { btn.classList.remove("is-done"); btn.setAttribute("aria-label", "Copy to clipboard"); }, 1500);
     }, function () {});
   });
 
@@ -175,8 +175,8 @@
     card.style.setProperty("--mx", e.clientX - r.left + "px");
     card.style.setProperty("--my", e.clientY - r.top + "px");
   }, { passive: true });
-  // Only sections still below the fold are hidden, and any section at or above the
-  // bottom of the window is shown, so jumping down the page never leaves a gap.
+  // Sections only slide into place. They are never hidden, so a slow script or a
+  // full-page capture cannot leave a blank gap.
   var waiting = reducedMotion() ? [] : Array.prototype.filter.call(document.querySelectorAll("[data-reveal]"), function (el) {
     return el.getBoundingClientRect().top > window.innerHeight && el.classList.add("will-reveal") === undefined;
   });

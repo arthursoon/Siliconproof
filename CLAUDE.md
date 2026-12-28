@@ -7,6 +7,8 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Hosted on GitHub Pages from the `main` branch, repo root. Use relative links (`about.html`, `assets/img/x.png`), never absolute `/` paths.
 - One shared stylesheet `css/styles.css` and one shared `js/app.js` (menu, term tooltips, "Verify a Lot" modal, copy buttons, card glow, scroll reveal). Other scripts: `js/rpc.js` (live Sepolia reader), `js/sepolia.js` (real records, transaction drawer, seal scanner), `js/demos.js` (tabs, sandbox, calculator, hash tests, inventory demo), `js/chip3d.js` (3D hero, ES module), and `js/chain.js` and `js/explorer.js` for the simulated network.
 - three.js is the only library. It loads from jsDelivr through the import map in `index.html`, pinned to one version. The hero must still work without it: the SVG in the stage stays visible if WebGL or the CDN fails.
+- Records must survive without scripts. The eight transaction rows, contract, lot record and scanner result are written into the HTML, and `js/sepolia.js` renders the same markup. If that markup or the data changes, update the HTML to match; `npm run check` in `poc/` fails if a transaction is missing from `explorer.html`.
+- Each feature starts inside its own guard (`part()` in `js/sepolia.js`, `try` in `js/chip3d.js` and `js/rpc.js`), so one failure cannot stop the rest. Hide script-only controls with `.needs-js`, and never hide content for an animation.
 - Pages must never wait for the live RPC. Show recorded data first, then add the live check. It is read-only: no wallet, no keys.
 - **Whenever any CSS or JS file changes, change the `?v=` value on every stylesheet and script link in every page.** GitHub Pages lets browsers cache files for 10 minutes, so without this a new page can load with old CSS or JS and look broken.
 - The site itself uses no npm. The contract tooling in `poc/` does, and is never loaded by the site.
@@ -18,7 +20,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 
 ## Look
 - Dark: `#05070E` canvas with a 48px grid, `#0B0F1A` cards (`.card`) with an 8% white hairline, a 1px specular top edge and a pointer glow. A soft cobalt glow sits behind heroes only.
-- Cobalt (`#2563EB`) is the accent. Emerald (`#10B981`) is only for "Verified" and live-RPC status. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. A successful transaction is cobalt, not green.
+- Cobalt (`#2563EB`) is the accent. Emerald (`#10B981`) is only for verified, confirmed and live-RPC status. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. The three blocked transactions carry an "Attacker" role chip plus the wallet that sent them.
 - Fonts: Plus Jakarta Sans for headings (-0.035em), Inter for text, JetBrains Mono with tabular numbers for lot IDs, hashes, blocks and addresses (Google Fonts).
 - Headings: 6 words at most. Sublines: 12 words at most. At least 100px between sections.
 - No geographic maps.

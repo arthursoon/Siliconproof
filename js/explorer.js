@@ -39,7 +39,7 @@
   function lotLink(id) { return '<a class="mono" href="#lot/' + esc(id) + '">' + esc(id) + "</a>"; }
   function txLink(h, a, b) { return '<a class="mono" href="#tx/' + h + '">' + short(h, a || 10, b || 4) + "</a>"; }
   function blockLink(n) { return '<a class="mono" href="#block/' + n + '">' + num(n) + "</a>"; }
-  function copyBtn(text) { return '<button type="button" class="scan-copy" data-copy="' + esc(text) + '" aria-label="Copy to clipboard">Copy</button>'; }
+  function copyBtn(text) { return UI ? UI.copyBtn(text) : ""; }
 
   var STATUS_CLASS = {
     "Verified": "badge-verified", "Flagged": "badge-flagged", "Blocked": "badge-blocked",
@@ -92,7 +92,7 @@
       .forEach(function (p) { var el = document.getElementById(p[0]); if (el) el.textContent = num(p[1]); });
   }
 
-  var LIST_ROWS = 10;
+  var LIST_ROWS = 6;
   function renderHome() {
     document.title = "Sepolia Explorer | SiliconProof";
     view.innerHTML =
@@ -131,7 +131,7 @@
       '<div class="attack-btns">' + ATTACKS.map(function (a) {
         return '<button type="button" class="attack-btn" data-attack="' + a.key + '">' + esc(a.label) + "</button>";
       }).join("") + "</div>" +
-      '<div class="attack-run" data-attack-run aria-live="polite"><p class="muted">Pick an attack.</p></div></section>';
+      '<div class="attack-run" data-attack-run aria-live="polite"></div></section>';
   }
   var STAMP = { REJECTED: "bad", BLOCKED: "bad", FLAGGED: "warn", OK: "ok" };
   function wireAttacks() {
@@ -164,6 +164,7 @@
         timers.push(setTimeout(function () { run.querySelector(".attack-result").hidden = false; }, step * (items.length + 1)));
       });
     });
+    view.querySelector("[data-attack]").click();
   }
 
   function homeAddBlocks(fresh) {

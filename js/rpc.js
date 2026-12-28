@@ -43,7 +43,11 @@
 
   /* ---- Transport ----------------------------------------------------------------- */
   var state = { live: false, tried: false, block: 0, ms: 0 }, nextId = 1;
+  // Always returns a promise, so a browser that throws here cannot stop the page script.
   function request(method, params) {
+    try { return send(method, params); } catch (e) { return Promise.reject(e); }
+  }
+  function send(method, params) {
     var ctl = new AbortController(), t0 = performance.now(), timer = setTimeout(function () { ctl.abort(); }, 8000);
     return fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method: method, params: params }), signal: ctl.signal })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -75,9 +79,9 @@
   /* ---- Block poll and the telemetry strip ------------------------------------------- */
   function paint() {
     document.querySelectorAll("[data-rpc]").forEach(function (el) {
-      el.dataset.rpc = state.live ? "live" : state.tried ? "offline" : "connecting";
+      el.dataset.rpc = state.live ? "live" : "offline";
       el.querySelector("b").textContent = state.live ? "SEPOLIA RPC LIVE · BLOCK #" + state.block.toLocaleString("en-US")
-        : state.tried ? "SEPOLIA RPC OFFLINE · RECORDED DATA" : "CONNECTING TO SEPOLIA RPC";
+        : "SEPOLIA RPC OFFLINE · RECORDED DATA";
     });
     document.dispatchEvent(new CustomEvent("sp-rpc", { detail: state }));
   }

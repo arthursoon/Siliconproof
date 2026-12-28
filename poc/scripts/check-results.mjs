@@ -8,6 +8,9 @@ const url = process.argv[2] ?? "https://ethereum-sepolia-rpc.publicnode.com";
 const provider = new ethers.JsonRpcProvider(url, 11155111, { staticNetwork: true });
 const fail = []; const must = (ok, m) => { if (!ok) fail.push(m); };
 must(JSON.stringify(JSON.parse(read("js/poc-data.js").toString().split("window.POC_DATA = ")[1].trim().slice(0, -1))) === JSON.stringify(r), "js/poc-data.js differs from poc-results.json");
+const page = read("explorer.html").toString();
+for (const s of r.scenarios) must(page.includes(`data-copy="${s.txHash}"`) && page.includes(s.etherscanUrl), `explorer.html is missing the row for ${s.key}`);
+must(page.includes(r.contractAddress), "explorer.html shows a different contract address");
 must(r.status === "live" && r.scenarios.length === 8, "expected 8 live scenarios");
 if (!fail.length) {
   must((await provider.getCode(r.contractAddress)).length > 2, "no contract code at address");
