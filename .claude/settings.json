@@ -39,16 +39,31 @@
       "Bash(git log:*)",
       "Bash(git diff:*)",
       "Bash(gh pr view:*)",
-      "Bash(cp:*)"
+      "Bash(cp:*)",
+      "Bash(git push -u origin daily/:*)",
+      "Bash(git push origin -u daily/:*)",
+      "Bash(git push -u origin briefs:*)",
+      "Bash(git branch:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git ls-remote:*)",
+      "Bash(cd:*)",
+      "Bash(mkdir -p .briefs-tmp/:*)",
+      "Bash(npm install --no-save playwright:*)",
+      "Bash(npx playwright install chromium:*)",
+      "Bash(gh auth status:*)"
     ],
-    "ask": [
-      "Edit(.claude/skills/**)"
-    ],
+    "ask": [],
     "deny": [
       "Bash(rm:*)",
       "Bash(git push origin main:*)",
       "Bash(git push --force:*)",
-      "Read(.env)"
+      "Read(.env)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push -f:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh repo edit:*)"
     ]
   },
   "enableAllProjectMcpServers": true
