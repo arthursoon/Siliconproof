@@ -1,91 +1,97 @@
 WEBVTT
 
-00:00:00.450 --> 00:00:03.602
-When chips run short, buyers turn to the open market,
+00:00:00.450 --> 00:00:02.132
+A buyer opens a new lot.
 
-00:00:03.642 --> 00:00:05.069
-and counterfeits come with it.
+00:00:02.172 --> 00:00:03.515
+The labels look right.
 
-00:00:05.109 --> 00:00:06.197
+00:00:03.555 --> 00:00:05.965
+But up close, one chip has been relabelled.
+
+00:00:07.083 --> 00:00:10.925
+It happens when chips run short, and buyers turn to the open market.
+
+00:00:10.965 --> 00:00:12.054
 In 2024,
 
-00:00:06.237 --> 00:00:11.949
+00:00:12.094 --> 00:00:17.805
 the industry database ERAI recorded one thousand and fifty-five suspect or nonconforming parts.
 
-00:00:13.083 --> 00:00:16.768
+00:00:18.950 --> 00:00:22.634
 Labs can catch them with AS6171 testing.
 
-00:00:16.808 --> 00:00:20.566
+00:00:22.674 --> 00:00:26.433
 We estimate each test costs eight hundred to two thousand US dollars.
 
-00:00:20.606 --> 00:00:22.981
+00:00:26.473 --> 00:00:28.848
 But that evidence stops at the next handover,
 
-00:00:23.021 --> 00:00:24.630
+00:00:28.888 --> 00:00:30.497
 so the next buyer tests again.
 
-00:00:25.750 --> 00:00:28.087
+00:00:31.617 --> 00:00:33.954
 SiliconProof keeps one shared record.
 
-00:00:28.127 --> 00:00:30.211
+00:00:33.994 --> 00:00:36.078
 It is designed for Hyperledger Besu,
 
-00:00:30.251 --> 00:00:33.682
+00:00:36.118 --> 00:00:39.548
 a permissioned network where known members validate every block,
 
-00:00:33.722 --> 00:00:34.955
+00:00:39.588 --> 00:00:40.821
 under proof of authority.
 
-00:00:36.083 --> 00:00:38.870
+00:00:41.950 --> 00:00:44.736
 The full report stays encrypted, off the chain.
 
-00:00:38.910 --> 00:00:42.353
+00:00:44.776 --> 00:00:48.219
 Only its SHA-256 hash goes on the ledger.
 
-00:00:42.393 --> 00:00:45.531
+00:00:48.259 --> 00:00:51.398
 Change one character, and the hash no longer matches.
 
-00:00:46.650 --> 00:00:49.606
+00:00:52.517 --> 00:00:55.473
 Every transfer must show the right seal and quantity.
 
-00:00:49.646 --> 00:00:52.871
+00:00:55.513 --> 00:00:58.737
 Split a lot, and the contract accounts for every unit,
 
-00:00:52.911 --> 00:00:54.277
+00:00:58.777 --> 00:01:00.144
 down to a single chip.
 
-00:00:55.417 --> 00:01:00.327
+00:01:01.283 --> 00:01:06.193
 The design is built around SEMI T25 and T26 for traceability.
 
-00:01:00.367 --> 00:01:04.332
+00:01:06.233 --> 00:01:10.198
 Next on our roadmap, AI visual inspection, such as Cybord's,
 
-00:01:04.372 --> 00:01:05.859
+00:01:10.238 --> 00:01:11.726
 would check parts at assembly.
 
-00:01:06.983 --> 00:01:10.366
-Distributors pay four hundred and ninety-nine dollars a month,
+00:01:12.850 --> 00:01:14.180
+Sellers subscribe.
 
-00:01:10.406 --> 00:01:11.954
-plus fifteen per lot.
+00:01:14.220 --> 00:01:15.636
+Buyers pay per check.
 
-00:01:11.994 --> 00:01:15.401
-Buyers get ten free checks a month, then pay thirty each.
+00:01:15.676 --> 00:01:16.970
+Labs earn a share.
 
-00:01:15.441 --> 00:01:19.040
-Labs join free, and earn twenty percent of checks on their reports.
+00:01:18.083 --> 00:01:21.513
+Across three handovers, one lab test replaces three.
 
-00:01:20.150 --> 00:01:24.308
-Fewer repeat tests can mean less lab energy, and fewer good chips scrapped.
+00:01:21.553 --> 00:01:23.916
+That means less energy, less scrap,
 
-00:01:24.348 --> 00:01:27.729
-Once measured, that record could support green finance.
+00:01:23.956 --> 00:01:26.160
+and a saving that green lenders could audit.
 
-00:01:28.883 --> 00:01:30.116
+00:01:27.283 --> 00:01:28.516
 SiliconProof.
 
-00:01:30.156 --> 00:01:31.220
+00:01:28.556 --> 00:01:29.620
 Test once.
 
-00:01:31.260 --> 00:01:32.676
+00:01:29.660 --> 00:01:31.076
 Check at every handover.

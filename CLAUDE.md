@@ -6,7 +6,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Plain HTML, CSS and a little vanilla JavaScript. No frameworks, no build step, no npm.
 - Hosted on GitHub Pages from the `main` branch, repo root. Use relative links (`about.html`, `assets/img/x.png`), never absolute `/` paths.
 - One shared stylesheet `css/styles.css` and one shared `js/app.js` (menu, term tooltips, "Verify a Lot" modal, copy buttons, card glow, scroll reveal). Other scripts: `js/rpc.js` (live Sepolia reader), `js/sepolia.js` (real records, transaction drawer, seal scanner), `js/demos.js` (tabs, sandbox, calculator, hash tests, inventory demo), `js/chip3d.js` (3D hero, ES module), and `js/chain.js` and `js/explorer.js` for the simulated network.
-- three.js is the only library. It loads from jsDelivr through the import map in `index.html`, pinned to one version. The hero must still work without it: the SVG in the stage stays visible if WebGL or the CDN fails.
+- three.js is the only library. It loads from jsDelivr through the import map in `index.html`, pinned to one version. The hero must still work without it: the still `assets/img/wafer.webp` stays visible if WebGL or the CDN fails (`remotion/scripts/capture-chip.mjs` makes it from the same 3D scene).
 - Records must survive without scripts. The eight transaction rows, contract, lot record and scanner result are written into the HTML, and `js/sepolia.js` renders the same markup. If that markup or the data changes, update the HTML to match; `npm run check` in `poc/` fails if a transaction is missing from `explorer.html`.
 - Each feature starts inside its own guard (`part()` in `js/sepolia.js`, `try` in `js/chip3d.js` and `js/rpc.js`), so one failure cannot stop the rest. Hide script-only controls with `.needs-js`, and never hide content for an animation.
 - Pages must never wait for the live RPC. Show recorded data first, then add the live check. It is read-only: no wallet, no keys.
@@ -20,8 +20,8 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Work on a new branch and open a pull request for each change; never push straight to `main`.
 
 ## Look
-- Dark: `#05070E` canvas with a 48px grid, `#0B0F1A` cards (`.card`) with an 8% white hairline, a 1px specular top edge and a pointer glow. A soft cobalt glow sits behind heroes only.
-- Cobalt (`#2563EB`) is the accent. Emerald (`#10B981`) is only for verified, confirmed and live-RPC status. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. The three blocked transactions carry an "Attacker" role chip plus the wallet that sent them.
+- Dark: `#05070E` canvas with a 48px grid, `#0B0F1A` cards (`.card`) with an 8% white hairline, a 1px specular top edge and a pointer glow. A soft emerald glow sits behind heroes only.
+- Emerald (`#10B981`, text `#4ADEB0`) is the one accent, on the site and in both films: buttons, links, active states, and verified, confirmed and live status. Button text on emerald is dark (`#03150F`). No blue. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. The three blocked transactions carry an "Attacker" role chip plus the wallet that sent them.
 - Fonts: Plus Jakarta Sans for headings (-0.035em), Inter for text, JetBrains Mono with tabular numbers for lot IDs, hashes, blocks and addresses (Google Fonts).
 - Headings: 6 words at most. Sublines: 12 words at most. At least 100px between sections.
 - No geographic maps.
@@ -29,10 +29,10 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 ## Interactive, not text
 - Every page has one interactive centrepiece. No section has more than 2 short sentences of text.
 - Technical terms (hash, smart contract, sub-lot, permissioned blockchain, API, AS6081, AS6171) are hover/tap tooltips (`<button class="term" data-term="...">`), not paragraphs. Definitions live in `js/app.js`.
-- Fictional company names only. No "demo" or "fictional" pills or banners. The simulated network is identified by its section heading, and calculators say "Illustrative".
+- Fictional company names only. No "demo" or "fictional" pills or banners; the footer line below is the only place that says it. The simulated network is identified by its section heading, and calculators say "Illustrative".
 
 ## Pages (shared header nav, one "Verify a Lot" button and footer on every page)
-1. `index.html` Platform: hero with lot check and 3D wafer and chip, lot record, overview film, ERAI figure and coverage table, sandbox (split and lineage, quarantine, SHA-256 avalanche).
+1. `index.html` Platform: hero with lot check and 3D wafer, count-up figures and a ticker of the eight real transactions, overview film, "Try it" lot record, the handover-gap chain, sandbox (split a lot, break a seal, change one letter), closing call to action.
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.
 3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the walkthrough film, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
 4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, earn 20% of check fees that use their report. Calculator (illustrative).
@@ -45,9 +45,10 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - LOT-A7's current seal on Sepolia is SEAL-417009. SEAL-417008 was replaced by the split, so the contract now rejects it.
 - Simulated: `js/chain.js`, used only by the "Simulated network" section and the inventory demo. Never mix the two in one table, and keep that heading. Lot IDs such as LOT-A7 exist in both with different details.
 
-Footer on every page: "Ngee Ann Polytechnic TMBI Project · Ethereum Sepolia Testnet · Illustrative cost estimates."
+Footer on every page: "Ngee Ann Polytechnic TMBI Project · Ethereum Sepolia Testnet · Illustrative cost estimates." and, under it, "SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project."
 
 ## Wording rules
 - Never say SiliconProof "proves every chip is authentic". Say it shows a lot has valid accredited-lab evidence and an unbroken chain of custody.
 - Partnerships with ERAI, SiliconExpert, Nexar and Cybord are planned, not confirmed.
-- Cite sources for any statistic shown.
+- Cite sources for any statistic shown. The US$1.51tn chip-sales figure is a WSTS forecast (June 2026), so call it a forecast.
+- In the films, no text is smaller than 28 px at 1080p.

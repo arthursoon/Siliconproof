@@ -28,6 +28,48 @@
     });
   });
 
+  /* ===== Platform: count-up figures. The final values are already in the page. ======= */
+  demo("[data-count]", function (el) {
+    var d = el.dataset, end = el.textContent, from = +(d.from || 0), to = +d.to;
+    if (UI.reducedMotion() || !window.IntersectionObserver) return;
+    var seen = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      seen.disconnect();
+      var start = performance.now();
+      (function step(now) {
+        var p = Math.min(1, Math.max(0, (now - start) / 1400)), v = from + (to - from) * (1 - Math.pow(1 - p, 4));
+        el.textContent = p === 1 ? end : (d.before || "") + (d.decimals ? v.toFixed(+d.decimals) : UI.num(Math.round(v))) + (d.after || "");
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    });
+    seen.observe(el);
+  });
+
+  /* ===== Platform: endless ticker. A hidden copy of the list closes the loop. ======== */
+  demo("[data-ticker]", function (el) {
+    var list = $(el, "ul"), pause = $(el, ".ticker-pause");
+    if (UI.reducedMotion()) { pause.hidden = true; return; }
+    var track = document.createElement("div"), copy = list.cloneNode(true);
+    track.className = "ticker-track";
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach(function (a) { a.tabIndex = -1; });
+    el.insertBefore(track, list); track.appendChild(list); track.appendChild(copy);
+    el.classList.add("is-moving");
+    pause.addEventListener("click", function () {
+      var stop = el.classList.toggle("is-paused");
+      pause.setAttribute("aria-pressed", stop); pause.textContent = stop ? "Play" : "Pause";
+    });
+  });
+
+  /* ===== Platform: the handover gap, with and without SiliconProof ==================== */
+  demo("[data-gap]", function (el) {
+    var btns = el.querySelectorAll("[data-gap-set]");
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      el.dataset.filled = b.getAttribute("data-gap-set");
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    }); });
+  });
+
   /* ===== Platform: lineage steps (real Sepolia transactions) ======================== */
   demo("[data-lineage]", function (el) {
     var btns = el.querySelectorAll("[data-step-btn]"), proof = $(el, "[data-step-proof]"), timer = null;
@@ -91,7 +133,7 @@
       });
     }
     report.addEventListener("input", check); seal.addEventListener("input", check);
-    $(el, "[data-av-edit]").addEventListener("click", function () { report.value = report.value.replace(/1,400|1,401/, function (m) { return m === "1,400" ? "1,401" : "1,400"; }); check(); });
+    $(el, "[data-av-edit]").addEventListener("click", function () { report.value = report.value.replace(/LOT-A7|LOT-B7/, function (m) { return m === "LOT-A7" ? "LOT-B7" : "LOT-A7"; }); check(); });
     $(el, "[data-av-reset]").addEventListener("click", function () { report.value = first[0]; seal.value = first[1]; check(); });
     check();
   });
