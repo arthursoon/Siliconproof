@@ -23,7 +23,7 @@ npm run check     # compares ../src/data/poc-results.json with Sepolia
 | 7 | Distributor | `transferCustody` LOT-C2, rejected by the lab | Reverts: `LotNotVerified` |
 | 8 | Broker | `transferCustody` with a wrong seal and 200 chips missing | Reverts: `SealMismatch` |
 
-Attacks 6 to 8 use a fixed gas limit, which skips gas estimation so the failed transactions are still mined.
+Valid calls use a live gas estimate, because Sepolia charges far more for new state than a local chain. Attacks 6 to 8 use a fixed gas limit, which skips gas estimation so the failed transactions are still mined.
 
 `verifyLot` is the free read-only buyer check. `recordVerification` runs the same check and leaves a transaction. A passing check shows that a lot has valid accredited-lab evidence and an unbroken chain of custody. It is not a guarantee that every chip is authentic.
 
