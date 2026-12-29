@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261229d">
+  <link rel="stylesheet" href="css/styles.css?v=20261229e">
 </head>
 <body data-page="architecture">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,16 +41,16 @@
 
   <main id="main">
     <section class="page-head" aria-labelledby="a-h">
-      <div class="container"><h1 id="a-h">Private evidence, shared verification</h1><p>Reports stay encrypted. A <button type="button" class="term" data-term="smart contract">smart contract</button> enforces custody.</p></div>
+      <div class="container"><h1 id="a-h">Private evidence, shared verification</h1><p>Reports stay encrypted. A smart contract enforces custody.</p></div>
     </section>
 
     <section class="section" aria-labelledby="s-h">
       <div class="container">
-        <div class="head"><h2 id="s-h">System design</h2><p>Production: Hyperledger Besu, a <button type="button" class="term" data-term="permissioned blockchain">permissioned blockchain</button>. Proof of concept: Ethereum Sepolia.</p></div>
+        <div class="head"><h2 id="s-h">System design</h2><p>Production: Hyperledger Besu, a permissioned blockchain. Proof of concept: Ethereum Sepolia.</p></div>
         <div class="card stack">
           <div class="stack-col"><div class="stack-box"><strong>Distributors and brokers</strong>Register, transfer and split lots</div><div class="stack-box"><strong>Accredited labs</strong>Test lots and attest reports</div><div class="stack-box"><strong>Buyers</strong>Check a lot before paying</div></div>
           <div class="stack-wire"><span>Requests</span><i aria-hidden="true"></i></div>
-          <div class="stack-col"><div class="stack-box"><strong>SiliconProof <button type="button" class="term" data-term="API">API</button></strong>Connects stock systems and controls report access</div></div>
+          <div class="stack-col"><div class="stack-box"><strong>SiliconProof API</strong>Connects stock systems and controls report access</div></div>
           <div class="stack-wire"><span>Hash</span><span>+ report</span><i aria-hidden="true"></i></div>
           <div class="stack-col"><div class="stack-box is-ledger"><strong>Hyperledger Besu ledger</strong>Status, holder, quantity, seal and report hash</div><div class="stack-box"><strong>Encrypted document store</strong>Full reports, opened by approval</div></div>
         </div>
@@ -69,18 +69,16 @@
             <tr><th scope="row">Full AS6171 report</th><td>Off-chain, encrypted</td><td>Protects lab and seller information</td></tr>
             <tr><th scope="row">Prices and contracts</th><td>Not collected</td><td>Not needed for verification</td></tr>
           </tbody></table></div>
-        <p class="source">Designed around SEMI T25 and T26. Not yet assessed against either.</p>
       </div>
     </section>
 
     <section class="section needs-js" id="tamper" aria-labelledby="t-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="t-h">Test the real report hash</h2><p>Change one byte and the <button type="button" class="term" data-term="SHA-256">SHA-256</button> no longer matches.</p></div>
+        <div class="head"><h2 id="t-h">Test the real report hash</h2><p>Change one byte and the SHA-256 no longer matches.</p></div>
         <div class="card tamper" data-tamper>
           <div class="tamper-file"><h3>lab-report-LOT-A7.enc</h3><p class="hex" data-hex></p><button type="button" class="btn btn-primary" data-flip>Change one byte</button></div>
           <div><p data-verdict aria-live="polite"></p><p class="k">On Sepolia</p><p class="mono hash" data-chain></p><p class="k">This file</p><p class="mono hash" data-live></p><p class="k">Attested in <span data-tx="attest"></span></p></div>
         </div>
-        <p class="source">Sample report.</p>
       </div>
     </section>
 
@@ -105,7 +103,6 @@
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="company.html">Company</a></li>
       </ul>
-      <div class="footer-notes"><p class="disclaimer">Ngee Ann Polytechnic TMBI Project · Ethereum Sepolia Testnet · Illustrative cost estimates.</p><p class="disclaimer">SiliconProof is a fictional start-up created for a Ngee Ann Polytechnic student project.</p></div>
     </div>
   </footer>
 
@@ -117,7 +114,7 @@
       </div>
       <form class="verify-form" role="search">
         <label class="sr-only" for="verify-q">Lot ID</label>
-        <input id="verify-q" type="text" placeholder="LOT-A7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+        <input id="verify-q" type="text" placeholder="Lot ID" autocomplete="off" spellcheck="false" autocapitalize="characters">
         <button class="btn btn-primary" type="submit">Verify</button>
       </form>
       <div class="samples"><span>On Sepolia:</span>
@@ -129,11 +126,11 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261229d"></script>
-  <script src="js/poc-data.js?v=20261229d"></script>
-  <script src="js/rpc.js?v=20261229d"></script>
-  <script src="js/sepolia.js?v=20261229d"></script>
-  <script src="js/chain.js?v=20261229d"></script>
-  <script src="js/demos.js?v=20261229d"></script>
+  <script src="js/app.js?v=20261229e"></script>
+  <script src="js/poc-data.js?v=20261229e"></script>
+  <script src="js/rpc.js?v=20261229e"></script>
+  <script src="js/sepolia.js?v=20261229e"></script>
+  <script src="js/chain.js?v=20261229e"></script>
+  <script src="js/demos.js?v=20261229e"></script>
 </body>
 </html>
