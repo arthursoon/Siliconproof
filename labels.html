@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Box labels | SiliconProof</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #000; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { width: 210mm; height: 296mm; margin: 0 auto; padding: 12mm; display: grid; grid-template-rows: 1fr 1fr; gap: 8mm; }
+    section { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5mm; border: .4mm dashed #000; border-radius: 4mm; text-align: center; }
+    h1 { margin: 0; font-size: 22pt; }
+    p { margin: 0; font-size: 12pt; }
+    img { width: 80mm; height: 80mm; }
+    .seal { font: 700 18pt ui-monospace, Menlo, Consolas, monospace; }
+    /* On a big screen the two labels sit side by side, with codes large enough to scan from a seat. */
+    @media screen and (min-width: 900px) { main { width: 100%; height: 100vh; padding: 3vh 2vw; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 2vw; } img { width: min(62vh, 40vw); height: auto; aspect-ratio: 1; } h1 { font-size: 40pt; } p { font-size: 16pt; } .seal { font-size: 28pt; } }
+    @media screen and (max-width: 210mm) { main { width: 100%; height: auto; grid-template-rows: auto auto; } section { padding: 6mm 2mm; } img { width: min(80mm, 80%); height: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-label="Box A label">
+      <h1>Box A</h1>
+      <p>SiliconProof · LOT-A7</p>
+      <p>Sold by: Broker</p>
+      <img src="assets/img/qr-box-a.svg" width="300" height="300" alt="QR code to check Box A">
+      <p class="seal">SEAL-417009</p>
+      <p>Scan to check this box</p>
+    </section>
+    <section aria-label="Box B label">
+      <h1>Box B</h1>
+      <p>SiliconProof · LOT-A7</p>
+      <p>Sold by: Broker</p>
+      <img src="assets/img/qr-box-b.svg" width="300" height="300" alt="QR code to check Box B">
+      <p class="seal">SEAL-417008</p>
+      <p>Scan to check this box</p>
+    </section>
+  </main>
+</body>
+</html>

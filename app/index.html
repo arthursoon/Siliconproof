@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SiliconProof">
+  <title>SiliconProof app</title>
+  <meta name="description" content="Check a chip lot before you buy.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=20261229g">
+  <link rel="stylesheet" href="app.css?v=20261229g">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-bar"><img src="icons/icon.svg" width="28" height="28" alt=""><span>SiliconProof</span></header>
+    <main class="screen" data-screen>
+      <noscript><p class="pad">Turn on JavaScript to use the app, or open the <a href="../explorer.html">recorded transactions</a>.</p></noscript>
+
+      <section data-view="check" aria-label="Check" hidden>
+        <div class="pad" data-check-form>
+          <h1>Check a lot</h1>
+          <div class="note" role="alert" data-message hidden><strong data-message-title></strong><span data-message-text></span></div>
+          <form data-form="check">
+            <label for="f-lot">Lot ID</label>
+            <input id="f-lot" name="lot" type="text" placeholder="LOT-A7" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="characters" required>
+            <label for="f-seal">Seal on the box</label>
+            <input id="f-seal" name="seal" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="characters">
+            <button class="btn btn-primary" type="submit">Check</button>
+          </form>
+        </div>
+
+        <div data-check-result hidden>
+          <div class="verdict" data-verdict>
+            <div aria-live="polite"><h1 tabindex="-1" data-title></h1><p data-reason></p></div>
+            <dl>
+              <div><dt>Lot</dt><dd class="mono" data-lot-id></dd></div>
+              <div><dt data-seal-label>Seal</dt><dd class="mono" data-seal></dd></div>
+              <div><dt>Units</dt><dd data-units></dd></div>
+              <div><dt>Current holder</dt><dd data-holder></dd></div>
+            </dl>
+            <p class="seller">Is this your seller?</p>
+            <p class="source-line" data-source></p>
+            <button type="button" class="new-check" data-new>New check</button>
+          </div>
+          <h2>Lab report hash</h2>
+          <p class="pad hash mono" data-hash></p>
+          <h2>Timeline</h2>
+          <ol class="trail" data-trail></ol>
+          <form class="pad" data-form="seal">
+            <label for="f-try">Try another seal</label>
+            <input id="f-try" name="seal" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="characters" required>
+            <button class="btn btn-primary" type="submit">Check seal</button>
+          </form>
+        </div>
+      </section>
+
+      <section data-view="lots" aria-label="Lots" hidden>
+        <h1 class="pad">Lots</h1>
+        <ul class="list" data-lots></ul>
+      </section>
+
+      <section data-view="lot" aria-label="Lot" hidden>
+        <a class="back" href="#lots">&#8592; Lots</a>
+        <div data-lot-detail></div>
+      </section>
+
+      <section data-view="activity" aria-label="Activity" hidden>
+        <h1 class="pad">Activity</h1>
+        <ul class="list" data-activity></ul>
+      </section>
+
+      <section data-view="account" aria-label="Account" hidden>
+        <h1 class="pad">Account</h1>
+        <div class="seg roles" role="group" aria-label="Role"><button type="button" data-role="buyer" aria-pressed="true">Buyer</button><button type="button" data-role="distributor" aria-pressed="false">Distributor</button><button type="button" data-role="lab" aria-pressed="false">Lab</button></div>
+        <p class="pad wallet" data-wallet></p>
+        <h2>Fee preview</h2>
+        <ul class="list fees" data-fees></ul>
+        <p class="pad muted">Preview only. No payment was made.</p>
+      </section>
+    </main>
+    <nav class="tabbar" aria-label="App">
+      <a href="#check" data-tab="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Check</a>
+      <a href="#lots" data-tab="lots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Lots</a>
+      <a href="#activity" data-tab="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Activity</a>
+      <a href="#account" data-tab="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-4 4.5-5.500 7.500-5.500s6 1.500 7.500 5.500"/></svg>Account</a>
+    </nav>
+  </div>
+
+  <script src="../js/app.js?v=20261229g"></script>
+  <script src="../js/poc-data.js?v=20261229g"></script>
+  <script src="../js/rpc.js?v=20261229g"></script>
+  <script src="../js/sepolia.js?v=20261229g"></script>
+  <script src="main.js?v=20261229g"></script>
+</body>
+</html>

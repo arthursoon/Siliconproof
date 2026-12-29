@@ -31,14 +31,21 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Technical terms (hash, smart contract, sub-lot, permissioned blockchain, API, AS6081, AS6171) are hover/tap tooltips (`<button class="term" data-term="...">`), not paragraphs. The Architecture page has none. Definitions live in `js/app.js`.
 - Fictional company names only. No "demo" or "fictional" pills or banners; no footer disclaimer either (removed at Arthur's request, 29 Dec 2026). The simulated network is identified by its section heading.
 
-## Pages (shared header nav, one "Verify a Lot" button and footer on every page)
+## Pages (shared header nav, one "Verify a Lot" button and footer on every page, except `labels.html` and the app in `app/`)
 1. `index.html` Platform: hero with lot check and 3D wafer, count-up figures and a ticker of the eight real transactions, the product console (lots, lot panel, seal check, role switch), the handover-gap chain, overview film, sandbox (split a lot, break a seal, change one letter), competitor comparison, closing call to action.
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.
 3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the walkthrough film, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
 4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, earn 20% of check fees that use their report. Calculator (illustrative).
 5. `company.html` Company: background, vision, ESG and green finance, planned integrations, team of six (placeholders until the group confirms), team collaboration and challenges overcome. List only challenges with evidence.
+6. `labels.html` Two box labels with QR codes (`assets/img/qr-box-*.svg`, full `app/?lot=&seal=` links): one A4 sheet in print, side by side on a large screen. Never link to it from the site, and never say on it which box is fake.
 
 `network.html`, `problem.html`, `solution.html`, `how-it-works.html`, `team.html` and `poc.html` only redirect, so old links keep working.
+
+## The app (`app/`)
+A separate, installable phone app at `/app/`: `app/index.html`, `app/app.css`, `app/main.js`, `app/manifest.webmanifest` and `app/icons/`. It reuses `css/styles.css`, `js/app.js`, `js/poc-data.js`, `js/rpc.js` and `js/sepolia.js`, so bump its `?v=` values too.
+- Bottom tabs: Check (lot ID and seal, then a full-screen green or red result), Lots (no seals in the list), Activity (the eight transactions), Account (role switch and fee preview; say no payment was made).
+- `?lot=&seal=` opens straight on the result. Link values are plain text, never HTML.
+- No website menu or footer, no glow, no marketing text, no login, camera, tracking, library or service worker. It needs JavaScript, so the records-without-scripts rule does not apply here.
 
 ## Real and simulated data
 - Real: `src/data/poc-results.json`, with an identical embedded copy in `js/poc-data.js` that `js/sepolia.js` reads first. Used by the lot check, the "Verify a Lot" modal and the Explorer. Never edit either by hand; `poc/` writes both (see `poc/README.md`).
@@ -52,3 +59,7 @@ The footer holds page links only.
 - Partnerships with ERAI, SiliconExpert, Nexar and Cybord are planned, not confirmed.
 - Cite sources for any statistic shown. The US$1.8tn chip-sales figure is the WSTS Autumn 2026 forecast (Dec 2026), so call it a forecast and label it "2026 forecast · WSTS Autumn 2026 (Dec 2026)".
 - In the films, no text is smaller than 28 px at 1080p.
+
+## Base44 Project
+- Base44 App ID: `6b33515c37f04f4fa36d7ac8`
+- Always pass this `appId` when calling Base44 MCP tools (`read_file`, `list_directory`, `edit_file`, etc.).
