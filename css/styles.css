@@ -203,6 +203,7 @@ tbody th { color: var(--text); font-size: .9375rem; }
 .is-gap { padding-inline: 1.25rem; } .is-gap > i { background: linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 45%), linear-gradient(90deg, #10B981, #4ADEB0, #10B981) 0 0 / 200% 100%; border-color: #8AF0CF; box-shadow: 0 0 38px -4px rgba(16, 185, 129, .85); animation: gap-flow 5s linear infinite; transform-origin: left; }
 .is-gap small { display: block; margin-bottom: .3rem; font-size: .875rem; color: var(--accent); } .is-gap strong { font-size: 1.5rem; } .is-gap span { color: var(--text); }
 @keyframes gap-flow { to { background-position: 0 0, -200% 0; } }
+.compare { overflow: hidden; } .compare td { color: var(--muted); } .compare .is-us { background: var(--accent-bg); } .compare .is-us > * { color: var(--text); } .compare .is-us th { color: var(--accent); font-weight: 600; }
 .gap .without { display: none; } .gap[data-filled="false"] .with { display: none; } .gap[data-filled="false"] .without { display: block; }
 .gap[data-filled="false"] .is-gap > i { background: repeating-linear-gradient(135deg, rgba(244, 63, 94, .16) 0 8px, transparent 8px 16px); border: 1px dashed var(--crimson); box-shadow: none; animation: none; } .gap[data-filled="false"] .is-gap small { color: var(--red); }
 
