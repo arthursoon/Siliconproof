@@ -102,24 +102,6 @@
     return load().then(function (d) { return showRecord(d, box, q); }, function () { box.innerHTML = FAIL; });
   }
 
-  /* ---- Platform: lot selector, record and 3D stage ----------------------------- */
-  var hero = document.querySelector("[data-hero-verify]");
-  if (hero) withData("lot record", function (d) {
-    var field = hero.querySelector("input"), box = document.getElementById("hero-result"), samples = document.querySelectorAll("[data-hero-lot]");
-    var stage = document.querySelector("[data-stage]");
-    var look = function (q) {
-      if (!q.trim()) return;
-      var lot = showRecord(d, box, q);
-      samples.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-hero-lot") === lot.id); });
-      stage.dataset.lotStatus = lot.status;
-      window.SP_LOT = lot;
-      document.dispatchEvent(new CustomEvent("sp-lot", { detail: lot }));
-    };
-    hero.addEventListener("submit", function (e) { e.preventDefault(); look(field.value); document.getElementById("try").scrollIntoView(); });
-    samples.forEach(function (b) { b.addEventListener("click", function () { field.value = b.getAttribute("data-hero-lot"); look(field.value); }); });
-    look(field.value);
-  });
-
   /* ---- Transaction links inside prose: <span data-tx="split"> ----------------- */
   var proofs = document.querySelectorAll("[data-tx]");
   if (proofs.length) withData("transaction links", function (d) {
@@ -268,5 +250,5 @@
     scan("a7", true);
   });
 
-  window.SPSepolia = { load: load, renderRecord: renderRecord, txLink: txLink };
+  window.SPSepolia = { load: load, renderRecord: renderRecord, txLink: txLink, lots: lots, holder: holder, addr: addr, liveCheck: liveCheck };
 })();
