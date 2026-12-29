@@ -182,14 +182,7 @@
     }, function () {});
   });
 
-  /* ---- Cards: pointer glow and scroll reveal -------------------------------- */
-  document.addEventListener("pointermove", function (e) {
-    var card = e.pointerType === "mouse" && e.target.closest && e.target.closest(".card");
-    if (!card) return;
-    var r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", e.clientX - r.left + "px");
-    card.style.setProperty("--my", e.clientY - r.top + "px");
-  }, { passive: true });
+  /* ---- Cards: scroll reveal -------------------------------- */
   // Sections only slide into place. They are never hidden, so a slow script or a
   // full-page capture cannot leave a blank gap.
   var waiting = reducedMotion() ? [] : Array.prototype.filter.call(document.querySelectorAll("[data-reveal]"), function (el) {
