@@ -506,6 +506,8 @@ html:has(.app-sheet[open]) { overflow: hidden; }
 .footer-inner { display: grid; gap: 1.5rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; list-style: none; margin: 0; padding: 0; }
 .footer-nav a { color: var(--text); text-decoration: none; } .footer-nav a:hover { text-decoration: underline; }
+.footer-qr { display: grid; justify-items: start; gap: .5rem; width: max-content; color: var(--text); text-decoration: none; }
+.footer-qr img { display: block; width: 132px; height: 132px; border-radius: 8px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
