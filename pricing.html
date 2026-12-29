@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261229e">
+  <link rel="stylesheet" href="css/styles.css?v=20261229f">
 </head>
 <body data-page="pricing">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,23 +57,26 @@
 
     <section class="section" id="calculator" aria-labelledby="calc-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="calc-h">AS6171 cost avoidance</h2><p>Illustrative. Move a slider to compare.</p></div>
+        <div class="head"><h2 id="calc-h">Repeat-test cost avoidance</h2><p>Illustrative. Move a slider to compare.</p></div>
         <div class="card calc" data-calc>
           <div class="calc-inputs">
-            <label class="calc-field"><span>AS6171 test cost per lot <output data-out="cost">US$1,000</output></span>
+            <label class="calc-field"><span>Lab test cost per lot <output data-out="cost">US$1,000</output></span>
               <input type="range" min="800" max="2000" step="50" value="1000" data-in="cost">
-              <small>Lab quotes: US$800–2,000 per lot</small></label>
+              <small><a href="https://smtnet.com/library/files/upload/Counterfeit-Electronic-Components.pdf" target="_blank" rel="noopener">Published estimate: US$800–2,000 per lot, Trace Laboratories, c.&nbsp;2011</a></small></label>
             <label class="calc-field"><span>Sub-lots after splitting <output data-out="sublots">2</output></span>
               <input type="range" min="1" max="10" value="2" data-in="sublots"></label>
             <label class="calc-field"><span>Handovers per sub-lot <output data-out="handovers">3</output></span>
               <input type="range" min="1" max="6" value="3" data-in="handovers"></label>
+            <div class="calc-field"><span id="share-label">Our assumption</span>
+              <div class="seg needs-js" role="group" aria-labelledby="share-label"><button type="button" data-share="1" aria-pressed="false">Conservative<br>1 in 6</button><button type="button" data-share="3" aria-pressed="true">Base<br>3 in 6</button><button type="button" data-share="6" aria-pressed="false">Optimistic<br>6 in 6</button></div>
+              <div><small>At US$800 a test, 1 in 26 checks must replace one. Seller fees excluded.</small></div></div>
           </div>
           <div>
-            <div class="calc-row"><span>Re-test at every handover</span><output data-out="before">US$7,000</output><div class="calc-bar"><i style="width:100%"></i></div></div>
-            <div class="calc-row"><span>One test, then US$30 checks</span><output data-out="after">US$1,180</output><div class="calc-bar"><i class="is-sp" data-bar></i></div></div>
+            <div class="calc-row"><span>Without SiliconProof</span><output data-out="before">US$4,000</output><div class="calc-bar"><i style="width:100%"></i></div></div>
+            <div class="calc-row"><span>One test, then US$30 checks</span><output data-out="after">US$1,180</output><div class="calc-bar"><i class="is-sp" data-bar style="width:29.5%"></i></div></div>
             <div class="calc-total" aria-live="polite">
-              <div><span>Cost avoided</span><output data-out="saved">US$5,820</output></div>
-              <div><span>Repeat tests avoided</span><output data-out="tests">6</output></div>
+              <div><span>Cost avoided</span><output data-out="saved">US$2,820</output></div>
+              <div><span>Repeat tests avoided</span><output data-out="tests">3</output></div>
               <div><span>Lab share of checks (20%)</span><output data-out="lab">US$36</output></div>
             </div>
           </div>
@@ -114,10 +117,10 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261229e"></script>
-  <script src="js/poc-data.js?v=20261229e"></script>
-  <script src="js/rpc.js?v=20261229e"></script>
-  <script src="js/sepolia.js?v=20261229e"></script>
-  <script src="js/demos.js?v=20261229e"></script>
+  <script src="js/app.js?v=20261229f"></script>
+  <script src="js/poc-data.js?v=20261229f"></script>
+  <script src="js/rpc.js?v=20261229f"></script>
+  <script src="js/sepolia.js?v=20261229f"></script>
+  <script src="js/demos.js?v=20261229f"></script>
 </body>
 </html>

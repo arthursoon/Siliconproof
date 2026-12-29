@@ -138,21 +138,31 @@
     check();
   });
 
-  /* ===== Re-test cost calculator (illustrative) =================================== */
+  /* ===== Repeat-test cost calculator (illustrative) =================================== */
   demo("[data-calc]", function (el) {
     var CHECK = 30, LAB_SHARE = 0.2;
     var cost = $(el, '[data-in="cost"]'), hand = $(el, '[data-in="handovers"]'), subs = $(el, '[data-in="sublots"]');
     function put(k, v) { $(el, '[data-out="' + k + '"]').textContent = v; }
     function money(v) { return "US$" + UI.num(Math.round(v)); }
+    var shares = el.querySelectorAll("[data-share]");
     function update() {
+      var sixths = +$(el, '[data-share][aria-pressed="true"]').getAttribute("data-share");
       var c = +cost.value, checks = hand.value * subs.value;      // every sub-lot is checked at every handover
-      var before = c * (1 + checks), after = c + CHECK * checks;  // one first test either way
+      var tests = Math.round(checks * sixths / 6);                // our assumption: the share of checks that replace a test
+      var before = c * (1 + tests), after = c + CHECK * checks;   // one first test either way
+      var saved = before - after;
       put("cost", money(c)); put("handovers", hand.value); put("sublots", subs.value);
-      put("before", money(before)); put("after", money(after)); put("saved", money(before - after));
-      put("tests", UI.num(checks)); put("lab", money(CHECK * checks * LAB_SHARE));
-      $(el, "[data-bar]").style.width = Math.max(1, after / before * 100) + "%";
+      put("before", money(before)); put("after", money(after)); put("saved", saved > 0 ? money(saved) : "No saving");
+      put("tests", UI.num(tests)); put("lab", money(CHECK * checks * LAB_SHARE));
+      $(el, "[data-bar]").style.width = Math.min(100, Math.max(1, after / before * 100)) + "%";
     }
     [cost, hand, subs].forEach(function (i) { i.addEventListener("input", update); });
+    Array.prototype.forEach.call(shares, function (b) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(shares, function (x) { x.setAttribute("aria-pressed", x === b); });
+        update();
+      });
+    });
     update();
   });
 
