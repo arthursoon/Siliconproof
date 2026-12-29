@@ -206,6 +206,17 @@
   window.addEventListener("resize", reveal);
   window.addEventListener("beforeprint", function () { reveal(true); });
 
+  /* ---- Architecture wires: one pulse along each wire when it comes into view ---- */
+  try {
+    if (!reducedMotion() && "IntersectionObserver" in window) {
+      document.querySelectorAll(".stack-wire").forEach(function (w) {
+        new IntersectionObserver(function (e, o) {
+          if (e[0].isIntersecting) { w.classList.add("is-flowing"); o.disconnect(); }
+        }, { rootMargin: "0px 0px -10% 0px" }).observe(w);
+      });
+    }
+  } catch (err) {}
+
   /* ---- Alert inbox storage (simulated network) ------------------------ */
   var KEY = "sp-demo-alerts";
   function loadAlerts() { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } }
