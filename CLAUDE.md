@@ -52,7 +52,7 @@ A separate, installable phone app at `/app/`: `app/index.html`, `app/app.css`, `
 - LOT-A7's current seal on Sepolia is SEAL-417009. SEAL-417008 was replaced by the split, so the contract now rejects it.
 - Simulated: `js/chain.js`, used only by the "Simulated network" section and the inventory demo. Never mix the two in one table, and keep that heading. Lot IDs such as LOT-A7 exist in both with different details.
 
-The footer holds page links only.
+The footer holds page links and the QR code to the Base44 app (`assets/img/qr-app.svg`).
 
 ## Wording rules
 - Never say SiliconProof "proves every chip is authentic". Say it shows a lot has valid accredited-lab evidence and an unbroken chain of custody.
