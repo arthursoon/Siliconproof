@@ -25,21 +25,23 @@ description: Arthur's daily run - run every research skill, write the morning br
    - Use the REST API for pull requests, never `gh pr create`, `gh pr list` or `gh pr view`. Start each command exactly as written here, so it matches the allow list.
    - Before building anything, check for an open daily PR: `gh api repos/arthursoon/Siliconproof/pulls -X GET -f state=open --jq '.[] | [.number, .head.ref, .html_url]'`. If any branch starts with `daily/`, do NOT open another PR - put action #1 in the brief instead.
    - Push the branch, then open the pull request, with before/after screenshots and what you tested in the body: `gh api repos/arthursoon/Siliconproof/pulls -f title='Daily <date>: <action>' -f head=daily/<date> -f base=main -f body='<body>' --jq .html_url`. Never merge it, through the API or any other way; Arthur reviews and merges.
-6. **Write** `briefs/<date>.md` (phone-friendly, under 250 words):
-   - `SiliconProof brief - <date> - <N> days to <deadline>`
-   - **IMPORTANT** (only if urgent)
-   - **Today's PR**: link + one line
-   - **Next 2 actions**: problem, why it matters for the mark, and a ready-to-paste Claude Code prompt
-   - **Design scores**: the 7 scores today vs last run (e.g. First impression 3 → 4)
-   - **Rubric**: one line with the scores
-   - **Sources**: links actually opened
+6. **Write** the brief straight into a temporary worktree of the `briefs` branch, never into `briefs/` in the main working tree, so nothing is left uncommitted. Run each command on its own, with plain `git` (never `git -C`, which would slip past the deny rules):
+   - Create the worktree first, from the repo root: `git worktree add .briefs-tmp briefs` (first run ever: `git worktree add -b briefs .briefs-tmp origin/main`). If `.briefs-tmp` is left over from a failed run, reuse it.
+   - `cd .briefs-tmp`, check with `git branch --show-current` that you are on `briefs`, `git pull --ff-only origin briefs` (skip on the first run ever), `cd ..`.
+   - Then write `.briefs-tmp/briefs/<date>.md` (phone-friendly, under 250 words):
+     - `SiliconProof brief - <date> - <N> days to <deadline>`
+     - **IMPORTANT** (only if urgent)
+     - **Today's PR**: link + one line
+     - **Next 2 actions**: problem, why it matters for the mark, and a ready-to-paste Claude Code prompt
+     - **Design scores**: the 7 scores today vs last run (e.g. First impression 3 → 4)
+     - **Rubric**: one line with the scores
+     - **Sources**: links actually opened
 7. **Remember.** Add the 3 actions to "Already suggested"; add merged daily PRs to "Done" and merged design PRs to "Design log".
-8. **Save** to the `briefs` branch through a temporary worktree inside the repo, because switching branches fails while `brain/memory.jsonl` is changed. Run each command on its own, with plain `git` (never `git -C`, which would slip past the deny rules):
-   - From the repo root: `git worktree add .briefs-tmp briefs` (first run ever: `git worktree add -b briefs .briefs-tmp origin/main`). If `.briefs-tmp` is left over from a failed run, reuse it.
-   - `cd .briefs-tmp`, `git pull --ff-only origin briefs` (skip on the first run ever), `cd ..`.
-   - Copy `briefs/<date>.md`, `brain/memory.jsonl` and only the screenshots the PR uses (to `briefs/shots/<date>/`) into the same paths under `.briefs-tmp/`.
-   - `cd .briefs-tmp`, check with `git branch --show-current` that you are on `briefs`, then `git add briefs/ brain/`, `git commit` and `git push origin briefs`. Then `cd ..`.
-   - Only after the push succeeds, from the repo root: `git worktree remove .briefs-tmp`, `git checkout main`, then `git restore brain/memory.jsonl` so the next `git pull` is clean.
+8. **Save** to the `briefs` branch from the same worktree (switching branches would fail while `brain/memory.jsonl` is changed):
+   - From the repo root, copy `brain/memory.jsonl` to `.briefs-tmp/brain/`, and only the screenshots the PR uses to `.briefs-tmp/briefs/shots/<date>/`. The brief is already there.
+   - `cd .briefs-tmp`, `git add briefs/ brain/`, `git commit`, `git push origin briefs`, then `cd ..`.
+   - Only after the push succeeds, from the repo root: `git worktree remove .briefs-tmp`, `git checkout main`, then `git restore brain/memory.jsonl`.
+   - Finish with `git status --short`. It should print nothing; if this run left anything behind, say so in the reply.
 9. **Reply** with the brief's first line, the PR link and the 2 next actions - that reply is the phone notification.
 
 Never push to main, never merge, never force-push, never change repo settings.
