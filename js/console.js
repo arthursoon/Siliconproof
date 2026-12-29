@@ -10,7 +10,7 @@
   var RPC = window.SPRpc, esc = UI.esc, num = UI.num;
   var VIEWS = { lots: "Lots", transfers: "Transfers", reports: "Reports", billing: "Billing" };
   var ROLES = { distributor: "Distributor", buyer: "Buyer", lab: "Lab" };
-  var lots = S.lots(d), tx = d.by, state = { role: "buyer", view: "lots", sel: "LOT-A7" };
+  var lots = S.lots(d), tx = d.by, state = { role: "buyer", view: "lots", sel: "LOT-A7", allTx: false };
   var main = app.querySelector("[data-app-main]"), panel = app.querySelector("[data-app-panel]");
   var title = app.querySelector("[data-app-title]"), account = app.querySelector("[data-app-account]");
 
@@ -74,7 +74,9 @@
     if (state.view === "reports") return reports() + (state.role === "lab" ? block("Fee preview", billing()) : "");
     if (state.view === "billing") return billing();
     if (state.role === "distributor") return lotTable() + splitHistory() + block("Blocked attempts", txTable("Blocked attempts", newest([tx.unauthorized, tx.rejected, tx.seal])));
-    return lotTable() + block("All transactions", txTable("All transactions", newest(d.scenarios)));
+    var all = newest(d.scenarios);                            // on phones, 3 rows until the visitor asks for all
+    return lotTable() + block("All transactions", '<div class="app-tx' + (state.allTx ? "" : " is-short") + '">' + txTable("All transactions", all) + "</div>" +
+      '<button type="button" class="btn btn-ghost app-more" data-more aria-expanded="' + state.allTx + '">' + (state.allTx ? "Show fewer" : "Show all " + all.length + " transactions") + "</button>");
   }
 
   /* ---- Side panel ------------------------------------------------------------ */
@@ -160,22 +162,28 @@
     open(id, focus);
     announce({ id: id, status: lots[id].status, qty: lots[id].qty });
   }
-  function close() {
+  function close(quiet) {                                       // quiet: on load, so the page stays at the hero
     var back = main.querySelector('[data-open="' + state.sel + '"]');
     dock();
     panel.hidden = true; app.classList.add("is-closed");
     state.sel = null; mark();
-    if (back) back.focus();
+    if (back && quiet !== true) back.focus();
   }
 
   function onClick(e) {
-    var el = e.target.closest("[data-view], [data-role-set], [data-open], [data-close]");
+    var el = e.target.closest("[data-view], [data-role-set], [data-open], [data-close], [data-more]");
     if (el && el.hasAttribute("data-view")) { state.view = el.getAttribute("data-view"); paintMain(); }
     else if (el && el.hasAttribute("data-role-set")) {
       state.role = el.getAttribute("data-role-set");
       state.view = state.role === "lab" ? "reports" : "lots";
       paintMain();
       if (state.sel) open(state.sel);
+    }
+    else if (el && el.hasAttribute("data-more")) {
+      state.allTx = !state.allTx;
+      paintMain();
+      var more = main.querySelector("[data-more]");
+      if (more) more.focus({ preventScroll: true });
     }
     else if (el && el.hasAttribute("data-open")) { e.preventDefault(); select(el.getAttribute("data-open"), true); }
     else if (el) close();
@@ -215,5 +223,5 @@
   });
 
   paintMain();
-  if (phone.matches) close(); else open(state.sel);
+  if (phone.matches) close(true); else open(state.sel);
 })();
