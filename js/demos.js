@@ -153,7 +153,7 @@
       var before = c * (1 + tests), after = c + CHECK * checks;   // one first test either way
       var saved = before - after;
       put("cost", money(c)); put("handovers", hand.value); put("sublots", subs.value);
-      put("before", money(before)); put("after", money(after)); put("saved", saved > 0 ? money(saved) : "No saving");
+      put("before", money(before)); put("after", money(after)); put("saved", (saved < 0 ? "−" : "") + money(Math.abs(saved)));
       put("tests", UI.num(tests)); put("lab", money(CHECK * checks));
       $(el, "[data-bar]").style.width = Math.min(100, Math.max(1, after / before * 100)) + "%";
     }

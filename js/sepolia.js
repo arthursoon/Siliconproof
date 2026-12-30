@@ -227,7 +227,7 @@
     function show(s, r, note) {
       var stop = r.ok ? 3 : STOP[r.error];
       phone.dataset.state = r.ok ? "pass" : "fail";
-      out.innerHTML = "<strong>" + (r.ok ? "Verified pass" : "Blocked") + "</strong><span>" + (r.ok ? "Accept this lot." : WHY[r.error] || "The contract refused this lot.") + "</span><ul>" +
+      out.innerHTML = "<strong>" + (r.ok ? "Verified pass" : "Blocked") + "</strong><span>" + (r.ok ? (/^Live/.test(note) ? "Record matches. Check the parts." : "Recorded pass. Not checked live.") : WHY[r.error] || "The contract refused this lot.") + "</span><ul>" +
         ["Lab status", "Report hash", "Seal ID"].map(function (t, i) { return '<li class="' + (i < stop ? "ok" : i === stop ? "no" : "skip") + '">' + t + "</li>"; }).join("") + "</ul>";
       log.innerHTML = '<div><small>Call</small><span>verifyLot(' + esc(s[0]) + ", " + esc(s[1]) + ")</span></div><div><small>Returned</small><span class=\"" + (r.ok ? "is-ok" : "is-bad") + '">' + (r.ok ? "Verified" : esc(r.error) + "()") + "</span></div><div><small>Source</small><span>" + note + "</span></div>";
     }
