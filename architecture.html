@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261230a">
+  <link rel="stylesheet" href="css/styles.css?v=20261231a">
 </head>
 <body data-page="architecture">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,7 +76,7 @@
       <div class="container" data-reveal>
         <div class="head"><h2 id="t-h">Test the real report hash</h2><p>Change one byte and the SHA-256 no longer matches.</p></div>
         <div class="card tamper" data-tamper>
-          <div class="tamper-file"><h3>lab-report-LOT-A7.enc</h3><p class="hex" data-hex></p><button type="button" class="btn btn-primary" data-flip>Change one byte</button></div>
+          <div class="tamper-file"><h3>lab-report-LOT-A7.enc</h3><p class="hex" id="hex" data-hex></p><button type="button" class="btn btn-ghost btn-small hex-more" data-hex-more aria-expanded="false" aria-controls="hex">Show all bytes</button><button type="button" class="btn btn-primary" data-flip>Change one byte</button></div>
           <div><p data-verdict aria-live="polite"></p><p class="k">On Sepolia</p><p class="mono hash" data-chain></p><p class="k">This file</p><p class="mono hash" data-live></p><p class="k">Attested in <span data-tx="attest"></span></p></div>
         </div>
       </div>
@@ -138,11 +138,11 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261230a"></script>
-  <script src="js/poc-data.js?v=20261230a"></script>
-  <script src="js/rpc.js?v=20261230a"></script>
-  <script src="js/sepolia.js?v=20261230a"></script>
-  <script src="js/chain.js?v=20261230a"></script>
-  <script src="js/demos.js?v=20261230a"></script>
+  <script src="js/app.js?v=20261231a"></script>
+  <script src="js/poc-data.js?v=20261231a"></script>
+  <script src="js/rpc.js?v=20261231a"></script>
+  <script src="js/sepolia.js?v=20261231a"></script>
+  <script src="js/chain.js?v=20261231a"></script>
+  <script src="js/demos.js?v=20261231a"></script>
 </body>
 </html>
