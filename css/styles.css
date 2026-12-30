@@ -235,6 +235,15 @@ html:has(.app-sheet[open]) { overflow: hidden; }
   .app-table th { grid-column: 1 / -1; } .app-table td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
   .app-lot { padding: .5rem 0; font-size: .9375rem; }
 }
+/* Phone console: three transactions first, the rest on request */
+.app-more { display: none; }
+@media (max-width: 760px) {
+  .app-more { display: flex; justify-content: center; width: calc(100% - 2rem); min-height: 44px; margin: .5rem 1rem 1rem; }
+  .app-tx.is-short tbody tr:nth-child(n+4) { display: none !important; }
+  .app-tx:not(.is-short) tbody tr:nth-child(n+4) { animation: app-in .2s ease-out both; }
+}
+@keyframes app-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .app-tx tbody tr { animation: none !important; } }
 
 /* Lot record */
 .verify-result { container-type: inline-size; }
