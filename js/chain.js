@@ -126,12 +126,12 @@
   var ERR_REJECTED = "Lot rejected by lab – transfers and splits blocked";
   var ERR_NOT_VERIFIED = "Lot not verified – lab test required";
 
-  // The LOT-A7 lab report. Its real SHA-256 is the report hash recorded on-chain,
+  // The LOT-A9 lab report. Its real SHA-256 is the report hash recorded on-chain,
   // so the hash tamper demo can check it in the browser with Web Crypto.
   var REPORT_A7 = [
     "TEST REPORT AT-2611-0417",
     "Lab: AsiaTest Labs, Penang (accredited)",
-    "Lot: LOT-A7",
+    "Lot: LOT-A9",
     "Part: SPX-M32F4 32-bit MCU, LQFP-64",
     "Quantity: 1,400 pcs, date code DC 2338",
     "Seal: SEAL-417007",
@@ -143,7 +143,7 @@
     "Electrical test at 25 C: PASS",
     "Result: PASS"
   ].join("\n");
-  var REPORT_A7_HASH = "0x214b721d61e22ce7be323007ca28cd1c7b8d8cf02538dca8c7957b6f72a8ac7a";
+  var REPORT_A7_HASH = "0x9fc4f419acccdb0bc085e1e59b7e7f29cf5c182c8966afce9ba31410040de0d2";
 
   // ---- Chain state ---------------------------------------------------------
   var blocks = [];          // oldest first
@@ -427,8 +427,8 @@
   }
 
   // ---- Sample lots (scripted, never touched by the random generator) ---------
-  // LOT-A7: 1,400 registered; LOT-A7-1 (1 chip) and LOT-A7-2 (400) split off; 999 left.
-  // LOT-B5: flagged after a seal mismatch at handover. LOT-C2: scrapped; resale blocked.
+  // LOT-A9: 1,400 registered; LOT-A9-1 (1 chip) and LOT-A9-2 (400) split off; 999 left.
+  // LOT-B5: flagged after a seal mismatch at handover. LOT-C9: scrapped; resale blocked.
   function sampleLot(b, id, part, qty, owner, seal, dateCode) {
     var lot = newLot(id, part, qty, owner.addr, owner.addr, b.number, seal);
     lot.dateCode = dateCode;
@@ -440,20 +440,20 @@
     lot.createdTx = t.hash;
   }
   var SCRIPT = [
-    [600, function (b) { sampleLot(b, "LOT-A7", PARTS[0], 1400, ORION, "SEAL-417007", "DC 2338"); }],
-    [900, function (b) { sampleLot(b, "LOT-C2", PARTS[2], 160, SEOULSEMI, "SEAL-552190", "DC 2341"); }],
+    [600, function (b) { sampleLot(b, "LOT-A9", PARTS[0], 1400, ORION, "SEAL-417007", "DC 2338"); }],
+    [900, function (b) { sampleLot(b, "LOT-C9", PARTS[2], 160, SEOULSEMI, "SEAL-552190", "DC 2341"); }],
     [1500, function (b) { sampleLot(b, "LOT-B5", PARTS[1], 2000, KOWLOON, "SEAL-830644", "DC 2345"); }],
-    [2400, function (b) { attest(b, lots["LOT-A7"], ASIATEST, true, REPORT_A7_HASH); }],
-    [2900, function (b) { attest(b, lots["LOT-C2"], ASIATEST, true, newHash()); }],
+    [2400, function (b) { attest(b, lots["LOT-A9"], ASIATEST, true, REPORT_A7_HASH); }],
+    [2900, function (b) { attest(b, lots["LOT-C9"], ASIATEST, true, newHash()); }],
     [3600, function (b) { attest(b, lots["LOT-B5"], FORMOSA, true, newHash()); }],
-    [4800, function (b) { transferOk(b, lots["LOT-A7"], SEOULSEMI.addr); }],
+    [4800, function (b) { transferOk(b, lots["LOT-A9"], SEOULSEMI.addr); }],
     [6000, function (b) {
-      var lot = lots["LOT-C2"];
+      var lot = lots["LOT-C9"];
       addTx(b, { type: "Scrap", from: lot.owner, to: null, lot: lot.id, ok: true, args: [["lotId", lot.id], ["reason", "Moisture exposure beyond limit"]] });
       setStatus(lot, "Scrapped");
     }],
     [7000, function (b) {
-      var lot = lots["LOT-A7"];
+      var lot = lots["LOT-A9"];
       addTx(b, { type: "Transfer", from: KOWLOON.addr, to: TANJONG.addr, lot: lot.id, ok: false, reason: ERR_NOT_OWNER, args: transferArgs(lot, TANJONG.addr, 1400, lot.seal) });
     }],
     [8000, function (b) {
@@ -461,13 +461,13 @@
       addTx(b, { type: "Transfer", from: lot.owner, to: STRAIT.addr, lot: lot.id, ok: false, reason: ERR_MISMATCH, args: transferArgs(lot, STRAIT.addr, 1996, "SEAL-830611") });
       flag(b, lot, STRAIT.addr, "Seal or count mismatch at handover");
     }],
-    [9000, function (b) { split(b, lots["LOT-A7"], [1]); }],
+    [9000, function (b) { split(b, lots["LOT-A9"], [1]); }],
     [10000, function (b) {
-      var lot = lots["LOT-C2"];
+      var lot = lots["LOT-C9"];
       addTx(b, { type: "Transfer", from: lot.owner, to: STRAIT.addr, lot: lot.id, ok: false, reason: ERR_SCRAPPED, args: transferArgs(lot, STRAIT.addr, lot.qty, lot.seal) });
     }],
-    [11000, function (b) { split(b, lots["LOT-A7"], [400]); }],
-    [12500, function (b) { transferOk(b, lots["LOT-A7-2"], KANTO.addr); }]
+    [11000, function (b) { split(b, lots["LOT-A9"], [400]); }],
+    [12500, function (b) { transferOk(b, lots["LOT-A9-2"], KANTO.addr); }]
   ];
   var scriptAt = {};
 
@@ -580,9 +580,9 @@
   }
   function entityCity(addr) { var e = entities[addr]; return e && e.city ? e.city : null; }
 
-  // Plain-language lab report for any lot (off-chain document; LOT-A7 uses the real one).
+  // Plain-language lab report for any lot (off-chain document; LOT-A9 uses the real one).
   function labReport(lot) {
-    if (lot.id === "LOT-A7" || lot.id.indexOf("LOT-A7-") === 0) return REPORT_A7;
+    if (lot.id === "LOT-A9" || lot.id.indexOf("LOT-A9-") === 0) return REPORT_A7;
     if (!lot.lab) return null;
     var root = familyRoot(lot);
     var pass = lot.status !== "Blocked";

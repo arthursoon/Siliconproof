@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261230d">
+  <link rel="stylesheet" href="css/styles.css?v=20261230f">
 </head>
 <body data-page="pricing">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,17 +49,17 @@
       <div class="container">
         <div class="bento c3">
           <article class="card plan"><h3>Distributors</h3><p>For independent sellers</p><p class="price">US$499 <small>per month</small></p><p class="then">Plus US$15 per lot listed</p><ul class="checks"><li>Verified Seller badge</li><li>Register, transfer and split lots</li><li>Inventory sync through the API</li><li>Custody history for your buyers</li></ul></article>
-          <article class="card plan"><h3>Buyers</h3><p>For manufacturers and integrators</p><p class="price">10 free <small>checks per month</small></p><p class="then">Then US$30 per check, or US$299 per month</p><ul class="checks"><li>Seal, holder and lab evidence check</li><li>Report matched to its on-chain hash</li><li>Alerts on flagged lots</li><li>API for procurement systems</li></ul></article>
-          <article class="card plan"><h3>Accredited Labs</h3><p>For AS6171 test laboratories</p><p class="price">Free <small>to join</small></p><p class="then">Earn 20% of check fees on your reports</p><ul class="checks"><li>Attest reports by hash</li><li>Full reports stay private</li><li>Approve who can open each report</li><li>Paid re-tests on flagged lots</li></ul></article>
+          <article class="card plan"><h3>Buyers</h3><p>For manufacturers and integrators</p><p class="price">10 free <small>checks per month</small></p><p class="then">Then US$30 per check, or US$299 per month</p><ul class="checks"><li>Seal, holder and lab evidence check</li><li>Open the full lab report, if the lab allows</li><li>Report matched to its on-chain hash</li><li>Alerts on flagged lots</li><li>API for procurement systems</li></ul></article>
+          <article class="card plan"><h3>Accredited Labs</h3><p>For AS6171 test laboratories</p><p class="price">Free <small>to join</small></p><p class="then">US$10 for each report, pass or fail</p><ul class="checks"><li>Attest reports by hash</li><li>Full reports stay private</li><li>Approve who can open each report</li><li>Paid re-tests on flagged lots</li></ul></article>
         </div>
-        <div class="card share"><h3>Where each US$30 check goes</h3><div class="share-bar"><span>SiliconProof US$24</span><span>Lab US$6</span></div></div>
+        <div class="card share"><h3>Where each US$15 lot fee goes</h3><div class="share-bar"><span>SiliconProof US$5</span><span>Lab US$10</span></div></div>
       </div>
     </section>
 
     <section class="section" id="who-pays" aria-labelledby="wp-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="wp-h">Why each customer pays</h2><p>Our hypothesis, not yet tested with customers.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Customer</th><th scope="col">Pain today</th><th scope="col">What they get</th></tr></thead><tbody><tr><th scope="row">Distributor</th><td data-l="Pain today">Honest stock looks like anyone else’s</td><td data-l="What they get">A record buyers can check</td></tr><tr><th scope="row">Buyer</th><td data-l="Pain today">Trust the seller, or pay to re-test</td><td data-l="What they get">US$30 check, about 3% of a US$1,000 test</td></tr><tr><th scope="row">Lab</th><td data-l="Pain today">Paid once for each report</td><td data-l="What they get">US$6 from each paid check</td></tr></tbody></table></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Customer</th><th scope="col">Pain today</th><th scope="col">What they get</th></tr></thead><tbody><tr><th scope="row">Distributor</th><td data-l="Pain today">Honest stock looks like anyone else’s</td><td data-l="What they get">A record buyers can check</td></tr><tr><th scope="row">Buyer</th><td data-l="Pain today">Trust the seller, or pay to re-test</td><td data-l="What they get">Full report for US$30, against a US$800–2,000 small-lot screening</td></tr><tr><th scope="row">Lab</th><td data-l="Pain today">Paid once for each report</td><td data-l="What they get">US$10 for every report, whatever the result</td></tr></tbody></table></div>
       </div>
     </section>
     <section class="section" id="calculator" aria-labelledby="calc-h">
@@ -69,7 +69,7 @@
           <div class="calc-inputs">
             <label class="calc-field"><span>Lab test cost per lot <output data-out="cost">US$1,000</output></span>
               <input type="range" min="800" max="2000" step="50" value="1000" data-in="cost">
-              <small><a href="https://smtnet.com/library/files/upload/Counterfeit-Electronic-Components.pdf" target="_blank" rel="noopener">Published estimate: US$800–2,000 per lot, Trace Laboratories, c.&nbsp;2011</a></small></label>
+              <small><a href="https://smtnet.com/library/files/upload/Counterfeit-Electronic-Components.pdf" target="_blank" rel="noopener">Published estimate: US$800–2,000 for lots under 200 parts, Trace Laboratories, c.&nbsp;2011</a></small></label>
             <label class="calc-field"><span>Sub-lots after splitting <output data-out="sublots">2</output></span>
               <input type="range" min="1" max="10" value="2" data-in="sublots"></label>
             <label class="calc-field"><span>Handovers per sub-lot <output data-out="handovers">3</output></span>
@@ -84,7 +84,7 @@
             <div class="calc-total" aria-live="polite">
               <div><span>Cost avoided</span><output data-out="saved">US$2,820</output></div>
               <div><span>Repeat tests avoided</span><output data-out="tests">3</output></div>
-              <div><span>Lab share of checks (20%)</span><output data-out="lab">US$36</output></div>
+              <div><span>SiliconProof check fees</span><output data-out="lab">US$180</output></div>
             </div>
           </div>
         </div>
@@ -103,26 +103,26 @@
     </section>
     <section class="section" id="forecast" aria-labelledby="fc-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="fc-h">A three-year view</h2><p>Illustrative revenue by customer type, after lab share.</p></div>
+        <div class="head"><h2 id="fc-h">A three-year view</h2><p>Illustrative revenue by customer type, after lab fees.</p></div>
         <div class="card costbars">
-          <div class="cost-row"><span>2027 pilot</span><div class="cost-bar"><i class="is-sp" style="width:5.1%"></i></div><output>US$25k</output></div>
-          <div class="cost-row"><span>2028 growth</span><div class="cost-bar"><i class="is-sp" style="width:31.4%"></i></div><output>US$153k</output></div>
-          <div class="cost-row"><span>2029 region</span><div class="cost-bar"><i class="is-sp" style="width:100%"></i></div><output>US$489k</output></div>
+          <div class="cost-row"><span>2027 pilot</span><div class="cost-bar"><i class="is-sp" style="width:4.6%"></i></div><output>US$22k</output></div>
+          <div class="cost-row"><span>2028 growth</span><div class="cost-bar"><i class="is-sp" style="width:30.8%"></i></div><output>US$144k</output></div>
+          <div class="cost-row"><span>2029 region</span><div class="cost-bar"><i class="is-sp" style="width:100%"></i></div><output>US$467k</output></div>
         </div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Each month</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th></tr></thead><tbody><tr><th scope="row">Distributors, 20 lots each</th><td data-l="2027">2</td><td data-l="2028">10</td><td data-l="2029">30</td></tr><tr><th scope="row">Buyers: free, regular, frequent</th><td data-l="2027">5, 2, 1</td><td data-l="2028">40, 20, 10</td><td data-l="2029">100, 60, 40</td></tr><tr><th scope="row">Distributor fees</th><td data-l="2027">US$1,598</td><td data-l="2028">US$7,990</td><td data-l="2029">US$23,970</td></tr><tr><th scope="row">Buyer fees</th><td data-l="2027">US$599</td><td data-l="2028">US$5,990</td><td data-l="2029">US$20,960</td></tr><tr><th scope="row">Lab share, 20% of buyer fees</th><td data-l="2027">US$120</td><td data-l="2028">US$1,198</td><td data-l="2029">US$4,192</td></tr><tr><th scope="row">SiliconProof keeps</th><td data-l="2027">US$2,077</td><td data-l="2028">US$12,782</td><td data-l="2029">US$40,738</td></tr><tr><th scope="row">Assumed running costs</th><td data-l="2027">US$10,000</td><td data-l="2028">US$20,000</td><td data-l="2029">US$30,000</td></tr><tr><th scope="row">Profit or loss</th><td data-l="2027">−US$7,923</td><td data-l="2028">−US$7,218</td><td data-l="2029">+US$10,738</td></tr></tbody></table></div>
-        <p class="source">All inputs are assumptions. At half the 2029 customers we lose about US$9,600 a month. Lab share on monthly plans is proposed.</p>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Each month</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th></tr></thead><tbody><tr><th scope="row">Distributors, 20 lots each</th><td data-l="2027">2</td><td data-l="2028">10</td><td data-l="2029">30</td></tr><tr><th scope="row">Buyers: free, regular, frequent</th><td data-l="2027">5, 2, 1</td><td data-l="2028">40, 20, 10</td><td data-l="2029">100, 60, 40</td></tr><tr><th scope="row">Distributor fees</th><td data-l="2027">US$1,598</td><td data-l="2028">US$7,990</td><td data-l="2029">US$23,970</td></tr><tr><th scope="row">Buyer fees</th><td data-l="2027">US$599</td><td data-l="2028">US$5,990</td><td data-l="2029">US$20,960</td></tr><tr><th scope="row">Lab fees, US$10 per report</th><td data-l="2027">US$400</td><td data-l="2028">US$2,000</td><td data-l="2029">US$6,000</td></tr><tr><th scope="row">SiliconProof keeps</th><td data-l="2027">US$1,797</td><td data-l="2028">US$11,980</td><td data-l="2029">US$38,930</td></tr><tr><th scope="row">Assumed running costs</th><td data-l="2027">US$10,000</td><td data-l="2028">US$20,000</td><td data-l="2029">US$30,000</td></tr><tr><th scope="row">Profit or loss</th><td data-l="2027">−US$8,203</td><td data-l="2028">−US$8,020</td><td data-l="2029">+US$8,930</td></tr></tbody></table></div>
+        <p class="source">All inputs are assumptions. At half the 2029 customers we lose about US$10,500 a month. Each listed lot needs one report.</p>
       </div>
     </section>
     <section class="section" id="adoption" aria-labelledby="ad-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="ad-h">What joining takes</h2><p>Adoption costs more than the subscription.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Customer</th><th scope="col">Has to do</th><th scope="col">Still unproven</th></tr></thead><tbody><tr><th scope="row">Lab</th><td data-l="Has to do">Sign report hashes and agree to reuse</td><td data-l="Still unproven">Whether labs will license reports</td></tr><tr><th scope="row">Distributor</th><td data-l="Has to do">Register lots, keep seals, connect stock system</td><td data-l="Still unproven">Whether sellers will pay monthly</td></tr><tr><th scope="row">Buyer</th><td data-l="Has to do">Check before paying and judge the report</td><td data-l="Still unproven">Whether earlier tests are accepted</td></tr></tbody></table></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Customer</th><th scope="col">Has to do</th><th scope="col">Still unproven</th></tr></thead><tbody><tr><th scope="row">Lab</th><td data-l="Has to do">Get approved, sign reports and allow reuse</td><td data-l="Still unproven">Whether labs will license reports</td></tr><tr><th scope="row">Distributor</th><td data-l="Has to do">Get approved, register lots, keep seals</td><td data-l="Still unproven">Whether sellers will pay monthly</td></tr><tr><th scope="row">Buyer</th><td data-l="Has to do">Open a free account and judge the report</td><td data-l="Still unproven">Whether earlier tests are accepted</td></tr></tbody></table></div>
       </div>
     </section>
     <section class="section" id="market" aria-labelledby="mk-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="mk-h">How we reach the market</h2><p>Start small, then grow through labs.</p></div>
-        <ol class="bento c3 steps"><li class="card"><p class="mono step-no">01</p><h3>Pilot</h3><p>One lab, two distributors, one buyer.</p></li><li class="card"><p class="mono step-no">02</p><h3>Grow through labs</h3><p>Labs earn from checks, so they invite sellers.</p></li><li class="card"><p class="mono step-no">03</p><h3>Plug into tools</h3><p>APIs for stock systems. ERAI screening planned.</p></li></ol>
+        <ol class="bento c3 steps"><li class="card"><p class="mono step-no">01</p><h3>Pilot</h3><p>One lab, two distributors, one buyer.</p></li><li class="card"><p class="mono step-no">02</p><h3>Grow through labs</h3><p>Labs earn per report, so they invite sellers.</p></li><li class="card"><p class="mono step-no">03</p><h3>Plug into tools</h3><p>APIs for stock systems. ERAI screening planned.</p></li></ol>
       </div>
     </section>
     <section class="section" id="swot" aria-labelledby="sw-h">
@@ -172,10 +172,10 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261230d"></script>
-  <script src="js/poc-data.js?v=20261230d"></script>
-  <script src="js/rpc.js?v=20261230d"></script>
-  <script src="js/sepolia.js?v=20261230d"></script>
-  <script src="js/demos.js?v=20261230d"></script>
+  <script src="js/app.js?v=20261230f"></script>
+  <script src="js/poc-data.js?v=20261230f"></script>
+  <script src="js/rpc.js?v=20261230f"></script>
+  <script src="js/sepolia.js?v=20261230f"></script>
+  <script src="js/demos.js?v=20261230f"></script>
 </body>
 </html>

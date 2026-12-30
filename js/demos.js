@@ -141,7 +141,7 @@
 
   /* ===== Repeat-test cost calculator (illustrative) =================================== */
   demo("[data-calc]", function (el) {
-    var CHECK = 30, LAB_SHARE = 0.2;
+    var CHECK = 30;
     var cost = $(el, '[data-in="cost"]'), hand = $(el, '[data-in="handovers"]'), subs = $(el, '[data-in="sublots"]');
     function put(k, v) { $(el, '[data-out="' + k + '"]').textContent = v; }
     function money(v) { return "US$" + UI.num(Math.round(v)); }
@@ -154,7 +154,7 @@
       var saved = before - after;
       put("cost", money(c)); put("handovers", hand.value); put("sublots", subs.value);
       put("before", money(before)); put("after", money(after)); put("saved", saved > 0 ? money(saved) : "No saving");
-      put("tests", UI.num(tests)); put("lab", money(CHECK * checks * LAB_SHARE));
+      put("tests", UI.num(tests)); put("lab", money(CHECK * checks));
       $(el, "[data-bar]").style.width = Math.min(100, Math.max(1, after / before * 100)) + "%";
     }
     [cost, hand, subs].forEach(function (i) { i.addEventListener("input", update); });

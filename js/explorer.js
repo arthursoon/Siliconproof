@@ -116,14 +116,14 @@
   }
   // ---- Attack simulator ----------------------------------------------------------
   var ATTACKS = [
-    { key: "steal", label: "Sell without owning it", lot: "LOT-A7", who: "kowloon",
-      story: "Kowloon Parts Trading tries to sell LOT-A7. It belongs to Seoul Semi Brokers." },
-    { key: "scrap", label: "Resell scrapped chips", lot: "LOT-C2", who: "seoulsemi",
-      story: "Seoul Semi Brokers tries to resell LOT-C2, which it scrapped." },
-    { key: "seal", label: "Break the seal", lot: "LOT-A7-2", who: "kanto", seal: "SEAL-000000",
-      story: "LOT-A7-2 arrives with a different seal number." },
-    { key: "split", label: "Split off 1 chip", lot: "LOT-A7", who: "seoulsemi", split: 1,
-      story: "Seoul Semi Brokers splits 1 chip off LOT-A7." }
+    { key: "steal", label: "Sell without owning it", lot: "LOT-A9", who: "kowloon",
+      story: "Kowloon Parts Trading tries to sell LOT-A9. It belongs to Seoul Semi Brokers." },
+    { key: "scrap", label: "Resell scrapped chips", lot: "LOT-C9", who: "seoulsemi",
+      story: "Seoul Semi Brokers tries to resell LOT-C9, which it scrapped." },
+    { key: "seal", label: "Break the seal", lot: "LOT-A9-2", who: "kanto", seal: "SEAL-000000",
+      story: "LOT-A9-2 arrives with a different seal number." },
+    { key: "split", label: "Split off 1 chip", lot: "LOT-A9", who: "seoulsemi", split: 1,
+      story: "Seoul Semi Brokers splits 1 chip off LOT-A9." }
   ];
   function attackSection() {
     return '<section class="attack" id="attack" aria-labelledby="attack-h">' +
@@ -661,7 +661,7 @@
       '<div class="scan-card scan-empty"><h2 class="scan-title">No results</h2>' +
       "<p>Nothing matches <span class=\"mono scan-break\">" + esc(q) + "</span>.</p>" +
       (extra ? "<p class=\"muted\">" + esc(extra) + "</p>" : "") +
-      '<p class="muted">Search by lot ID (for example <span class="mono">LOT-A7</span>), a transaction hash (0x + 64 characters), a company address (0x + 40 characters), a block number or a company name.</p></div>';
+      '<p class="muted">Search by lot ID (for example <span class="mono">LOT-A9</span>), a transaction hash (0x + 64 characters), a company address (0x + 40 characters), a block number or a company name.</p></div>';
   }
 
   function resolve(q) {
@@ -767,7 +767,7 @@
   var ex = document.getElementById("scan-examples");
   if (ex) {
     var failed = C.latestTxs(400).filter(function (t) { return !t.ok; })[0] || C.latestTxs(1)[0];
-    ex.innerHTML = "Try: " + ["LOT-A7", "LOT-A7-1", "LOT-B5", "LOT-C2"].map(lotLink).join(" · ") + " · " +
+    ex.innerHTML = "Try: " + ["LOT-A9", "LOT-A9-1", "LOT-B5", "LOT-C9"].map(lotLink).join(" · ") + " · " +
       '<a href="#tx/' + failed.hash + '">a failed transaction</a> · ' +
       addrLink(Object.keys(C.entities).filter(function (a) { return C.entities[a].role === "seller"; })[0]);
   }

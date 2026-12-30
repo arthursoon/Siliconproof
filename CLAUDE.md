@@ -37,7 +37,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - `compare.html` Compare: choose an alternative, side-by-side table, cost of a repeat test. Say "Not stated" unless the company\'s own page supports a claim.
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.
 3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the walkthrough film, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
-4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, earn 20% of check fees that use their report. Calculator (illustrative).
+4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, paid a flat US$10 per report, pass or fail, out of the US$15 lot fee. Production is members-only: labs and distributors are approved, buyers need only an account. Calculator (illustrative).
 5. `company.html` Company: background, vision, ESG and green finance, planned integrations, team of six (placeholders until the group confirms), team collaboration and challenges overcome. List only challenges with evidence.
 6. `labels.html` Two box labels with QR codes (`assets/img/qr-box-*.svg`, full `?lot=&seal=` links to the Base44 app): one A4 sheet in print, side by side on a large screen. Never link to it from the site, and never say on it which box is fake.
 

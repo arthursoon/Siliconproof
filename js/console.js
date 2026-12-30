@@ -62,9 +62,9 @@
   }
   function billing() {
     var rows = {
-      buyer: [["Lot checks", "10 free each month"], ["Each check after that", "US$30"], ["Split per check", "US$24 SiliconProof, US$6 lab"]],
+      buyer: [["Lot checks", "10 free each month"], ["Each check after that", "US$30"], ["What it buys", "Report, alerts and API"]],
       distributor: [["Subscription", "US$499 per month"], ["Each lot listed", "US$15"]],
-      lab: [["To join", "Free"], ["Share of each check on your report", "US$6 (20%)"]]
+      lab: [["To join", "Free"], ["Each report you sign", "US$10, pass or fail"]]
     }[state.role];
     return table("Fee preview", ["Item", "Preview fee"], rows.map(function (r) { return { cells: [r[0], r[1]] }; })) +
       '<p class="app-note">Preview only. No payment was made on Sepolia.</p>';
@@ -106,7 +106,7 @@
         : error === "LotNotVerified" ? ["Blocked: do not accept", "Rejected by the lab. Every transfer is refused."]
         : ["Blocked: do not accept", "The contract refused this lot."];
       out.innerHTML = '<div class="app-result ' + (error ? "is-bad" : "is-ok") + '"><strong>' + text[0] + "</strong><span>" + text[1] + "</span><small>" + source + "</small></div>" +
-        '<div class="app-fee"><p><span class="badge badge-pending">Preview</span> <strong>US$30</strong> after 10 free checks</p><dl><div><dt>SiliconProof</dt><dd>US$24</dd></div><div><dt>Lab</dt><dd>US$6</dd></div></dl><small>No payment was made.</small></div>';
+        '<div class="app-fee"><p><span class="badge badge-pending">Preview</span> <strong>US$30</strong> after 10 free checks</p><dl><div><dt>Buys</dt><dd>Report and alerts</dd></div></dl><small>No payment was made.</small></div>';
     }
     var recorded = l.status !== "Verified" ? "LotNotVerified" : seal !== l.seal ? "SealMismatch" : null;
     function current() { return me === run && out.isConnected && field.value === seal; }
