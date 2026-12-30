@@ -908,3 +908,25 @@ body[data-page="one"] { --pad: 3.75rem; }
 .more > summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; color: var(--accent); }
 .more .container { width: calc(100% - 2rem); }
 .more .section { padding-block: 1.5rem; }
+
+/* ---------- Audit line, roadmap chart, system diagram ---------- */
+.audit { display: inline-flex; gap: .6rem; align-items: center; margin-top: 1.25rem; padding: .7rem 1.1rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-bg); font-weight: 600; }
+.audit span { color: var(--accent); }
+.gantt { padding: 1.25rem; display: grid; gap: 6px; }
+.g-row { display: grid; grid-template-columns: 17rem repeat(8, minmax(0, 1fr)); gap: 4px; align-items: center; }
+.g-row b { font-size: .8rem; color: var(--muted); text-align: center; }
+.g-years b { border-bottom: 2px solid var(--line-2); padding-bottom: .3rem; color: var(--text); }
+.g-head span { color: var(--muted); font-size: .8rem; }
+.g-row > span { grid-column: 1; grid-row: 1; font-size: .92rem; }
+.g-row i { grid-row: 1; height: 22px; border-radius: 6px; background: var(--brand); }
+.g-row em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.flowmap { display: flex; gap: .75rem; padding: 1.5rem; align-items: stretch; }
+.flowmap div { flex: 1; border: 1px solid var(--line-2); border-radius: var(--r2); padding: 1rem; }
+.flowmap div.is-us { border-color: var(--accent); background: var(--accent-bg); }
+.flowmap p { color: var(--muted); font-size: .9rem; } .flowmap > i { align-self: center; font-style: normal; color: var(--accent); }
+@media (max-width: 800px) {
+  .flowmap { flex-direction: column; } .flowmap > i { transform: rotate(90deg); }
+  .g-years, .g-head { display: none; } .g-row { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .35rem 0; }
+  .g-row > span, .g-row i { grid-column: 1 !important; grid-row: auto; } .g-row i { height: auto; background: none; }
+  .g-row em { position: static; width: auto; height: auto; clip-path: none; font-style: normal; color: var(--accent); font-size: .85rem; }
+}

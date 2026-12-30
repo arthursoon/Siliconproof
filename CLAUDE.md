@@ -33,7 +33,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 
 ## Pages (shared header nav, one "Verify a Lot" button and footer on every page, except `labels.html`)
 1. `index.html` Platform: hero with lot check and 3D wafer, count-up figures and a ticker of the ten real transactions, the product console (lots, lot panel, seal check, role switch), the handover-gap chain, overview film, sandbox (split a lot, break a seal, change one letter), competitor comparison, closing call to action.
-- One page: index.html holds everything; the header jumps to its sections (Problem, Solution, Demo, Technology, Compare, Pricing, Company). explorer.html and references.html are separate; evidence, architecture, compare, pricing and company .html only redirect. `references.html` lists every outside source: add one there whenever a page cites it.
+- index.html is the landing page (business content, header jumps to sections); technology.html holds the proof of concept and technical detail; explorer.html and references.html are separate; architecture, evidence, compare, pricing and company .html only redirect. `references.html` lists every outside source: add one there whenever a page cites it. The solution sections carry the line "This solution is audited by TMBI Security Auditor" (a mock auditor, asked for by the tutor).
 - Splitting a lot puts both records in "Re-check needed" until an accredited lab calls approveReseal.
 - `compare.html` Compare: choose an alternative, side-by-side table, cost of a repeat test. Say "Not stated" unless the company\'s own page supports a claim.
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.

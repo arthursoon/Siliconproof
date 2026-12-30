@@ -11,14 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261230k">
+  <link rel="stylesheet" href="css/styles.css?v=20261230m">
   <script type="importmap">
   { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
   } }
   </script>
-  <script type="module" src="js/chip3d.js?v=20261230k"></script>
+  <script type="module" src="js/chip3d.js?v=20261230m"></script>
 </head>
 <body data-page="one">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,15 +36,16 @@
         <ul>
           <li><a href="#problem">Problem</a></li>
           <li><a href="#how">Solution</a></li>
-          <li><a href="#try">Demo</a></li>
-          <li><a href="#technology">Technology</a></li>
           <li><a href="#compare">Compare</a></li>
           <li><a href="#plans">Pricing</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#legal">Legal</a></li>
           <li><a href="#about">Company</a></li>
+          <li><a href="technology.html">Technology</a></li>
           <li><a href="explorer.html">Explorer</a></li>
         </ul>
       </nav>
-      <button class="btn btn-primary needs-js" type="button" data-verify>Verify a Lot</button>
+      <a class="btn btn-primary" href="technology.html#try">Live demo</a>
       <button class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
@@ -55,27 +56,11 @@
         <div>
           <h1 id="hero-h">Test once. <span>Check at every handover.</span></h1>
           <p class="lead">Lab evidence that follows every chip lot.</p>
-          <form class="verify-form needs-js" data-hero-verify role="search">
-            <label class="sr-only" for="hero-q">Lot ID</label>
-            <input id="hero-q" type="text" placeholder="Lot ID" autocomplete="off" spellcheck="false" autocapitalize="characters">
-            <button class="btn btn-primary" type="submit">Verify a lot</button>
-          </form>
+          <div class="btn-row"><a class="btn btn-primary" href="#watch">Watch the story</a><a class="btn btn-ghost" href="technology.html">See the proof of concept</a></div>
         </div>
         <div class="stage" data-stage data-lot-status="Verified">
           <img class="stage-still" src="assets/img/wafer.webp" width="1800" height="1620" alt="A SiliconProof chip above a finished silicon wafer" fetchpriority="high">
           <canvas id="sp-3d-chip" tabindex="0" role="img" aria-label="3D silicon wafer and chip package"></canvas>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="try" aria-labelledby="try-h">
-      <div class="container">
-        <h2 id="try-h" class="sr-only">SiliconProof console</h2>
-        <p class="app-line">The SiliconProof app, on our real Sepolia records.</p>
-        <div class="app card" data-console>
-          <div class="app-side"><span class="app-brand">SiliconProof</span><nav class="needs-js" aria-label="Console"><button type="button" data-view="lots" aria-pressed="true">Lots</button><button type="button" data-view="transfers" aria-pressed="false">Transfers</button><button type="button" data-view="reports" aria-pressed="false">Reports</button><button type="button" data-view="billing" aria-pressed="false">Billing</button></nav></div>
-          <header class="app-top"><div><h3 data-app-title>Lots</h3><small data-app-account>Buyer <a class="mono" href="https://sepolia.etherscan.io/address/0xb084029614fCFe4095A6718ed8fC9Ee282011807" target="_blank" rel="noopener">0xb08402…011807</a></small></div><div class="seg needs-js" role="group" aria-label="Role"><button type="button" data-role-set="distributor" aria-pressed="false">Distributor</button><button type="button" data-role-set="buyer" aria-pressed="true">Buyer</button><button type="button" data-role-set="lab" aria-pressed="false">Lab</button></div></header>
-          <div class="app-main" data-app-main><table class="app-table" aria-label="Lots"><thead><tr><th scope="col">Lot</th><th scope="col">Units</th><th scope="col">Status</th><th scope="col">Held by</th><th scope="col">Seal</th><th scope="col">Last block</th></tr></thead><tbody><tr data-row="LOT-A7"><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7" aria-current="true">LOT-A7</a></th><td data-l="Units"><span class="mono">1,399</span></td><td data-l="Status"><span class="badge badge-verified">Verified</span></td><td data-l="Held by">Broker</td><td data-l="Seal"><span class="mono">SEAL-417009</span></td><td data-l="Last block"><span class="mono">12,429,227</span></td></tr><tr data-row="LOT-A7-1"><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7-1">LOT-A7-1</a></th><td data-l="Units"><span class="mono">1</span></td><td data-l="Status"><span class="badge badge-verified">Verified</span></td><td data-l="Held by">Broker</td><td data-l="Seal"><span class="mono">SEAL-417010</span></td><td data-l="Last block"><span class="mono">12,429,222</span></td></tr><tr data-row="LOT-C2"><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-C2">LOT-C2</a></th><td data-l="Units"><span class="mono">160</span></td><td data-l="Status"><span class="badge badge-blocked">Rejected</span></td><td data-l="Held by">Distributor</td><td data-l="Seal"><span class="mono">SEAL-552190</span></td><td data-l="Last block"><span class="mono">12,429,226</span></td></tr></tbody></table><section class="app-block"><h3>All transactions</h3><table class="app-table" aria-label="All transactions"><thead><tr><th scope="col">Lot</th><th scope="col">Action</th><th scope="col">Wallet</th><th scope="col">Result</th><th scope="col">Transaction</th></tr></thead><tbody><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7" aria-current="true">LOT-A7</a></th><td data-l="Action">Broken seal and short quantity</td><td data-l="Wallet">Broker</td><td data-l="Result"><span class="badge badge-blocked">Blocked</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e" target="_blank" rel="noopener" aria-label="Open transaction 0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e on Etherscan">0x665215…935e</a></td></tr><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-C2">LOT-C2</a></th><td data-l="Action">Resale of a rejected lot</td><td data-l="Wallet">Distributor</td><td data-l="Result"><span class="badge badge-blocked">Blocked</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0x0518f9b0d77f71af8fd76e11cda1fdf37fdd583cb0508d23aee33c32f47f8b8c" target="_blank" rel="noopener" aria-label="Open transaction 0x0518f9b0d77f71af8fd76e11cda1fdf37fdd583cb0508d23aee33c32f47f8b8c on Etherscan">0x0518f9…8b8c</a></td></tr><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7" aria-current="true">LOT-A7</a></th><td data-l="Action">Unauthorized seller transfer</td><td data-l="Wallet">Distributor</td><td data-l="Result"><span class="badge badge-blocked">Blocked</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3" target="_blank" rel="noopener" aria-label="Open transaction 0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3 on Etherscan">0xb1b819…e7b3</a></td></tr><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7-1">LOT-A7-1</a></th><td data-l="Action">Buyer verifies the chip</td><td data-l="Wallet">Buyer</td><td data-l="Result"><span class="badge badge-verified">Confirmed</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0x800795121ccee5d00167932ab6bf13513904970b19dd0559ec0ac1c1a668049f" target="_blank" rel="noopener" aria-label="Open transaction 0x800795121ccee5d00167932ab6bf13513904970b19dd0559ec0ac1c1a668049f on Etherscan">0x800795…049f</a></td></tr><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7" aria-current="true">LOT-A7</a></th><td data-l="Action">Split to a single chip</td><td data-l="Wallet">Broker</td><td data-l="Result"><span class="badge badge-verified">Confirmed</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce" target="_blank" rel="noopener" aria-label="Open transaction 0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce on Etherscan">0xf2ecb1…d5ce</a></td></tr><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7" aria-current="true">LOT-A7</a></th><td data-l="Action">Sealed custody transfer</td><td data-l="Wallet">Distributor</td><td data-l="Result"><span class="badge badge-verified">Confirmed</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2" target="_blank" rel="noopener" aria-label="Open transaction 0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2 on Etherscan">0xd20a3e…ead2</a></td></tr><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7" aria-current="true">LOT-A7</a></th><td data-l="Action">Lab attests report hash</td><td data-l="Wallet">Lab</td><td data-l="Result"><span class="badge badge-verified">Confirmed</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70" target="_blank" rel="noopener" aria-label="Open transaction 0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70 on Etherscan">0xa61318…0a70</a></td></tr><tr><th scope="row"><a class="app-lot mono" href="#lot-record" data-open="LOT-A7" aria-current="true">LOT-A7</a></th><td data-l="Action">Register open-market lot</td><td data-l="Wallet">Distributor</td><td data-l="Result"><span class="badge badge-verified">Confirmed</span></td><td data-l="Transaction"><a class="mono" href="https://sepolia.etherscan.io/tx/0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2" target="_blank" rel="noopener" aria-label="Open transaction 0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2 on Etherscan">0x55225c…3cf2</a></td></tr></tbody></table></section></div>
-          <aside class="app-panel record" id="lot-record" data-app-panel aria-label="Lot record"><header class="record-head"><h3 class="mono" tabindex="-1" data-panel-title="">LOT-A7</h3><span class="badge badge-verified">Verified</span><button type="button" class="dialog-close needs-js" data-close="" aria-label="Close lot panel">×</button><span class="live-check" data-live-check="">Recorded 2026-12-28</span></header><div class="app-check needs-js"><form data-check=""><label for="app-seal">Seal on the box</label><input id="app-seal" class="mono" type="text" value="SEAL-417009" autocomplete="off" spellcheck="false" autocapitalize="characters"><button type="submit" class="btn btn-primary">Check this lot</button></form><div data-check-out="" aria-live="polite"></div></div><dl><div><dt>Status</dt><dd>Verified</dd></div><div><dt>Units</dt><dd>1,399 of 1,400 chips</dd></div><div><dt>Holder</dt><dd>Broker <a class="mono" href="https://sepolia.etherscan.io/address/0xf93341A7bC61C205358376Dc015B4B49D748b570" target="_blank" rel="noopener">0xf93341…48b570</a></dd></div><div><dt>Lab</dt><dd><a class="mono" href="https://sepolia.etherscan.io/address/0xF3a28Ae577c0E57fe12bAA512935f6112d447bDc" target="_blank" rel="noopener">0xF3a28A…447bDc</a></dd></div><div><dt>Seal</dt><dd><span class="mono">SEAL-417009</span></dd></div><div><dt>Report hash</dt><dd><span class="mono">0xe21a32…3d5b7b</span><button type="button" class="scan-copy" data-copy="0xe21a328877936623f2955ae257430f1938bb5741d2cd7f2926024ceafe3d5b7b" aria-label="Copy to clipboard"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="i-copy" d="M5.500 5.500V3A1 1 0 0 1 6.500 2H13a1 1 0 0 1 1 1v6.500a1 1 0 0 1-1 1h-2.500M3 5.500h6.500a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1z"></path><path class="i-done" d="M3 8.500l3.200 3.200L13 4.800"></path></svg></button></dd></div></dl><ol class="trail" aria-label="Timeline"><li><span>Registered<small>Block 12,429,218</small></span><a class="mono" href="https://sepolia.etherscan.io/tx/0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2" target="_blank" rel="noopener" aria-label="Open transaction 0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2 on Etherscan">0x55225c…3cf2</a></li><li><span>Lab report anchored<small>Block 12,429,219</small></span><a class="mono" href="https://sepolia.etherscan.io/tx/0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70" target="_blank" rel="noopener" aria-label="Open transaction 0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70 on Etherscan">0xa61318…0a70</a></li><li><span>Transferred to broker<small>Block 12,429,220</small></span><a class="mono" href="https://sepolia.etherscan.io/tx/0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2" target="_blank" rel="noopener" aria-label="Open transaction 0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2 on Etherscan">0xd20a3e…ead2</a></li><li><span>One chip split off<small>Block 12,429,221</small></span><a class="mono" href="https://sepolia.etherscan.io/tx/0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce" target="_blank" rel="noopener" aria-label="Open transaction 0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce on Etherscan">0xf2ecb1…d5ce</a></li><li class="is-bad"><span>Repeat sale blocked<small>Block 12,429,223</small></span><a class="mono" href="https://sepolia.etherscan.io/tx/0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3" target="_blank" rel="noopener" aria-label="Open transaction 0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3 on Etherscan">0xb1b819…e7b3</a></li><li class="is-bad"><span>Broken seal blocked<small>Block 12,429,227</small></span><a class="mono" href="https://sepolia.etherscan.io/tx/0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e" target="_blank" rel="noopener" aria-label="Open transaction 0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e on Etherscan">0x665215…935e</a></li></ol></aside>
         </div>
       </div>
     </section>
@@ -116,8 +101,9 @@
       <div class="container" data-reveal>
         <div class="head"><h2 id="how-h">How SiliconProof works</h2><p>One lab test follows the lot through every sale.</p></div>
         <ol class="bento c4 steps"><li class="card"><p class="mono step-no">01</p><h3>A lab tests</h3><p>An accredited lab tests a sample to AS6171.</p></li><li class="card"><p class="mono step-no">02</p><h3>The report is fingerprinted</h3><p>Its hash goes on-chain. The file stays private.</p></li><li class="card"><p class="mono step-no">03</p><h3>Each sale is checked</h3><p>Holder, seal and quantity must all match.</p></li><li class="card"><p class="mono step-no">04</p><h3>The buyer verifies</h3><p>Scan the box before releasing payment.</p></li></ol>
-        <div class="btn-row after"><a class="btn btn-primary btn-large" href="journey/">Watch the buyer’s story</a><a class="btn btn-ghost btn-large" href="#technology">See the architecture</a></div>
+        <div class="btn-row after"><a class="btn btn-primary btn-large" href="journey/">Watch the buyer’s story</a><a class="btn btn-ghost btn-large" href="technology.html">See the technology</a></div>
         <p class="source">Proposed next step: the buyer takes custody and payment is released.</p>
+        <p class="audit"><span aria-hidden="true">&#10003;</span> This solution is audited by TMBI Security Auditor</p>
       </div>
     </section>
     <section class="section" id="benefits" aria-labelledby="ben-h">
@@ -126,67 +112,10 @@
         <div class="bento c3"><article class="card plan"><h3>Buyers</h3><p>Know before you pay</p><ul class="checks"><li>Check a lot in seconds</li><li>Skip some repeat tests</li><li>Stop rejected lots early</li></ul></article><article class="card plan"><h3>Companies</h3><p>Sell with proof</p><ul class="checks"><li>Verified Seller badge</li><li>Fewer disputes over past handovers</li><li>Stock systems connect by API</li></ul></article><article class="card plan"><h3>Labs</h3><p>Earn after the test</p><ul class="checks"><li>Paid per report, pass or fail</li><li>Full reports stay private</li><li>Re-test work on flagged lots</li></ul></article></div>
       </div>
     </section>
-    <details class="more container"><summary>Show all ten Sepolia transactions</summary>
-    <section class="section" id="records" aria-labelledby="records-h">
+    <section class="section" id="customers" aria-labelledby="customers-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="records-h">Ten real Sepolia transactions</h2><p>Six confirmed, four blocked by the contract.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Transaction</th></tr></thead><tbody><tr><th scope="row">Register open-market lot</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x2c9a8482bd9ad30b2e37489318429c346b083a5952a046cee8879c9a0b36dbd5" target="_blank" rel="noopener"><span class="mono">0x2c9a8482…dbd5</span></a></td></tr><tr><th scope="row">Lab attests report hash</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x8c74fdb0fb0129791c2b2ee7239163f9194c7ccf91f63e8e2628a3a064aff34b" target="_blank" rel="noopener"><span class="mono">0x8c74fdb0…f34b</span></a></td></tr><tr><th scope="row">Sealed custody transfer</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x7dcc0af523286db4912fef5a99849ac1ba29f5375054710a5ab87d2c95f2acc8" target="_blank" rel="noopener"><span class="mono">0x7dcc0af5…acc8</span></a></td></tr><tr><th scope="row">Split to a single chip</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xa78164f25e2011a505c36c451bbf567ed90df304c2b7aecaf268669192b57da8" target="_blank" rel="noopener"><span class="mono">0xa78164f2…7da8</span></a></td></tr><tr><th scope="row">Sell before the re-check</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x2f044f890314b5ed6bd444debbeaf5c2cd2fb5f1e1c7c90f1955779eea9c8f9a" target="_blank" rel="noopener"><span class="mono">0x2f044f89…8f9a</span></a></td></tr><tr><th scope="row">Lab checks the reseal</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x4ecc0833062620f567a878e8d9d39696274b5523db4fccf1ffd7cce023930358" target="_blank" rel="noopener"><span class="mono">0x4ecc0833…0358</span></a></td></tr><tr><th scope="row">Buyer verifies the chip</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xb65051c1bc0891b2b376e9623016c821781c8c2f853edcc43240c27e6c327c8c" target="_blank" rel="noopener"><span class="mono">0xb65051c1…7c8c</span></a></td></tr><tr><th scope="row">Unauthorized seller transfer</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xe016db6a4caaba6b794dcbf733d0ee94dd4b9a02838df1c64238d141738c1290" target="_blank" rel="noopener"><span class="mono">0xe016db6a…1290</span></a></td></tr><tr><th scope="row">Resale of a rejected lot</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x50d7901e4d7d47dcad59fa6529b436da16413f19b3a60b59f1741aa93729e91c" target="_blank" rel="noopener"><span class="mono">0x50d7901e…e91c</span></a></td></tr><tr><th scope="row">Broken seal and short quantity</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xa40842babdc67579f897ec2cd3e0f22fe6352e48cb40b0268be1e32628fa17d8" target="_blank" rel="noopener"><span class="mono">0xa40842ba…17d8</span></a></td></tr></tbody></table></div><p class="source">Contract <a href="https://sepolia.etherscan.io/address/0x1D5865f224DAf891b04bC0c139f41585398E93f9" target="_blank" rel="noopener">0x1D5865f2…93f9</a>. <a href="explorer.html">Open the full Explorer</a>.</p>
-      </div>
-    </section>
-    </details>
-    <section class="section" id="technology" aria-labelledby="tc-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="tc-h">Six technologies, one job each</h2><p>A permissioned blockchain, with private reports off-chain.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Technology</th><th scope="col">What it does for us</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Blockchain</th><td data-l="What it does for us">Shared record; proposed validators remove single control</td><td data-l="Status"><span class="status is-ok">Built</span> on Sepolia</td></tr><tr><th scope="row">Smart contracts</th><td data-l="What it does for us">Refuse the wrong holder, seal or quantity</td><td data-l="Status"><span class="status is-ok">Built</span></td></tr><tr><th scope="row">API</th><td data-l="What it does for us">Connects stock, lab and ERAI systems</td><td data-l="Status">Simulated below</td></tr><tr><th scope="row">Cloud computing</th><td data-l="What it does for us">Hosts the API and encrypted reports</td><td data-l="Status">Planned</td></tr><tr><th scope="row">AI and machine learning</th><td data-l="What it does for us">Flags unusual trading; Cybord checks part images</td><td data-l="Status">Planned</td></tr><tr><th scope="row">Data analytics</th><td data-l="What it does for us">Counts blocked sales and tests avoided</td><td data-l="Status">Planned reporting</td></tr></tbody></table></div>
-      </div>
-    </section>
-    <section class="section" id="database" aria-labelledby="database-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="database-h">Why not one database?</h2><p>Four ways to hold the same records.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Question</th><th scope="col">One database</th><th scope="col">Signed audit log</th><th scope="col">Public chain</th><th scope="col">Members’ chain (ours)</th></tr></thead><tbody><tr><th scope="row">Who could rewrite history?</th><td data-l="One database">Its operator</td><td data-l="Signed audit log">Operator, if nobody keeps copies</td><td data-l="Public chain">Very hard</td><td data-l="Members’ chain (ours)">A validator majority together</td></tr><tr><th scope="row">Do rivals trust one firm?</th><td data-l="One database">Yes</td><td data-l="Signed audit log">Mostly</td><td data-l="Public chain">No</td><td data-l="Members’ chain (ours)">No</td></tr><tr><th scope="row">Who sees business activity?</th><td data-l="One database">The operator</td><td data-l="Signed audit log">The operator</td><td data-l="Public chain">Everyone</td><td data-l="Members’ chain (ours)">Approved members</td></tr><tr><th scope="row">Cost and effort</th><td data-l="One database">Lowest</td><td data-l="Signed audit log">Low</td><td data-l="Public chain">Fees per write</td><td data-l="Members’ chain (ours)">Highest: members run nodes</td></tr></tbody></table></div>
-      </div>
-    </section>
-    <details class="more container"><summary>Show access, stored data and governance</summary>
-    <section class="section" id="access" aria-labelledby="ac-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="ac-h">Who can get in</h2><p>Writers are approved. Buyers only need an account.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Role</th><th scope="col">How they join</th><th scope="col">Can write</th><th scope="col">Can read</th></tr></thead><tbody><tr><th scope="row">Lab</th><td data-l="How they join">Accreditation checked, members vote</td><td data-l="Can write">Test results</td><td data-l="Can read">Its own reports</td></tr><tr><th scope="row">Distributor</th><td data-l="How they join">Business checked, then authorised</td><td data-l="Can write">Lots and transfers</td><td data-l="Can read">Its own lots</td></tr><tr><th scope="row">Buyer</th><td data-l="How they join">Free account, no vote or node</td><td data-l="Can write">Nothing, until custody passes to them</td><td data-l="Can read">Lots they check</td></tr><tr><th scope="row">Validator</th><td data-l="How they join">Members run nodes</td><td data-l="Can write">Agrees each block</td><td data-l="Can read">Hashes and status</td></tr></tbody></table></div>
-        <p class="source">Proposed for production. Our Sepolia test is public, and already approves distributors and labs.</p>
-      </div>
-    </section>
-    <section class="section" id="onchain" aria-labelledby="d-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="d-h">What goes on-chain</h2><p>Only what a buyer needs to check a lot.</p></div>
-        <div class="card"><table class="stackable">
-          <thead><tr><th scope="col">Data</th><th scope="col">Location</th><th scope="col">Why</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Lot, part and seal IDs</th><td>On-chain, as hashes</td><td>Not readable at a glance. Short codes can be guessed</td></tr>
-            <tr><th scope="row">Holder, quantity and status</th><td>On-chain</td><td>Blocks invalid transfers and splits</td></tr>
-            <tr><th scope="row">Report SHA-256 and lab address</th><td>On-chain</td><td>Exposes any edit to the report</td></tr>
-            <tr><th scope="row">Full AS6171 report</th><td>Off-chain, encrypted</td><td>Protects lab and seller information</td></tr>
-            <tr><th scope="row">Prices and contracts</th><td>Not collected</td><td>Not needed for verification</td></tr>
-          </tbody></table></div>
-      </div>
-    </section>
-    <section class="section" id="governance" aria-labelledby="gov-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="gov-h">Who runs the network</h2><p>Proposed for production.</p></div>
-        <div class="bento c4"><div class="card"><h3>Validators</h3><p>Labs, distributors, buyers and SiliconProof each run a validator.</p></div><div class="card"><h3>Lab admission</h3><p>Members vote in labs whose ISO/IEC 17025 accreditation covers AS6171.</p></div><div class="card"><h3>Wrong reports</h3><p>The lab revokes the report and issues another, keeping both.</p></div><div class="card"><h3>Disputes</h3><p>An uninvolved member panel decides, ordering a re-test if needed.</p></div></div>
-        <p class="muted" style="margin-top: 1.5rem">The Sepolia contract uses one admin key and cannot yet revoke a report.</p>
-      </div>
-    </section>
-    </details>
-    <section class="section" id="proves" aria-labelledby="proves-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="proves-h">What a pass means</h2><p>Read it before accepting a lot.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">A pass shows</th><th scope="col">A pass does not show</th></tr></thead><tbody><tr><th scope="row" data-l="Shows">An approved lab recorded a pass</th><td data-l="A pass does not show">The lab was right</td></tr><tr><th scope="row" data-l="Shows">The seal number matches</th><td data-l="A pass does not show">The seal was never moved</td></tr><tr><th scope="row" data-l="Shows">The seller holds the record</th><td data-l="A pass does not show">Delivery or payment happened</td></tr><tr><th scope="row" data-l="Shows">The report file matches its hash</th><td data-l="A pass does not show">Every chip was tested</td></tr><tr><th scope="row" data-l="Shows">A lab checked the reseal after a split</th><td data-l="A pass does not show">Every part inside was re-tested</td></tr></tbody></table></div>
-      </div>
-    </section>
-    <section class="section" id="settlement" aria-labelledby="st-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="st-h">Like securities settlement</h2><p>The same three steps, applied to a chip lot.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Step</th><th scope="col">In securities</th><th scope="col">In SiliconProof</th></tr></thead><tbody><tr><th scope="row">Trade</th><td data-l="In securities">Buyer and seller agree</td><td data-l="In SiliconProof">Distributor offers a lot</td></tr><tr><th scope="row">Clearing</th><td data-l="In securities">Both sides are confirmed</td><td data-l="In SiliconProof">Holder, seal, quantity and lab evidence checked</td></tr><tr><th scope="row">Settlement</th><td data-l="In securities">Asset and payment swap</td><td data-l="In SiliconProof">Custody transfers; payment on verify is proposed</td></tr></tbody></table></div>
-        <div class="bento c3 after-table"><div class="card"><h3>Project Ubin</h3><p>MAS tested <a href="https://www.mas.gov.sg/schemes-and-initiatives/project-ubin" target="_blank" rel="noopener">delivery versus payment</a> on blockchain.</p></div><div class="card"><h3>Project Orchid</h3><p><a href="https://www.mas.gov.sg/schemes-and-initiatives/project-orchid" target="_blank" rel="noopener">Purpose Bound Money</a> sets conditions on spending.</p></div><div class="card"><h3>Our next step</h3><p>Release a buyer’s payment only when the lot verifies.</p></div></div>
+        <div class="head"><h2 id="customers-h">Who we sell to first</h2><p>Our proposal, narrow on purpose.</p></div>
+        <div class="bento c3"><article class="card plan"><h3>First seller</h3><p class="price">Independent distributors</p><p class="then">Singapore and Malaysia</p><ul class="checks"><li>Resell open-market chip lots</li><li>Need to show their stock was tested</li></ul></article><article class="card plan"><h3>First buyer</h3><p class="price">Contract manufacturers</p><p class="then">Industrial and medical boards</p><ul class="checks"><li>Buy open-market parts in shortages</li><li>A bad lot stops production</li></ul></article><article class="card plan"><h3>First lab</h3><p class="price">AS6171 test labs</p><p class="then">ISO/IEC 17025 accredited</p><ul class="checks"><li>Already test for counterfeits</li><li>Earn again from each report</li></ul></article></div><p class="source">Why distributors first: they filed 48% of suspect part reports in 2025 (<a href="https://www.erai.com/erai_blog/3192/2025_annual_report" target="_blank" rel="noopener">ERAI</a>).</p>
       </div>
     </section>
     <section class="section" id="compare" aria-labelledby="compare-h">
@@ -218,6 +147,7 @@
         <div class="card share"><h3>Where each US$15 lot fee goes</h3><div class="share-bar"><span>SiliconProof US$5</span><span>Lab US$10</span></div></div>
       </div>
     </section>
+    <details class="more container"><summary>Try the savings calculator</summary>
     <section class="section" id="calculator" aria-labelledby="calc-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="calc-h">Repeat-test cost avoidance</h2><p>Illustrative. Move a slider to compare.</p></div>
@@ -246,31 +176,32 @@
         </div>
       </div>
     </section>
-    <section class="section" id="forecast" aria-labelledby="fc-h">
+    </details>
+    <section class="section" id="sustainability" aria-labelledby="sustainability-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="fc-h">A three-year view</h2><p>Illustrative revenue by customer type, after lab fees.</p></div>
-        <div class="card costbars">
-          <div class="cost-row"><span>2027 pilot</span><div class="cost-bar"><i class="is-sp" style="width:4.6%"></i></div><output>US$22k</output></div>
-          <div class="cost-row"><span>2028 growth</span><div class="cost-bar"><i class="is-sp" style="width:30.8%"></i></div><output>US$144k</output></div>
-          <div class="cost-row"><span>2029 region</span><div class="cost-bar"><i class="is-sp" style="width:100%"></i></div><output>US$467k</output></div>
-        </div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Each month</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th></tr></thead><tbody><tr><th scope="row">Distributors, 20 lots each</th><td data-l="2027">2</td><td data-l="2028">10</td><td data-l="2029">30</td></tr><tr><th scope="row">Buyers: free, regular, frequent</th><td data-l="2027">5, 2, 1</td><td data-l="2028">40, 20, 10</td><td data-l="2029">100, 60, 40</td></tr><tr><th scope="row">Distributor fees</th><td data-l="2027">US$1,598</td><td data-l="2028">US$7,990</td><td data-l="2029">US$23,970</td></tr><tr><th scope="row">Buyer fees</th><td data-l="2027">US$599</td><td data-l="2028">US$5,990</td><td data-l="2029">US$20,960</td></tr><tr><th scope="row">Lab fees, US$10 per report</th><td data-l="2027">US$400</td><td data-l="2028">US$2,000</td><td data-l="2029">US$6,000</td></tr><tr><th scope="row">SiliconProof keeps</th><td data-l="2027">US$1,797</td><td data-l="2028">US$11,980</td><td data-l="2029">US$38,930</td></tr><tr><th scope="row">Assumed running costs</th><td data-l="2027">US$10,000</td><td data-l="2028">US$20,000</td><td data-l="2029">US$30,000</td></tr><tr><th scope="row">Profit or loss</th><td data-l="2027">−US$8,203</td><td data-l="2028">−US$8,020</td><td data-l="2029">+US$8,930</td></tr></tbody></table></div>
-        <p class="source">All inputs are assumptions. At half the 2029 customers we lose about US$10,500 a month. Each listed lot needs one report.</p>
+        <div class="head"><h2 id="sustainability-h">How we stay in business</h2><p>Recurring fees. Assumptions, not forecasts of fact.</p></div>
+        <div class="bento c3"><div class="card"><h3>Monthly subscriptions</h3><p>Distributors and frequent buyers pay every month.</p></div><div class="card"><h3>Per lot and check</h3><p>Income grows with each lot and buyer.</p></div><div class="card"><h3>Low test cost to us</h3><p>Labs do the testing. We never buy equipment.</p></div></div><div class="card costbars after-table"><div class="cost-row"><span>2027</span><div class="cost-bar"><i class="is-sp" style="width:1.6%"></i></div><output>US$22k</output></div><div class="cost-row"><span>2028</span><div class="cost-bar"><i class="is-sp" style="width:10.8%"></i></div><output>US$144k</output></div><div class="cost-row"><span>2029</span><div class="cost-bar"><i class="is-sp" style="width:35.1%"></i></div><output>US$467k</output></div><div class="cost-row"><span>2030</span><div class="cost-bar"><i class="is-sp" style="width:60.8%"></i></div><output>US$809k</output></div><div class="cost-row"><span>2031</span><div class="cost-bar"><i class="is-sp" style="width:100.0%"></i></div><output>US$1.33m</output></div><p class="source">Yearly revenue after lab fees, at today’s prices.</p></div><div class="card compare after-table"><table class="stackable"><thead><tr><th scope="col">Year end</th><th scope="col">Distributors</th><th scope="col">Buyers</th><th scope="col">Profit or loss that year</th><th scope="col">Running total</th></tr></thead><tbody><tr><th scope="row">2027</th><td data-l="Distributors">2</td><td data-l="Buyers">8</td><td data-l="Profit or loss that year">−US$98k</td><td data-l="Running total">−US$98k</td></tr><tr><th scope="row">2028</th><td data-l="Distributors">10</td><td data-l="Buyers">70</td><td data-l="Profit or loss that year">−US$96k</td><td data-l="Running total">−US$195k</td></tr><tr><th scope="row">2029</th><td data-l="Distributors">30</td><td data-l="Buyers">200</td><td data-l="Profit or loss that year">US$107k</td><td data-l="Running total">−US$88k</td></tr><tr><th scope="row">2030</th><td data-l="Distributors">50</td><td data-l="Buyers">360</td><td data-l="Profit or loss that year">US$329k</td><td data-l="Running total">US$241k</td></tr><tr><th scope="row">2031</th><td data-l="Distributors">80</td><td data-l="Buyers">600</td><td data-l="Profit or loss that year">US$670k</td><td data-l="Running total">US$911k</td></tr></tbody></table></div><p class="source">Assumed running costs: US$10k, 20k, 30k, 40k, 55k a month. No customer loss modelled. We need about US$195k of funding before break-even; source undecided.</p>
       </div>
     </section>
-    <section class="section" id="cash" aria-labelledby="cash-h">
+    <section class="section" id="roadmap" aria-labelledby="roadmap-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="cash-h">Losses before break-even</h2><p>Running total from the assumptions above. Funding undecided.</p></div>
-        <div class="card ev ev-neg"><div class="ev-row"><span>End 2027</span><div class="ev-track"><i class="r" style="width:50.5%"></i></div><b>−US$98k</b></div><div class="ev-row"><span>End 2028</span><div class="ev-track"><i class="r" style="width:100%"></i></div><b>−US$195k</b></div><div class="ev-row"><span>End 2029</span><div class="ev-track"><i class="r" style="width:45%"></i></div><b>−US$88k</b></div><p class="ev-take">We need about US$195k of funding. 2029 recovers part of it.</p><p class="source">Monthly result × 12, added up. Excludes set-up costs.</p></div>
+        <div class="head"><h2 id="roadmap-h">Roadmap from Q1 2027</h2><p>Proposed quarters, then yearly targets.</p></div>
+        <div class="card gantt" role="table" aria-label="Roadmap by quarter"><div class="g-row g-years"><span></span><b style="grid-column:2/span 4">2027</b><b style="grid-column:6/span 4">2028</b></div><div class="g-row g-head"><span>Work</span><b>Q1</b><b>Q2</b><b>Q3</b><b>Q4</b><b>Q1</b><b>Q2</b><b>Q3</b><b>Q4</b></div><div class="g-row"><span>Interviews and lab quotes</span><i style="grid-column:2/3"><em>Q1 2027</em></i></div><div class="g-row"><span>Legal review, payment partner</span><i style="grid-column:2/5"><em>Q1 2027 to Q3 2027</em></i></div><div class="g-row"><span>Members’ network and app</span><i style="grid-column:3/5"><em>Q2 2027 to Q3 2027</em></i></div><div class="g-row"><span>Pilot: 1 lab, 2 distributors, 8 buyers</span><i style="grid-column:4/6"><em>Q3 2027 to Q4 2027</em></i></div><div class="g-row"><span>Re-audit of the production contract</span><i style="grid-column:4/6"><em>Q3 2027 to Q4 2027</em></i></div><div class="g-row"><span>Launch in Singapore</span><i style="grid-column:6/7"><em>Q1 2028</em></i></div><div class="g-row"><span>Expand to Malaysia</span><i style="grid-column:7/9"><em>Q2 2028 to Q3 2028</em></i></div><div class="g-row"><span>ERAI and stock-system links</span><i style="grid-column:7/10"><em>Q2 2028 to Q4 2028</em></i></div><div class="g-row"><span>Pay when verified, with partner</span><i style="grid-column:8/10"><em>Q3 2028 to Q4 2028</em></i></div></div><div class="bento c3 after-table"><div class="card"><h3>2029</h3><p>30 distributors, 200 buyers. AI risk flags.</p></div><div class="card"><h3>2030</h3><p>50 distributors, 360 buyers. Wider Southeast Asia.</p></div><div class="card"><h3>2031</h3><p>80 distributors, 600 buyers.</p></div></div>
       </div>
     </section>
+    <section class="section" id="legal" aria-labelledby="legal-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="legal-h">Legal and regulation</h2><p>Our reading for Singapore, not legal advice.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Rule</th><th scope="col">Where it touches us</th><th scope="col">What we plan</th></tr></thead><tbody><tr><th scope="row"><a href="https://sso.agc.gov.sg/Act/PSA2019" target="_blank" rel="noopener">Payment Services Act</a></th><td data-l="Where it touches us">Holding or moving buyers’ money can need a MAS licence</td><td data-l="What we plan">Use a licensed partner for pay-when-verified</td></tr><tr><th scope="row"><a href="https://sso.agc.gov.sg/Act/PDPA2012" target="_blank" rel="noopener">Personal Data Protection Act</a></th><td data-l="Where it touches us">Accounts hold staff names and contacts</td><td data-l="What we plan">Consent, access limits, no personal data on-chain</td></tr><tr><th scope="row"><a href="https://sso.agc.gov.sg/Act/ETA2010" target="_blank" rel="noopener">Electronic Transactions Act</a></th><td data-l="Where it touches us">Records and signatures are electronic</td><td data-l="What we plan">Terms that members accept them</td></tr><tr><th scope="row"><a href="https://sso.agc.gov.sg/Act/SGCA2002" target="_blank" rel="noopener">Strategic Goods (Control) Act</a></th><td data-l="Where it touches us">Some integrated circuits are controlled goods</td><td data-l="What we plan">Sellers declare permits; we screen part numbers</td></tr><tr><th scope="row"><a href="https://sso.agc.gov.sg/Act/TMA1998" target="_blank" rel="noopener">Trade Marks Act</a></th><td data-l="Where it touches us">Counterfeit parts carry copied brands</td><td data-l="What we plan">Flag, keep evidence, support reporting</td></tr><tr><th scope="row">Liability and contracts</th><td data-l="Where it touches us">A buyer may blame us for a wrong lab result</td><td data-l="What we plan">Terms: labs own their results; insurance</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <details class="more container"><summary>Show strengths, weaknesses and open questions</summary>
     <section class="section" id="swot" aria-labelledby="sw-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="sw-h">Strengths, weaknesses, opportunities, threats</h2></div>
         <div class="bento c2"><article class="card plan"><h3>Strengths</h3><ul class="checks"><li>Working contract with public transactions</li><li>Lab evidence follows each lot</li><li>Buyers check with a free account</li></ul></article><article class="card plan"><h3>Weaknesses</h3><ul class="checks warn"><li>No pilot customers yet</li><li>Relies on honest accredited labs</li><li>A real seal can be moved</li></ul></article><article class="card plan"><h3>Opportunities</h3><ul class="checks"><li>Memory shortage raises fake risk</li><li>Ledger standards such as SEMI T26</li><li>Proposed green-finance reporting</li></ul></article><article class="card plan"><h3>Threats</h3><ul class="checks warn"><li>Large platforms add resale tracking</li><li>Firms or labs decline to join</li><li>Buyers stay with authorised distributors</li></ul></article></div>
       </div>
     </section>
-    <details class="more container"><summary>Show what we cannot prove yet</summary>
     <section class="section" id="unknowns" aria-labelledby="unknowns-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="unknowns-h">What this cannot show</h2><p>Gaps we must close with customers.</p></div>
@@ -287,7 +218,7 @@
     <section class="section" id="history" aria-labelledby="hi-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="hi-h">Our history</h2><p>From a problem to a working contract.</p></div>
-        <ol class="bento c3 steps"><li class="card"><p class="mono step-no">Oct 2026</p><h3>Founded</h3><p>A team starts on counterfeit chips.</p></li><li class="card"><p class="mono step-no">4 Dec 2026</p><h3>First website</h3><p>The idea goes online.</p></li><li class="card"><p class="mono step-no">28 Dec 2026</p><h3>Contract deployed</h3><p>Ten transactions mined on Sepolia.</p></li></ol>
+        <ol class="bento c3 steps"><li class="card"><p class="mono step-no">Oct 2026</p><h3>Founded</h3><p>A team starts on counterfeit chips.</p></li><li class="card"><p class="mono step-no">4 Dec 2026</p><h3>First website</h3><p>The idea goes online.</p></li><li class="card"><p class="mono step-no">28–30 Dec 2026</p><h3>Contract deployed</h3><p>Now re-checks every split lot.</p></li></ol>
       </div>
     </section>
     <section class="section" id="esg" aria-labelledby="e-h">
@@ -297,12 +228,6 @@
         
 <div class="bento c4 after-table"><div class="card"><h3>1. Check recorded</h3><p>A buyer reuses an earlier lab test.</p></div><div class="card"><h3>2. Tests counted</h3><p>Analytics totals the repeat tests avoided.</p></div><div class="card"><h3>3. Evidence shared</h3><p>The firm exports a dated record.</p></div><div class="card"><h3>4. Lender reviews</h3><p>Proposed input for a green loan.</p></div></div>
         <p class="source"><a href="#plans">Estimate the tests avoided</a></p>
-      </div>
-    </section>
-    <section class="section" id="roadmap" aria-labelledby="rm-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="rm-h">Roadmap and targets</h2><p>Proposed, with numbers we can be held to.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Year</th><th scope="col">Goal</th><th scope="col">Target</th></tr></thead><tbody><tr><th scope="row">2027</th><td data-l="Goal">Pilot: 1 lab, 2 distributors, 1 buyer</td><td data-l="Target">2 distributors, 8 buyers</td></tr><tr><th scope="row">2028</th><td data-l="Goal">Besu network and ERAI screening</td><td data-l="Target">10 distributors, 70 buyers</td></tr><tr><th scope="row">2029</th><td data-l="Goal">Southeast Asia and AI risk flags</td><td data-l="Target">30 distributors, 200 buyers</td></tr></tbody></table></div>
       </div>
     </section>
     <section class="section" id="partners" aria-labelledby="pa-h">
@@ -324,26 +249,28 @@
         <div class="card challenges"><table class="stackable">
           <thead><tr><th scope="col">Challenge</th><th scope="col">What we changed</th><th scope="col">Evidence</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Private reports, shared ledger</th><td>Only the report hash goes on-chain</td><td><a href="#technology">On-chain data</a></td></tr>
+            <tr><th scope="row">Private reports, shared ledger</th><td>Only the report hash goes on-chain</td><td><a href="technology.html#technology">On-chain data</a></td></tr>
             <tr><th scope="row">Records vanished without scripts</th><td>All eight now sit in the page</td><td><a href="https://github.com/arthursoon/Siliconproof/pull/15" target="_blank" rel="noopener">Pull request 15</a></td></tr>
             <tr><th scope="row">Old styles broke new pages</th><td>Every style and script file is versioned</td><td><a href="https://github.com/arthursoon/Siliconproof/pull/13" target="_blank" rel="noopener">Pull request 13</a></td></tr>
           </tbody></table></div>
       </div>
     </section>
+    <div class="container next-page"><a class="btn btn-primary btn-large" href="technology.html">See the technology and live proof</a></div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <ul class="footer-nav">
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#how">Solution</a></li>
-        <li><a href="#try">Demo</a></li>
-        <li><a href="#technology">Technology</a></li>
-        <li><a href="#compare">Compare</a></li>
-        <li><a href="#plans">Pricing</a></li>
-        <li><a href="#about">Company</a></li>
-        <li><a href="explorer.html">Explorer</a></li>
-        <li><a href="references.html">References</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#how">Solution</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#plans">Pricing</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#legal">Legal</a></li>
+          <li><a href="#about">Company</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="explorer.html">Explorer</a></li>
+          <li><a href="references.html">References</a></li>
       </ul>
       <a class="footer-qr" href="https://verify-silicon-flow.base44.app">
         <img src="assets/img/qr-app.svg" alt="QR code to the SiliconProof app" width="132" height="132" loading="lazy">
@@ -372,11 +299,10 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261230k"></script>
-  <script src="js/poc-data.js?v=20261230k"></script>
-  <script src="js/rpc.js?v=20261230k"></script>
-  <script src="js/sepolia.js?v=20261230k"></script>
-  <script src="js/console.js?v=20261230k"></script>
-  <script src="js/demos.js?v=20261230k"></script>
+  <script src="js/app.js?v=20261230m"></script>
+  <script src="js/poc-data.js?v=20261230m"></script>
+  <script src="js/rpc.js?v=20261230m"></script>
+  <script src="js/sepolia.js?v=20261230m"></script>
+  <script src="js/demos.js?v=20261230m"></script>
 </body>
 </html>
