@@ -21,7 +21,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 
 ## Look
 - Dark: `#05070E` canvas with a 48px grid, `#0B0F1A` cards (`.card`) with an 8% white hairline, a 1px specular top edge (no pointer glow on hover). A soft emerald glow sits behind heroes only.
-- Emerald (`#10B981`, text `#4ADEB0`) is the one accent, on the site and in both films: buttons, links, active states, and verified, confirmed and live status. Button text on emerald is dark (`#03150F`). No blue. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. The three blocked transactions carry an "Attacker" role chip plus the wallet that sent them.
+- Emerald (`#10B981`, text `#4ADEB0`) is the one accent, on the site and in both films: buttons, links, active states, and verified, confirmed and live status. Button text on emerald is dark (`#03150F`). No blue. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. The four blocked transactions carry an "Attacker" role chip plus the wallet that sent them.
 - Fonts: Plus Jakarta Sans for headings (-0.035em), Inter for text, JetBrains Mono with tabular numbers for lot IDs, hashes, blocks and addresses (Google Fonts).
 - Headings: 6 words at most. Sublines: 12 words at most. At least 100px between sections.
 - No geographic maps, except the Southeast Asia globe in `journey/`.
@@ -32,11 +32,12 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Fictional company names only. No "demo" or "fictional" pills or banners; no footer disclaimer either (removed at Arthur's request, 29 Dec 2026). The simulated network is identified by its section heading.
 
 ## Pages (shared header nav, one "Verify a Lot" button and footer on every page, except `labels.html`)
-1. `index.html` Platform: hero with lot check and 3D wafer, count-up figures and a ticker of the eight real transactions, the product console (lots, lot panel, seal check, role switch), the handover-gap chain, overview film, sandbox (split a lot, break a seal, change one letter), competitor comparison, closing call to action.
-- Nav order: Platform, Evidence (evidence.html, sourced charts with their limits), Architecture, Sepolia Explorer, Compare, Pricing, Company; each page ends with a "Next" link. `references.html` (footer only) lists every outside source: add one there whenever a page cites it.
+1. `index.html` Platform: hero with lot check and 3D wafer, count-up figures and a ticker of the ten real transactions, the product console (lots, lot panel, seal check, role switch), the handover-gap chain, overview film, sandbox (split a lot, break a seal, change one letter), competitor comparison, closing call to action.
+- One page: index.html holds everything; the header jumps to its sections (Problem, Solution, Demo, Technology, Compare, Pricing, Company). explorer.html and references.html are separate; evidence, architecture, compare, pricing and company .html only redirect. `references.html` lists every outside source: add one there whenever a page cites it.
+- Splitting a lot puts both records in "Re-check needed" until an accredited lab calls approveReseal.
 - `compare.html` Compare: choose an alternative, side-by-side table, cost of a repeat test. Say "Not stated" unless the company\'s own page supports a claim.
 2. `architecture.html` Architecture: system design (Besu for production, Sepolia for the PoC), what goes on-chain, real report hash test, simulated inventory sync.
-3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the eight real transactions with an inspector drawer, the walkthrough film, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
+3. `explorer.html` Sepolia Explorer ("SiliconProof Scan"): live telemetry, the ten real transactions with an inspector drawer, the walkthrough film, the seal scanner, then the "Simulated network" section. Simulated views use the URL hash (`#lot/LOT-A7`, `#tx/0x…`, `#addr/0x…`, `#block/123`).
 4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, paid a flat US$10 per report, pass or fail, out of the US$15 lot fee. Production is members-only: labs and distributors are approved, buyers need only an account. Calculator (illustrative).
 5. `company.html` Company: background, vision, ESG and green finance, planned integrations, team of six (placeholders until the group confirms), team collaboration and challenges overcome. List only challenges with evidence.
 6. `labels.html` Two box labels with QR codes (`assets/img/qr-box-*.svg`, full `?lot=&seal=` links to the Base44 app): one A4 sheet in print, side by side on a large screen. Never link to it from the site, and never say on it which box is fake.

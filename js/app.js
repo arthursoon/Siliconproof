@@ -225,3 +225,13 @@
     copyBtn: copyBtn
   };
 })();
+
+// Jumping to a folded section opens it first (open folded section).
+(function () {
+  function openHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1)), d = t && t.closest("details");
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openHash);
+  openHash();
+})();

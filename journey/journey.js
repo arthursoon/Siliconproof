@@ -6,22 +6,26 @@
   if (!D) return;
   var by = {};
   D.scenarios.forEach(function (s) { by[s.key] = s; });
+  function code(c) { return c.slice(0, 10) + "…" + c.slice(-4); }      // long seal codes, shortened for the card
+  var LABSEAL = code(by.attest.inputs.newSealId), OPEN = code(by.register.inputs.sealId),
+      PARENT = code(by.split.inputs.newParentSealId), CHIPSEAL = code(by.split.inputs.childSealId), BAD = code(by.seal.inputs.presentedSealId),
+      REPORT = D.reportSha256.slice(0, 8) + "…" + D.reportSha256.slice(-6);
 
   var STEPS = [
     { key: "register", title: "Listed, not yet tested", line: "A distributor registers 1,400 chips. They cannot move yet.",
-      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Awaiting test", "is-wait"], ["Held by", "Distributor"], ["Chips", "1,400"], ["Seal", "SEAL-417007", "mono"], ["Lab report", "None yet"]] },
+      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Awaiting test", "is-wait"], ["Held by", "Distributor"], ["Chips", "1,400"], ["Seal", OPEN, "mono"], ["Lab report", "None yet"]] },
     { key: "attest", title: "A lab signs the evidence", line: "The report’s fingerprint goes on-chain. The lot is now verified.",
-      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Distributor"], ["Chips", "1,400"], ["Seal", "SEAL-417008", "mono"], ["Report hash", "0xe21a32…3d5b7b", "mono"]] },
+      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Distributor"], ["Chips", "1,400"], ["Seal", LABSEAL, "mono"], ["Report hash", REPORT, "mono"]] },
     { key: "transfer", title: "Custody moves with the seal", line: "The seal and full count match, so the broker receives it.",
-      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1,400"], ["Seal", "SEAL-417008", "mono"], ["Sent by", "Distributor"]] },
-    { key: "split", title: "One chip gets its record", line: "1,399 stay in the lot. One leaves as LOT-A7-1.",
-      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1,399"], ["Seal", "SEAL-417009", "mono"], ["LOT-A7-1", "1 chip · SEAL-417010", "mono"]] },
-    { key: "verify", title: "The buyer checks one chip", line: "Report and seal match. Its custody history comes with it.",
-      facts: [["Lot", "LOT-A7-1", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1"], ["Seal", "SEAL-417010", "mono"], ["Checked by", "Buyer"]] },
+      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1,400"], ["Seal", LABSEAL, "mono"], ["Sent by", "Distributor"]] },
+    { key: "split", title: "Opened box, new check", line: "Splitting breaks the seal. Both wait for a lab.",
+      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Re-check needed", "is-wait"], ["Held by", "Broker"], ["Chips", "1,399"], ["Seal", PARENT, "mono"], ["LOT-A7-1", "1 chip · also waiting", "mono"]] },
+    { key: "verify", title: "The buyer checks one chip", line: "A lab checked the reseal. Report and seal match.",
+      facts: [["Lot", "LOT-A7-1", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1"], ["Seal", CHIPSEAL, "mono"], ["Checked by", "Buyer"]] },
     { key: "unauthorized", title: "A second sale is blocked", line: "The distributor no longer holds it. The contract refuses.",
-      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1,399"], ["Seal", "SEAL-417009", "mono"], ["Tried by", "Distributor", "is-bad"]] },
+      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1,399"], ["Seal", PARENT, "mono"], ["Tried by", "Distributor", "is-bad"]] },
     { key: "seal", title: "Broken seal. Sale stopped.", line: "Wrong seal and 200 chips short. Nothing moves.",
-      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1,399"], ["Seal", "SEAL-417009", "mono"], ["Seal shown", "SEAL-000000", "mono is-bad"]] }
+      facts: [["Lot", "LOT-A7", "mono"], ["Status", "Verified", "is-ok"], ["Held by", "Broker"], ["Chips", "1,399"], ["Seal", PARENT, "mono"], ["Seal shown", BAD, "mono is-bad"]] }
   ];
   STEPS.forEach(function (s) { s.tx = by[s.key]; s.blocked = s.tx.status === "reverted"; });
 
@@ -35,7 +39,7 @@
     var el = $("[data-proof]"), r = receipts[i];
     el.classList.toggle("is-live", !!r);
     el.textContent = r === true ? (STEPS[i].blocked ? "Checked on Sepolia just now: reverted" : "Checked on Sepolia just now: succeeded")
-      : "Recorded on 28 Dec 2026";
+      : "Recorded on 30 Dec 2026";
   }
   function check(i) {
     if (!RPC || receipts[i] !== undefined) return;

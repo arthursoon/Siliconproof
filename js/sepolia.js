@@ -49,9 +49,9 @@
     var setup = function (i) { return d.setup[d.setup.length - i]; };
     return {
       "LOT-A7": { status: "Verified", units: sp.outputs.parentRemaining, qty: num(sp.outputs.parentRemaining) + " of " + num(sp.outputs.total) + " chips", holder: s.transfer.outputs.holder, lab: s.attest.from, report: a.reportSha256, seal: sp.inputs.newParentSealId,
-        trail: start.concat([["One chip split off", sp], ["Repeat sale blocked", s.unauthorized], ["Broken seal blocked", s.seal]]) },
+        trail: start.concat([["One chip split off", sp], ["Lab checks the reseal", d.setup.filter(function (x) { return /remaining/.test(x.label); })[0]], ["Repeat sale blocked", s.unauthorized], ["Broken seal blocked", s.seal]]) },
       "LOT-A7-1": { status: "Verified", units: 1, qty: "1 chip, split from LOT-A7", holder: sp.from, lab: s.attest.from, report: a.reportSha256, seal: sp.inputs.childSealId,
-        trail: start.concat([["Split from LOT-A7", sp], ["Checked by buyer", s.verify]]) },
+        trail: start.concat([["Split from LOT-A7", sp], ["Sale blocked until re-check", s.unchecked], ["Lab checks the reseal", s.reseal], ["Checked by buyer", s.verify]]) },
       "LOT-C2": { status: "Rejected", units: s.rejected.inputs.quantity, qty: num(s.rejected.inputs.quantity) + " chips", holder: s.rejected.from, lab: d.roles.lab, report: null, seal: s.rejected.inputs.presentedSealId,
         trail: [["Registered", setup(2)], ["Rejected by lab", setup(1), true], ["Resale blocked", s.rejected]] }
     };
@@ -119,8 +119,8 @@
 
     var LABEL = { lotId: "Lot", part: "Part", quantity: "Quantity", sealId: "Seal", reportSha256: "Report SHA-256", newSealId: "New seal", to: "To", presentedSealId: "Presented seal",
       parentLotId: "Parent lot", childLotId: "Child lot", childQuantity: "Child quantity", childSealId: "Child seal", newParentSealId: "New parent seal", status: "Lot status", holder: "Holder",
-      parentRemaining: "Parent remaining", total: "Total", childStatus: "Child status", lab: "Lab", reportMatches: "Report matches", custodyEvents: "Custody events", revertedWith: "Reverted with", registeredQuantity: "Recorded quantity" };
-    var STATE = { verified: "Verified", verification_required: "Verification required", "true": "Yes" };
+      parentRemaining: "Parent remaining", total: "Total", childStatus: "Child status", parentStatus: "Parent status", lab: "Lab", reportMatches: "Report matches", custodyEvents: "Custody events", revertedWith: "Reverted with", registeredQuantity: "Recorded quantity" };
+    var STATE = { verified: "Verified", verification_required: "Verification required", recheck_required: "Re-check needed", "true": "Yes" };
     function val(v) {
       if (/^0x[0-9a-fA-F]{40}$/.test(v)) return holder(d, v);
       if (typeof v === "number") return '<span class="mono">' + num(v) + "</span>";
@@ -129,8 +129,8 @@
     }
     function list(o) { return "<dl>" + Object.keys(o).map(function (k) { return "<div><dt>" + (LABEL[k] || esc(k)) + "</dt><dd>" + val(o[k]) + "</dd></div>"; }).join("") + "</dl>"; }
 
-    var WALLET = { register: "Distributor", attest: "AS6171 Lab", transfer: "Distributor", split: "Broker", verify: "Buyer", unauthorized: "Distributor", rejected: "Distributor", seal: "Broker" };
-    var WHY = { NotCurrentHolder: "Caller no longer holds this lot.", LotNotVerified: "The lab rejected this lot.", SealMismatch: "The presented seal does not match." };
+    var WALLET = { register: "Distributor", attest: "AS6171 Lab", transfer: "Distributor", split: "Broker", unchecked: "Broker", reseal: "AS6171 Lab", verify: "Buyer", unauthorized: "Distributor", rejected: "Distributor", seal: "Broker" };
+    var WHY = { NotCurrentHolder: "Caller no longer holds this lot.", LotNotVerified: "Not verified: rejected, or awaiting a re-check.", SealMismatch: "The presented seal does not match." };
     function result(s) { return s.type === "blocked" ? '<span class="status is-bad">Blocked</span>' : '<span class="status is-ok">Confirmed</span>'; }
     function role(s) {
       var bad = s.type === "blocked", name = bad ? "Attacker" : WALLET[s.key];
@@ -219,7 +219,7 @@
       a7: ["LOT-A7", d.by.split.inputs.newParentSealId, null], chip: ["LOT-A7-1", d.by.split.inputs.childSealId, null],
       old: ["LOT-A7", d.by.split.inputs.presentedSealId, "SealMismatch"], c2: ["LOT-C2", d.by.rejected.inputs.presentedSealId, "LotNotVerified"]
     };
-    var WHY = { SealMismatch: "Old seal. Do not accept.", LotNotVerified: "Lab rejected. Do not accept.", UnknownLot: "Lot not registered." };
+    var WHY = { SealMismatch: "Old seal. Do not accept.", LotNotVerified: "Not verified. Do not accept.", UnknownLot: "Lot not registered." };
     // The contract checks status, then report, then seal, and stops at the first failure.
     var STOP = { LotNotVerified: 0, UnknownLot: 0, ReportHashMismatch: 1, SealMismatch: 2 };
     var out = phone.querySelector("[data-scan-result]"), label = phone.querySelector("[data-scan-label]"), log = document.querySelector("[data-scan-log]");

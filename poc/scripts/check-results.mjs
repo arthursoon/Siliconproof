@@ -11,7 +11,7 @@ must(JSON.stringify(JSON.parse(read("js/poc-data.js").toString().split("window.P
 const page = read("explorer.html").toString();
 for (const s of r.scenarios) must(page.includes(`data-copy="${s.txHash}"`) && page.includes(s.etherscanUrl), `explorer.html is missing the row for ${s.key}`);
 must(page.includes(r.contractAddress), "explorer.html shows a different contract address");
-must(r.status === "live" && r.scenarios.length === 8, "expected 8 live scenarios");
+must(r.status === "live" && r.scenarios.length === 10, "expected 10 live scenarios");
 if (!fail.length) {
   must((await provider.getCode(r.contractAddress)).length > 2, "no contract code at address");
   must("0x" + createHash("sha256").update(read("poc/evidence/lab-report-LOT-A7.enc")).digest("hex") === r.reportSha256, "report file does not match its hash");

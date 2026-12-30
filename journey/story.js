@@ -15,13 +15,14 @@
     { view: "lot", step: 0, hold: 7, line: "Before paying, the buyer can see it is untested." },
     { view: "lot", step: 1, hold: 7, line: "An accredited lab tests before anything moves." },
     { view: "lot", step: 2, hold: 7, line: "Only a sealed, full lot can move on." },
-    { view: "lot", step: 3, hold: 7, line: "The buyer’s one chip gets its own record." },
-    { view: "lot", step: 4, hold: 7, line: "The buyer checks it before paying." },
+    { view: "lot", step: 3, hold: 7, line: "The box is opened to take one chip." },
+    { view: "lot", step: 3, hold: 8, line: "It cannot be sold again until a lab checks the reseal." },
+    { view: "lot", step: 4, hold: 7, line: "The lab has checked. The buyer verifies before paying." },
     { view: "lot", step: 5, hold: 7, line: "Someone who no longer holds it cannot sell it." },
     { view: "lot", step: 6, hold: 7, line: "An opened, short lot does not get through." },
     { view: "end", scene: "end", hold: 0, title: "Lower risk, not zero.", line: "Lab evidence and custody, checked before you pay." }
   ];
-  var CHAPTERS = [["The region", 0], ["The problem", 1], ["With SiliconProof", 4], ["Result", 12]];
+  var CHAPTERS = [["The region", 0], ["The problem", 1], ["With SiliconProof", 4], ["Result", 13]];
 
   var cap = $("[data-cap]"), say = $("[data-buyer]"), bar = $("[data-storybar]"), play = $("[data-story-play]");
   var chapters = $("[data-chapters]"), reduced = matchMedia("(prefers-reduced-motion: reduce)");

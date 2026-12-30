@@ -61,31 +61,53 @@ test("transfer checks holder, seal and quantity", async () => {
 });
 
 test("splits conserve quantity across generations", async () => {
-  const { c, dist, a, tx, reverts } = await verified();
+  const x = await verified();
+  const { c, dist, a, tx, reverts } = x;
   await reverts(dist, "InvalidQuantity", "splitLot", id("L"), id("C"), 100, id("s1"), id("c"), id("s2"));
   await reverts(dist, "InvalidQuantity", "splitLot", id("L"), id("C"), 0, id("s1"), id("c"), id("s2"));
   await tx(dist, "splitLot", id("L"), id("C"), 10, id("s1"), id("c"), id("s2"));
-  await reverts(dist, "LotAlreadyExists", "splitLot", id("L"), id("C"), 1, id("s2"), id("x"), id("s3"));
+  await reverts(dist, "LotNotVerified", "splitLot", id("L"), id("D"), 1, id("s2"), id("x"), id("s3"));
+  await reverts(dist, "LotNotVerified", "splitLot", id("C"), id("G"), 1, id("c"), id("g"), id("c2"));
+  await tx(x.lab, "approveReseal", id("C"), id("c"), 10);
   await tx(dist, "splitLot", id("C"), id("G"), 1, id("c"), id("g"), id("c2"));
+  await tx(x.lab, "approveReseal", id("L"), id("s2"), 90);
+  await tx(x.lab, "approveReseal", id("G"), id("g"), 1);
   const q = await Promise.all(["L", "C", "G"].map(async (l) => Number((await c.getLot(id(l))).quantity)));
   assert.deepEqual(q, [90, 9, 1]);
   // A later parent transfer must not appear in the grandchild's lineage.
   await tx(dist, "transferCustody", id("L"), a.address, id("s2"), 90);
   const lineage = await c.getLineage(id("G"));
-  assert.deepEqual(lineage.map((e) => Number(e.action)), [0, 1, 4, 5, 4, 5]);
+  assert.deepEqual(lineage.map((e) => Number(e.action)), [0, 1, 4, 5, 6, 4, 5, 6]);
   await tx(a, "recordVerification", id("G"), H, id("g"));
   await reverts(a, "ReportHashMismatch", "verifyLot", id("G"), id("other"), id("g"));
   await reverts(a, "SealMismatch", "verifyLot", id("G"), H, id("other"));
 });
 
-test("full eight-scenario run mines three reverted attacks", async () => {
+test("full ten-scenario run mines four reverted attacks", async () => {
   const secret = "0x" + "11".repeat(32);
   const admin = new ethers.Wallet(secret, provider);
   await (await signers[0].sendTransaction({ to: admin.address, value: ethers.parseEther("10") })).wait();
   const r = await runPoc({ provider, admin, persist: false });
-  assert.deepEqual(r.scenarios.map((s) => s.status), [...Array(5).fill("success"), ...Array(3).fill("reverted")]);
-  assert.deepEqual(r.scenarios.slice(5).map((s) => s.revert.error), ["NotCurrentHolder", "LotNotVerified", "SealMismatch"]);
+  assert.deepEqual(r.scenarios.map((s) => s.status), ["success", "success", "success", "success", "reverted", "success", "success", "reverted", "reverted", "reverted"]);
+  assert.deepEqual(r.scenarios.filter((s) => s.revert).map((s) => s.revert.error), ["LotNotVerified", "NotCurrentHolder", "LotNotVerified", "SealMismatch"]);
   assert.equal(r.scenarios[3].outputs.total, 1400);
   assert.equal(new Set([r.deployer, ...Object.values(r.roles)]).size, 5);
-  assert.equal(new Set(r.scenarios.map((s) => s.txHash)).size, 8);
+  assert.equal(new Set(r.scenarios.map((s) => s.txHash)).size, 10);
+});
+
+test("a split lot cannot move until a lab approves the reseal", async () => {
+  const { c, dist, lab, a, tx, reverts } = await verified();
+  await tx(dist, "splitLot", id("L"), id("C"), 10, id("s1"), id("c"), id("s2"));
+  await reverts(dist, "LotNotVerified", "transferCustody", id("C"), a.address, id("c"), 10);
+  await reverts(dist, "LotNotVerified", "transferCustody", id("L"), a.address, id("s2"), 90);
+  await reverts(a, "LotNotVerified", "verifyLot", id("C"), H, id("c"));
+  await reverts(dist, "NotAccreditedLab", "approveReseal", id("C"), id("c"), 10);
+  await reverts(lab, "SealMismatch", "approveReseal", id("C"), id("wrong"), 10);
+  await reverts(lab, "QuantityMismatch", "approveReseal", id("C"), id("c"), 9);
+  await reverts(lab, "LotNotPending", "attestLot", id("C"), H, id("z"));
+  await tx(lab, "approveReseal", id("C"), id("c"), 10);
+  await reverts(lab, "LotNotAwaitingRecheck", "approveReseal", id("C"), id("c"), 10);
+  await tx(dist, "transferCustody", id("C"), a.address, id("c"), 10);
+  await tx(lab, "rejectLot", id("L"), H);
+  assert.equal(Number((await c.getLot(id("L"))).status), 3);
 });

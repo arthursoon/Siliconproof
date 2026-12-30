@@ -11,7 +11,9 @@ const LAB_REPORT = {
   lot: "LOT-A7", part: "DEMO-MCU-32F4", quantity: 1400, method: "AS6171-style test plan",
   tests: ["External visual inspection", "X-ray", "XRF", "Decapsulation", "Electrical test"], result: "PASS",
 };
-export const STATUS = ["none", "verification_required", "verified", "rejected"];
+export const STATUS = ["none", "verification_required", "verified", "rejected", "recheck_required"];
+/** Long random seal codes, so a public hash cannot be guessed back into the code. */
+const sealCode = () => "SEAL-" + randomBytes(10).toString("hex").toUpperCase().match(/.{5}/g).join("-");
 
 /** SHA-256 of the AES-256-GCM encrypted report. Created once, then reused; the key stays in poc/.report-key (gitignored). */
 export function reportHash({ persist }) {
@@ -38,7 +40,7 @@ export async function roleStipend(provider) {
   return (maxFeePerGas ?? gasPrice * 2n) * 15_000_000n;
 }
 
-/** Deploys the registry and mines all eight scenarios. */
+/** Deploys the registry and mines all ten scenarios. */
 export async function runPoc({ provider, admin, persist, log = () => {} }) {
   const { abi, bytecode } = loadArtifact();
   const iface = new ethers.Interface(abi);
@@ -90,7 +92,7 @@ export async function runPoc({ provider, admin, persist, log = () => {} }) {
 
   const L1 = "LOT-A7", CHIP = "LOT-A7-1", L2 = "LOT-C2";
   const PART = "DEMO-MCU-32F4";
-  const S = { open: "SEAL-417007", lab: "SEAL-417008", parent: "SEAL-417009", chip: "SEAL-417010", bad: "SEAL-000000", open2: "SEAL-552190" };
+  const S = { open: sealCode(), lab: sealCode(), parent: sealCode(), chip: sealCode(), bad: sealCode(), open2: sealCode() };
   const scenarios = [];
 
   const scenario = async (meta, signer, fn, args, inputs, outputs) => {
@@ -145,16 +147,27 @@ export async function runPoc({ provider, admin, persist, log = () => {} }) {
     broker, "splitLot", [id(L1), id(CHIP), 1, id(S.lab), id(S.chip), id(S.parent)],
     { parentLotId: L1, childLotId: CHIP, childQuantity: 1, presentedSealId: S.lab, childSealId: S.chip, newParentSealId: S.parent },
     async (r) => { const p = await lotState(L1, r), c = await lotState(CHIP, r);
-      return { parentRemaining: p.quantity, childQuantity: c.quantity, total: p.quantity + c.quantity, childStatus: c.status }; });
+      return { parentRemaining: p.quantity, childQuantity: c.quantity, total: p.quantity + c.quantity, childStatus: c.status, parentStatus: p.status }; });
 
-  await scenario({ id: 5, key: "verify", type: "valid", actor: "Buyer", title: "Buyer verifies the chip",
+  await scenario({ id: 5, key: "unchecked", type: "blocked", expectedError: "LotNotVerified", actor: "Broker", title: "Sell before the re-check",
+    summary: "The box was opened and resealed. The broker tries to sell the chip before any lab has checked it, and the status check blocks the sale." },
+    broker, "transferCustody", [id(CHIP), buyer.address, id(S.chip), 1],
+    { lotId: CHIP, to: buyer.address, presentedSealId: S.chip, quantity: 1 }, {});
+
+  await scenario({ id: 6, key: "reseal", type: "valid", actor: "Accredited lab", title: "Lab checks the reseal",
+    summary: "The lab confirms the new seal and count on the split-off chip. Only now can it be sold." },
+    lab, "approveReseal", [id(CHIP), id(S.chip), 1],
+    { lotId: CHIP, presentedSealId: S.chip, quantity: 1 }, (r) => lotState(CHIP, r));
+  await doSetup("Lab checks the remaining 1,399", lab, call("approveReseal", [id(L1), id(S.parent), 1399]));
+
+  await scenario({ id: 7, key: "verify", type: "valid", actor: "Buyer", title: "Buyer verifies the chip",
     summary: "A buyer checks one chip against its report hash and seal, and sees its lab attestation and full custody lineage." },
     buyer, "recordVerification", [id(CHIP), report, id(S.chip)],
     { lotId: CHIP, reportSha256: report, sealId: S.chip },
     async (r) => { const [l, c] = await reg.verifyLot(id(CHIP), report, id(S.chip), { blockTag: r.blockNumber });
       return { status: STATUS[Number(l.status)], lab: l.lab, reportMatches: l.reportSha256 === report, custodyEvents: c.length }; });
 
-  await scenario({ id: 6, key: "unauthorized", type: "blocked", expectedError: "NotCurrentHolder", actor: "Independent distributor (no longer the holder)", title: "Unauthorized seller transfer",
+  await scenario({ id: 8, key: "unauthorized", type: "blocked", expectedError: "NotCurrentHolder", actor: "Independent distributor (no longer the holder)", title: "Unauthorized seller transfer",
     summary: "The distributor already sold this lot to the broker, then tries to sell it again with valid seal details. The holder check rejects it." },
     distributor, "transferCustody", [id(L1), buyer.address, id(S.parent), 1399],
     { lotId: L1, to: buyer.address, presentedSealId: S.parent, quantity: 1399 }, {});
@@ -162,12 +175,12 @@ export async function runPoc({ provider, admin, persist, log = () => {} }) {
   await doSetup("Register suspect lot LOT-C2", distributor, call("registerLot", [id(L2), id(PART), 160, id(S.open2)]));
   await doSetup("Lab rejects LOT-C2", lab, call("rejectLot", [id(L2), rejectReport]));
 
-  await scenario({ id: 7, key: "rejected", type: "blocked", expectedError: "LotNotVerified", actor: "Independent distributor", title: "Resale of a scrapped lot",
+  await scenario({ id: 9, key: "rejected", type: "blocked", expectedError: "LotNotVerified", actor: "Independent distributor", title: "Resale of a scrapped lot",
     summary: "The lab rejected this lot for scrap. Its holder tries to sell it anyway, and the status check blocks the sale." },
     distributor, "transferCustody", [id(L2), buyer.address, id(S.open2), 160],
     { lotId: L2, to: buyer.address, presentedSealId: S.open2, quantity: 160 }, {});
 
-  await scenario({ id: 8, key: "seal", type: "blocked", expectedError: "SealMismatch", actor: "Broker", title: "Broken seal and short quantity",
+  await scenario({ id: 10, key: "seal", type: "blocked", expectedError: "SealMismatch", actor: "Broker", title: "Broken seal and short quantity",
     summary: "The real holder ships with a broken seal and 200 units missing. The seal check fails first and stops the transfer." },
     broker, "transferCustody", [id(L1), buyer.address, id(S.bad), 1199],
     { lotId: L1, to: buyer.address, presentedSealId: S.bad, quantity: 1199, registeredQuantity: 1399 }, {});

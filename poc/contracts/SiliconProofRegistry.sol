@@ -6,8 +6,8 @@ pragma solidity 0.8.28;
 /// @dev Only identifiers and hashes are stored. Lab reports stay encrypted off-chain;
 ///      the SHA-256 digest of the encrypted file is anchored here.
 contract SiliconProofRegistry {
-    enum Status { None, VerificationRequired, Verified, Rejected }
-    enum Action { Registered, Attested, RejectedByLab, Transferred, SplitFrom, SplitInto }
+    enum Status { None, VerificationRequired, Verified, Rejected, RecheckRequired }
+    enum Action { Registered, Attested, RejectedByLab, Transferred, SplitFrom, SplitInto, ResealApproved }
 
     struct Lot {
         Status status;
@@ -43,6 +43,7 @@ contract SiliconProofRegistry {
     event LotRejected(bytes32 indexed lotId, address indexed lab, bytes32 reportSha256);
     event CustodyTransferred(bytes32 indexed lotId, address indexed from, address indexed to, uint64 quantity, bytes32 sealHash);
     event LotSplit(bytes32 indexed parentId, bytes32 indexed childId, uint64 childQuantity, uint64 parentRemaining);
+    event ResealApproved(bytes32 indexed lotId, address indexed lab, bytes32 sealHash, uint64 quantity);
     event BuyerVerified(bytes32 indexed lotId, address indexed buyer, address indexed lab, bytes32 reportSha256, uint256 custodyEvents);
 
     error NotAdmin();
@@ -53,6 +54,7 @@ contract SiliconProofRegistry {
     error UnknownLot(bytes32 lotId);
     error LotNotPending(bytes32 lotId, Status status);
     error LotNotVerified(bytes32 lotId, Status status);
+    error LotNotAwaitingRecheck(bytes32 lotId, Status status);
     error SealMismatch(bytes32 expected, bytes32 presented);
     error QuantityMismatch(uint64 expected, uint64 presented);
     error ReportHashMismatch(bytes32 expected, bytes32 presented);
@@ -96,6 +98,7 @@ contract SiliconProofRegistry {
 
     /// @notice Scenario 2: an accredited lab anchors the encrypted report hash and reseals the lot.
     function attestLot(bytes32 lotId, bytes32 reportSha256, bytes32 newSealHash) external {
+        if (_lots[lotId].status == Status.RecheckRequired) revert LotNotPending(lotId, Status.RecheckRequired);
         Lot storage lot = _pendingForLab(lotId, reportSha256);
         if (newSealHash == 0) revert InvalidInput();
         lot.status = Status.Verified;
@@ -104,7 +107,7 @@ contract SiliconProofRegistry {
         emit LotAttested(lotId, msg.sender, reportSha256, newSealHash);
     }
 
-    /// @notice An accredited lab rejects a suspect lot. Rejection is permanent.
+    /// @notice An accredited lab rejects a suspect lot, or a reseal it cannot accept. Rejection is permanent.
     function rejectLot(bytes32 lotId, bytes32 reportSha256) external {
         Lot storage lot = _pendingForLab(lotId, reportSha256);
         lot.status = Status.Rejected;
@@ -126,6 +129,7 @@ contract SiliconProofRegistry {
 
     /// @notice Scenario 4: carve a child lot (down to 1 unit) out of a verified parent.
     /// @dev Units leave the parent exactly as they enter the child, so the total is conserved.
+    ///      Opening a box breaks the lab's seal, so both records wait for a lab to check the reseal.
     function splitLot(
         bytes32 parentId,
         bytes32 childId,
@@ -140,11 +144,12 @@ contract SiliconProofRegistry {
         if (childQuantity == 0 || childQuantity >= parent.quantity) revert InvalidQuantity();
         if (_lots[childId].status != Status.None) revert LotAlreadyExists(childId);
 
+        parent.status = Status.RecheckRequired;
         parent.quantity -= childQuantity;
         parent.sealHash = newParentSealHash;
 
         Lot storage child = _lots[childId];
-        child.status = Status.Verified;
+        child.status = Status.RecheckRequired;
         child.holder = msg.sender;
         child.lab = parent.lab;
         child.quantity = childQuantity;
@@ -157,6 +162,20 @@ contract SiliconProofRegistry {
         _record(parentId, Action.SplitFrom);
         _record(childId, Action.SplitInto);
         emit LotSplit(parentId, childId, childQuantity, parent.quantity);
+    }
+
+    /// @notice An accredited lab confirms the new seal and count after a split. Only then can the lot move.
+    function approveReseal(bytes32 lotId, bytes32 presentedSealHash, uint64 presentedQuantity) external {
+        if (!isAccreditedLab[msg.sender]) revert NotAccreditedLab(msg.sender);
+        Lot storage lot = _lots[lotId];
+        if (lot.status == Status.None) revert UnknownLot(lotId);
+        if (lot.status != Status.RecheckRequired) revert LotNotAwaitingRecheck(lotId, lot.status);
+        if (presentedSealHash != lot.sealHash) revert SealMismatch(lot.sealHash, presentedSealHash);
+        if (presentedQuantity != lot.quantity) revert QuantityMismatch(lot.quantity, presentedQuantity);
+
+        lot.status = Status.Verified;
+        _record(lotId, Action.ResealApproved);
+        emit ResealApproved(lotId, msg.sender, presentedSealHash, presentedQuantity);
     }
 
     /// @notice Scenario 5: free read-only check of a lot against the report and seal in the buyer's hands.
@@ -207,7 +226,7 @@ contract SiliconProofRegistry {
         if (!isAccreditedLab[msg.sender]) revert NotAccreditedLab(msg.sender);
         lot = _lots[lotId];
         if (lot.status == Status.None) revert UnknownLot(lotId);
-        if (lot.status != Status.VerificationRequired) revert LotNotPending(lotId, lot.status);
+        if (lot.status != Status.VerificationRequired && lot.status != Status.RecheckRequired) revert LotNotPending(lotId, lot.status);
         if (reportSha256 == 0) revert InvalidInput();
         lot.lab = msg.sender;
         lot.reportSha256 = reportSha256;

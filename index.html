@@ -11,22 +11,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261230h">
+  <link rel="stylesheet" href="css/styles.css?v=20261230k">
   <script type="importmap">
   { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
   } }
   </script>
-  <script type="module" src="js/chip3d.js?v=20261230h"></script>
+  <script type="module" src="js/chip3d.js?v=20261230k"></script>
 </head>
-<body data-page="index">
+<body data-page="one">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="telemetry">
     <div class="container">
-      <span class="rpc" data-rpc="recorded"><i></i><b>SEPOLIA · 8 TRANSACTIONS MINED</b></span>
-      <a class="opt" href="https://sepolia.etherscan.io/address/0xAFe1082EE8a9AFb16Ba735891493fFeDBa4B9cFD" target="_blank" rel="noopener">CONTRACT 0xAFe1…9cFD</a>
+      <span class="rpc" data-rpc="recorded"><i></i><b>SEPOLIA · 10 TRANSACTIONS MINED</b></span>
+      <a class="opt" href="https://sepolia.etherscan.io/address/0x1D5865f224DAf891b04bC0c139f41585398E93f9" target="_blank" rel="noopener">CONTRACT 0x1D58…93f9</a>
     </div>
   </div>
   <header class="site-header">
@@ -34,13 +34,14 @@
       <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#F1F5FB" stroke-width="1.6"/><path d="M8.2 12.3l2.6 2.6 5-5.6" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5" stroke="#F1F5FB" stroke-width="1.4"/></svg><span>SiliconProof</span></a>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="index.html" aria-current="page">Platform</a></li>
-          <li><a href="evidence.html">Evidence</a></li>
-          <li><a href="architecture.html">Architecture</a></li>
-          <li><a href="explorer.html">Sepolia Explorer</a></li>
-          <li><a href="compare.html">Compare</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="company.html">Company</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#how">Solution</a></li>
+          <li><a href="#try">Demo</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#plans">Pricing</a></li>
+          <li><a href="#about">Company</a></li>
+          <li><a href="explorer.html">Explorer</a></li>
         </ul>
       </nav>
       <button class="btn btn-primary needs-js" type="button" data-verify>Verify a Lot</button>
@@ -59,48 +60,11 @@
             <input id="hero-q" type="text" placeholder="Lot ID" autocomplete="off" spellcheck="false" autocapitalize="characters">
             <button class="btn btn-primary" type="submit">Verify a lot</button>
           </form>
-          <div class="btn-row" style="margin-top:.75rem"><a class="btn btn-ghost" href="journey/">Watch the buyer’s story</a></div>
         </div>
         <div class="stage" data-stage data-lot-status="Verified">
           <img class="stage-still" src="assets/img/wafer.webp" width="1800" height="1620" alt="A SiliconProof chip above a finished silicon wafer" fetchpriority="high">
           <canvas id="sp-3d-chip" tabindex="0" role="img" aria-label="3D silicon wafer and chip package"></canvas>
         </div>
-      </div>
-      <div class="container stats"><div class="stat"><strong data-count data-to="1.8" data-decimals="1" data-before="US$" data-after="tn">US$1.8tn</strong><span>global chip sales, whole market</span><small><a href="https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027" target="_blank" rel="noopener">2026 forecast · WSTS Autumn 2026 (Dec&nbsp;2026)</a></small></div><div class="stat"><strong data-count data-to="748">748</strong><span>parts reported to ERAI in 2025</span><small>Source: <a href="https://www.erai.com/erai_blog/3192/2025_annual_report" target="_blank" rel="noopener">ERAI 2025 Annual Report</a>. Down 29.1%, or 7.4% without one 2024 government batch</small></div><div class="stat"><strong data-count data-from="1400" data-to="1" data-after=" chip">1 chip</strong><span>is the smallest lot we track</span><small>From a lot of 1,400</small></div><div class="stat"><strong data-count data-to="8">8</strong><span>transactions on Sepolia</span><small><a href="explorer.html">Open the Explorer</a></small></div></div>
-      <div class="ticker" data-ticker role="region" aria-label="Our eight Sepolia transactions"><a class="ticker-cap mono" href="explorer.html" aria-label="Mined 28 Dec 2026. Open the Explorer">Mined 28 Dec 2026</a><div class="ticker-view"><ul><li><a href="https://sepolia.etherscan.io/tx/0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2" target="_blank" rel="noopener"><span class="status is-ok">Confirmed</span><span>Register open-market lot</span><span class="mono">0x55225ca9…7b3cf2</span></a></li><li><a href="https://sepolia.etherscan.io/tx/0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70" target="_blank" rel="noopener"><span class="status is-ok">Confirmed</span><span>Lab attests report hash</span><span class="mono">0xa61318c4…e60a70</span></a></li><li><a href="https://sepolia.etherscan.io/tx/0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2" target="_blank" rel="noopener"><span class="status is-ok">Confirmed</span><span>Sealed custody transfer</span><span class="mono">0xd20a3ee9…1cead2</span></a></li><li><a href="https://sepolia.etherscan.io/tx/0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce" target="_blank" rel="noopener"><span class="status is-ok">Confirmed</span><span>Split to a single chip</span><span class="mono">0xf2ecb1ff…96d5ce</span></a></li><li><a href="https://sepolia.etherscan.io/tx/0x800795121ccee5d00167932ab6bf13513904970b19dd0559ec0ac1c1a668049f" target="_blank" rel="noopener"><span class="status is-ok">Confirmed</span><span>Buyer verifies the chip</span><span class="mono">0x80079512…68049f</span></a></li><li><a href="https://sepolia.etherscan.io/tx/0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3" target="_blank" rel="noopener"><span class="status is-bad">Blocked</span><span>Unauthorized seller transfer</span><span class="mono">0xb1b81988…19e7b3</span></a></li><li><a href="https://sepolia.etherscan.io/tx/0x0518f9b0d77f71af8fd76e11cda1fdf37fdd583cb0508d23aee33c32f47f8b8c" target="_blank" rel="noopener"><span class="status is-bad">Blocked</span><span>Resale of a rejected lot</span><span class="mono">0x0518f9b0…7f8b8c</span></a></li><li><a href="https://sepolia.etherscan.io/tx/0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e" target="_blank" rel="noopener"><span class="status is-bad">Blocked</span><span>Broken seal and short quantity</span><span class="mono">0x6652155f…b4935e</span></a></li></ul></div><button type="button" class="ticker-pause needs-js" aria-pressed="false">Pause</button></div>
-    </section>
-
-
-
-
-
-
-
-    <section class="section" id="gap" aria-labelledby="gap-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="gap-h">Lab evidence can get lost</h2><p>Used chips resold as new slip through here.</p></div>
-        <div class="card gap" data-gap data-filled="true"><ol class="gap-chain"><li class="gap-link" data-link="labs"><i aria-hidden="true"></i><strong>Labs</strong><span>Test the lot once</span></li><li class="gap-link" data-link="erai"><i aria-hidden="true"></i><strong>ERAI</strong><span>Lists known suspect parts</span></li><li class="gap-link" data-link="data"><i aria-hidden="true"></i><strong>Parts data</strong><span>Checks the part number</span></li><li class="gap-link is-gap" data-link="gap"><i aria-hidden="true"></i><small>The handover gap</small><strong class="with">SiliconProof</strong><span class="with">Seal, holder and lab evidence at every sale</span><strong class="without">Nobody checks</strong><span class="without">The lab evidence is left behind</span></li><li class="gap-link" data-link="ai"><i aria-hidden="true"></i><strong>AI inspection</strong><span>Checks parts at assembly</span></li></ol>
-          <div class="seg needs-js" role="group" aria-label="Compare"><button type="button" data-gap-set="false" aria-pressed="false">Without us</button><button type="button" data-gap-set="true" aria-pressed="true">With SiliconProof</button></div></div>
-      </div>
-    </section>
-    <section class="section" id="why-now" aria-labelledby="now-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="now-h">Why this matters now</h2><p>Six recent developments shape what we build.</p></div>
-        <div class="bento c3"><article class="card news"><p class="mono news-date">Dec 2026</p><h3>Congress passes chip-tracking rules</h3><p>Export controls for AI chips, not resale.</p><p class="source"><a href="https://www.jlcw.org/news/ai-chip-security-measures-congress-commerce-chip-tracking-rule" target="_blank" rel="noopener">JLCW</a></p></article><article class="card news"><p class="mono news-date">Oct 2026</p><h3>Two central banks join BLOOM</h3><p>Our next step: pay when verified.</p><p class="source"><a href="https://www.mas.gov.sg/news/media-releases/2026/mas-bnm-and-bot-partner-with-industry-to-advance-cross-border-settlement-in-digital-money" target="_blank" rel="noopener">MAS</a></p></article><article class="card news"><p class="mono news-date">Jun 2026</p><h3>Fake DDR5 reaches marketplaces</h3><p>Our answer: check the lot before paying.</p><p class="source"><a href="https://www.tomshardware.com/pc-components/dram/counterfeit-g-skill-and-v-color-ddr5-modules-hit-chinese-marketplaces-impacting-company-sales-cheap-contraband-memory-using-identical-pcbs-and-heat-spreaders-almost-impossible-to-spot" target="_blank" rel="noopener">Tom’s Hardware</a></p></article><article class="card news"><p class="mono news-date">May 2026</p><h3>Siemens backs blockchain traceability</h3><p>Our answer: we cover the resale step.</p><p class="source"><a href="https://blogs.sw.siemens.com/electronics-semiconductors/2026/05/04/trusted-traceability-in-the-semiconductor-supply-chain/" target="_blank" rel="noopener">Siemens</a></p></article><article class="card news"><p class="mono news-date">Apr 2026</p><h3>Cybord raises US$7M for inspection</h3><p>AI inspection complements our records.</p><p class="source"><a href="https://www.tamradar.com/funding-rounds/cybord-extended-series-a-7m" target="_blank" rel="noopener">TAMradar</a></p></article><article class="card news"><p class="mono news-date">Sep 2025</p><h3>SEMI publishes T26 ledger standard</h3><p>Our design aims to align with it.</p><p class="source"><a href="https://store-us.semi.org/products/t02600-semi-t26-specification-for-electronic-supply-chain-traceability-using-distributed-ledger-technology-1" target="_blank" rel="noopener">SEMI</a></p></article></div>
-      </div>
-    </section>
-    <section class="section" id="how" aria-labelledby="how-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="how-h">How SiliconProof works</h2><p>One lab test follows the lot through every sale.</p></div>
-        <ol class="bento c4 steps"><li class="card"><p class="mono step-no">01</p><h3>A lab tests</h3><p>An accredited lab tests a sample to AS6171.</p></li><li class="card"><p class="mono step-no">02</p><h3>The report is fingerprinted</h3><p>Its hash goes on-chain. The file stays private.</p></li><li class="card"><p class="mono step-no">03</p><h3>Each sale is checked</h3><p>Holder, seal and quantity must all match.</p></li><li class="card"><p class="mono step-no">04</p><h3>The buyer verifies</h3><p>Scan the box before releasing payment.</p></li></ol>
-        <div class="btn-row after"><a class="btn btn-primary btn-large" href="journey/">Watch the buyer’s story</a><a class="btn btn-ghost btn-large" href="architecture.html">See the architecture</a></div>
-        <p class="source">Proposed next step: the buyer takes custody and payment is released.</p>
-      </div>
-    </section>
-    <section class="section" id="benefits" aria-labelledby="ben-h">
-      <div class="container" data-reveal>
-        <div class="head"><h2 id="ben-h">Who benefits, and how</h2><p>Buyers, sellers and labs each gain.</p></div>
-        <div class="bento c3"><article class="card plan"><h3>Buyers</h3><p>Know before you pay</p><ul class="checks"><li>Check a lot in seconds</li><li>Skip some repeat tests</li><li>Stop rejected lots early</li></ul></article><article class="card plan"><h3>Companies</h3><p>Sell with proof</p><ul class="checks"><li>Verified Seller badge</li><li>Fewer disputes over past handovers</li><li>Stock systems connect by API</li></ul></article><article class="card plan"><h3>Labs</h3><p>Earn after the test</p><ul class="checks"><li>Paid per report, pass or fail</li><li>Full reports stay private</li><li>Re-test work on flagged lots</li></ul></article></div>
       </div>
     </section>
     <section class="section" id="try" aria-labelledby="try-h">
@@ -115,81 +79,270 @@
         </div>
       </div>
     </section>
-    <section class="section" id="custody" aria-labelledby="cust-h">
+    <section class="section" id="watch" aria-labelledby="watch-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="cust-h">From wafer lot to one chip</h2><p>Split it, break it, or change one letter.</p></div>
-        <div data-tabs>
-          <div class="tabs needs-js" role="tablist" aria-label="Sandbox"><button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="true">Split a lot</button><button type="button" role="tab" id="t-breach" aria-controls="p-breach" aria-selected="false" tabindex=-1>Break a seal</button><button type="button" role="tab" id="t-hash" aria-controls="p-hash" aria-selected="false" tabindex=-1>Change one letter</button></div>
-          <div class="card sandbox" role="tabpanel" id="p-split" aria-labelledby="t-split" data-lineage data-at="4">
-            <div class="sandbox-head"><h3>Every unit accounted for</h3><p>The chip keeps its lab evidence.</p></div>
-            <ol class="lineage" aria-label="How LOT-A7 is registered, attested, transferred and split"><li data-step="1"><div class="ln-box"><strong>LOT-A7</strong><span>1,400 units</span><span class="h">SEAL-417007</span></div></li><li data-step="2"><div class="ln-box"><strong>AS6171 lab hash</strong><span>0xe21a…5b7b</span><span class="h">SHA-256 anchored</span></div></li><li data-step="3"><div class="ln-box"><strong>Sealed transfer</strong><span>To the broker</span><span class="h">SEAL-417008</span></div></li><li data-step="4" class="ln-fork"><div class="ln-box done"><strong>LOT-A7-1</strong><span>1 chip</span><span class="h">SEAL-417010</span></div><span class="ln-sum">1 + 1,399 = 1,400</span><div class="ln-box done"><strong>LOT-A7</strong><span>1,399 units</span><span class="h">SEAL-417009</span></div></li></ol>
-            <div class="sandbox-foot"><div class="seg needs-js" aria-label="Lineage steps"><button type="button" data-step-btn="1">Register</button><button type="button" data-step-btn="2">Attest</button><button type="button" data-step-btn="3">Transfer</button><button type="button" data-step-btn="4">Split</button></div><button type="button" class="btn btn-ghost btn-small needs-js" data-replay>Replay</button><span>On Sepolia: <span data-step-proof><a class="mono" href="https://sepolia.etherscan.io/tx/0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce" target="_blank" rel="noopener" aria-label="Open transaction 0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce on Etherscan">0xf2ecb1…d5ce</a></span></span></div>
-          </div>
-          <template data-panel>
-          <div class="card sandbox" role="tabpanel" id="p-breach" aria-labelledby="t-breach" data-quarantine hidden>
-            <div class="sandbox-head"><h3>One bad branch, locked</h3><p>Select any lot to break its seal.</p></div>
-            <div class="q-tree"><div class="q-family"><button type="button" class="q-node" data-lot-node="LOT-A7" data-units="1399"><strong>LOT-A7<span>1,399 units</span></strong><small data-lot-state></small></button><div class="q-kids"><button type="button" class="q-node" data-lot-node="LOT-A7-1" data-units="1"><strong>LOT-A7-1<span>1 chip</span></strong><small data-lot-state></small></button></div></div><div class="q-family"><button type="button" class="q-node" data-lot-node="LOT-C2" data-units="80"><strong>LOT-C2<span>80 units</span></strong><small data-lot-state></small></button><div class="q-kids"><button type="button" class="q-node" data-lot-node="LOT-C2-1" data-units="40"><strong>LOT-C2-1<span>40 units</span></strong><small data-lot-state></small></button><button type="button" class="q-node" data-lot-node="LOT-C2-2" data-units="40"><strong>LOT-C2-2<span>40 units</span></strong><small data-lot-state></small></button></div></div></div>
-            <div class="sandbox-foot"><div class="q-sum" data-q-sum aria-live="polite"></div><span class="muted">Illustrative lot tree</span></div>
-          </div>
-          </template>
-          <template data-panel>
-          <div class="card sandbox" role="tabpanel" id="p-hash" aria-labelledby="t-hash" data-avalanche hidden>
-            <div class="sandbox-head"><h3>One edit breaks the match</h3><p>Your browser runs <button type="button" class="term" data-term="SHA-256">SHA-256</button> as you type.</p></div>
-            <div class="av">
-              <div><label for="av-r">Sample report</label><textarea id="av-r" rows="6" spellcheck="false" data-av-report>AS6171 test report
-Lot: LOT-A7
-Quantity: 1,400
-X-ray: PASS
-Decapsulation: PASS
-Result: PASS</textarea>
-                <label for="av-s">Seal ID</label><input id="av-s" type="text" value="SEAL-417008" spellcheck="false" autocomplete="off" data-av-seal></div>
-              <div><div class="bits" data-av-bits aria-hidden="true"></div>
-                <p aria-live="polite"><span data-av-verdict></span> <span class="muted" data-av-count></span></p>
-                <p class="k">Anchored hash</p><p class="mono hash" data-av-was></p><p class="k">Your hash</p><p class="mono hash" data-av-now></p></div>
-            </div>
-            <div class="sandbox-foot"><button type="button" class="btn btn-primary btn-small" data-av-edit>Change one letter</button><button type="button" class="btn btn-ghost btn-small" data-av-reset>Reset</button><a href="architecture.html#tamper">Try the report anchored on Sepolia</a></div>
-          </div>
-          </template>
-        </div>
+        <div class="head"><h2 id="watch-h">Watch a buyer’s story</h2><p>From a bad purchase to a checked one.</p></div>
+        <figure class="card film" data-film><div class="film-frame"><video controls playsinline preload="none" width="1280" height="720" poster="assets/img/buyer-story-poster.jpg" aria-label="The buyer’s story, 100 seconds, with on-screen captions"><source src="public/videos/buyer-story.mp4" type="video/mp4"></video>
+            <button type="button" class="film-play needs-js" data-film-play aria-label="Play film"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></button></div></figure>
+        <p class="source">No sound. Captions are on screen. <a href="journey/">Step through it yourself</a>.</p>
       </div>
     </section>
-    <section class="section" id="change" aria-labelledby="chg-h">
+    <section class="section" id="problem" aria-label="The problem in figures"><div class="container" data-reveal><div class="bento c4"><article class="card ev-stat"><b>39%</b><p>of 387 organisations met counterfeit electronics, 2005–2008</p><p class="source"><a href="https://www.bis.gov/media/documents/final-counterfeit-electronics-report2.pdf" target="_blank" rel="noopener">US Commerce, p. i</a></p></article><article class="card ev-stat"><b>748</b><p>suspect or nonconforming parts reported in 2025</p><p class="source"><a href="https://www.erai.com/erai_blog/3192/2025_annual_report" target="_blank" rel="noopener">ERAI 2025</a></p></article><article class="card ev-stat"><b>24%</b><p>of suspect counterfeit parts passed electrical testing</p><p class="source"><a href="https://www.erai.com/erai_blog/3192/2025_annual_report" target="_blank" rel="noopener">ERAI 2025</a></p></article><article class="card ev-stat"><b>48%</b><p>of 2025 reports came from independent distributors</p><p class="source"><a href="https://www.erai.com/erai_blog/3192/2025_annual_report" target="_blank" rel="noopener">ERAI 2025</a></p></article></div></div></section>
+    <section class="section" id="trend" aria-labelledby="trend-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="chg-h">What changes with SiliconProof</h2><p>A shared ledger means no seller can rewrite history.</p></div>
-        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">At resale</th><th scope="col">Today</th><th scope="col">With SiliconProof</th></tr></thead><tbody><tr><th scope="row">Lab result</th><td data-l="Today">A PDF passed between sellers</td><td data-l="With SiliconProof" class="with-us">Its hash exposes any edit</td></tr><tr><th scope="row">Custody</th><td data-l="Today">Separate invoices from each seller</td><td data-l="With SiliconProof" class="with-us">Each transfer signed by the recorded holder</td></tr><tr><th scope="row">Split lots</th><td data-l="Today">One report copied many times</td><td data-l="With SiliconProof" class="with-us">Each sub-lot linked, units must add up</td></tr><tr><th scope="row">Who can check</th><td data-l="Today">Ask the seller</td><td data-l="With SiliconProof" class="with-us">Any buyer with a free account</td></tr><tr><th scope="row">Cost of doubt</th><td data-l="Today">Pay a lab to test again</td><td data-l="With SiliconProof" class="with-us">US$30 to check the record</td></tr></tbody></table></div>
+        <div class="head"><h2 id="trend-h">Reports persist every year</h2><p>Parts reported to ERAI, not all counterfeits found.</p></div>
+        <div class="card ev"><ul class="ev-legend"><li><i class="a"></i>Reported parts</li><li><i class="b"></i>One batch, May 2024</li></ul><div class="ev-row"><span>2022</span><div class="ev-track"><i class="a" style="width:72.8%"></i></div><b>768</b></div><div class="ev-row"><span>2023</span><div class="ev-track"><i class="a" style="width:74.5%"></i></div><b>786</b></div><div class="ev-row"><span>2024</span><div class="ev-track"><i class="a" style="width:76.5%"></i><i class="b" style="width:23.5%"></i></div><b>1,055</b></div><div class="ev-row"><span>2025</span><div class="ev-track"><i class="a" style="width:70.9%"></i></div><b>748</b></div><p class="ev-take">The 2024 peak includes one government batch of 248. Without it: 807.</p><p class="source"><a href="https://www.erai.com/erai_blog/3181/2022_annual_report" target="_blank" rel="noopener">ERAI 2022</a> · <a href="https://www.erai.com/erai_blog/3183/_2023_annual_report" target="_blank" rel="noopener">2023</a> · <a href="https://www.erai.com/erai_blog/3187/2024_annual_report" target="_blank" rel="noopener">2024</a> · <a href="https://www.erai.com/erai_blog/3192/2025_annual_report" target="_blank" rel="noopener">2025</a></p></div>
       </div>
     </section>
-    <section class="section" id="plans" aria-labelledby="pl-h">
+    <section class="section" id="testing" aria-labelledby="testing-h">
       <div class="container" data-reveal>
-        <div class="head"><h2 id="pl-h">Simple pricing</h2><p>Sellers subscribe. Buyers check. Labs earn.</p></div>
+        <div class="head"><h2 id="testing-h">One test misses fakes</h2><p>Suspect counterfeit parts and electrical testing, 2025.</p></div>
+        <div class="card ev"><ul class="ev-legend"><li><i class="a"></i>Passed</li><li><i class="w"></i>Failed</li><li><i class="b"></i>Other or not reported</li></ul><div class="ev-stack" role="img" aria-label="24 percent passed, 12 percent failed, 64 percent other or not reported"><i class="a" style="width:24%">24%</i><i class="w" style="width:12%">12%</i><i class="b" style="width:64%">64%</i></div><p class="ev-take">Passing is likely under-reported, ERAI says. Labs need several methods.</p><p class="source"><a href="https://www.erai.com/erai_blog/3192/2025_annual_report" target="_blank" rel="noopener">ERAI 2025 annual report</a></p></div>
+      </div>
+    </section>
+    <section class="section" id="handover" aria-labelledby="handover-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="handover-h">Testing is uneven downstream</h2><p>Share of US distributors testing before they stock.</p></div>
+        <div class="card ev"><ul class="ev-legend"><li><i class="b"></i>Authorised distributors</li><li><i class="a"></i>Independent distributors</li></ul><div class="ev-group"><h3>Parts bought from brokers</h3><div class="ev-row"><span>Authorised</span><div class="ev-track"><i class="b" style="width:38%"></i></div><b>38%</b></div><div class="ev-row"><span>Independent</span><div class="ev-track"><i class="a" style="width:76%"></i></div><b>76%</b></div></div><div class="ev-group"><h3>Parts from independent distributors</h3><div class="ev-row"><span>Authorised</span><div class="ev-track"><i class="b" style="width:43%"></i></div><b>43%</b></div><div class="ev-row"><span>Independent</span><div class="ev-track"><i class="a" style="width:72%"></i></div><b>72%</b></div></div><p class="ev-take">A buyer cannot assume the last seller tested.</p><p class="source"><a href="https://www.bis.gov/media/documents/final-counterfeit-electronics-report2.pdf" target="_blank" rel="noopener">US Commerce, 2010, figure III-18, p. 57</a> · “Independent” is the report’s “unauthorized”.</p></div>
+      </div>
+    </section>
+    <section class="section" id="why-now" aria-labelledby="now-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="now-h">Why this matters now</h2><p>Six recent developments shape what we build.</p></div>
+        <div class="bento c3"><article class="card news"><p class="mono news-date">Dec 2026</p><h3>Congress passes chip-tracking rules</h3><p>Export controls for AI chips, not resale.</p><p class="source"><a href="https://www.jlcw.org/news/ai-chip-security-measures-congress-commerce-chip-tracking-rule" target="_blank" rel="noopener">JLCW</a></p></article><article class="card news"><p class="mono news-date">Oct 2026</p><h3>Two central banks join BLOOM</h3><p>Our next step: pay when verified.</p><p class="source"><a href="https://www.mas.gov.sg/news/media-releases/2026/mas-bnm-and-bot-partner-with-industry-to-advance-cross-border-settlement-in-digital-money" target="_blank" rel="noopener">MAS</a></p></article><article class="card news"><p class="mono news-date">Jun 2026</p><h3>Fake DDR5 reaches marketplaces</h3><p>Our answer: check the lot before paying.</p><p class="source"><a href="https://www.tomshardware.com/pc-components/dram/counterfeit-g-skill-and-v-color-ddr5-modules-hit-chinese-marketplaces-impacting-company-sales-cheap-contraband-memory-using-identical-pcbs-and-heat-spreaders-almost-impossible-to-spot" target="_blank" rel="noopener">Tom’s Hardware</a></p></article><article class="card news"><p class="mono news-date">May 2026</p><h3>Siemens backs blockchain traceability</h3><p>Our answer: we cover the resale step.</p><p class="source"><a href="https://blogs.sw.siemens.com/electronics-semiconductors/2026/05/04/trusted-traceability-in-the-semiconductor-supply-chain/" target="_blank" rel="noopener">Siemens</a></p></article><article class="card news"><p class="mono news-date">Apr 2026</p><h3>Cybord raises US$7M for inspection</h3><p>AI inspection complements our records.</p><p class="source"><a href="https://www.tamradar.com/funding-rounds/cybord-extended-series-a-7m" target="_blank" rel="noopener">TAMradar</a></p></article><article class="card news"><p class="mono news-date">Sep 2025</p><h3>SEMI publishes T26 ledger standard</h3><p>Our design aims to align with it.</p><p class="source"><a href="https://store-us.semi.org/products/t02600-semi-t26-specification-for-electronic-supply-chain-traceability-using-distributed-ledger-technology-1" target="_blank" rel="noopener">SEMI</a></p></article></div>
+      </div>
+    </section>
+    <section class="section" id="how" aria-labelledby="how-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="how-h">How SiliconProof works</h2><p>One lab test follows the lot through every sale.</p></div>
+        <ol class="bento c4 steps"><li class="card"><p class="mono step-no">01</p><h3>A lab tests</h3><p>An accredited lab tests a sample to AS6171.</p></li><li class="card"><p class="mono step-no">02</p><h3>The report is fingerprinted</h3><p>Its hash goes on-chain. The file stays private.</p></li><li class="card"><p class="mono step-no">03</p><h3>Each sale is checked</h3><p>Holder, seal and quantity must all match.</p></li><li class="card"><p class="mono step-no">04</p><h3>The buyer verifies</h3><p>Scan the box before releasing payment.</p></li></ol>
+        <div class="btn-row after"><a class="btn btn-primary btn-large" href="journey/">Watch the buyer’s story</a><a class="btn btn-ghost btn-large" href="#technology">See the architecture</a></div>
+        <p class="source">Proposed next step: the buyer takes custody and payment is released.</p>
+      </div>
+    </section>
+    <section class="section" id="benefits" aria-labelledby="ben-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="ben-h">Who benefits, and how</h2><p>Buyers, sellers and labs each gain.</p></div>
+        <div class="bento c3"><article class="card plan"><h3>Buyers</h3><p>Know before you pay</p><ul class="checks"><li>Check a lot in seconds</li><li>Skip some repeat tests</li><li>Stop rejected lots early</li></ul></article><article class="card plan"><h3>Companies</h3><p>Sell with proof</p><ul class="checks"><li>Verified Seller badge</li><li>Fewer disputes over past handovers</li><li>Stock systems connect by API</li></ul></article><article class="card plan"><h3>Labs</h3><p>Earn after the test</p><ul class="checks"><li>Paid per report, pass or fail</li><li>Full reports stay private</li><li>Re-test work on flagged lots</li></ul></article></div>
+      </div>
+    </section>
+    <details class="more container"><summary>Show all ten Sepolia transactions</summary>
+    <section class="section" id="records" aria-labelledby="records-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="records-h">Ten real Sepolia transactions</h2><p>Six confirmed, four blocked by the contract.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Transaction</th></tr></thead><tbody><tr><th scope="row">Register open-market lot</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x2c9a8482bd9ad30b2e37489318429c346b083a5952a046cee8879c9a0b36dbd5" target="_blank" rel="noopener"><span class="mono">0x2c9a8482…dbd5</span></a></td></tr><tr><th scope="row">Lab attests report hash</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x8c74fdb0fb0129791c2b2ee7239163f9194c7ccf91f63e8e2628a3a064aff34b" target="_blank" rel="noopener"><span class="mono">0x8c74fdb0…f34b</span></a></td></tr><tr><th scope="row">Sealed custody transfer</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x7dcc0af523286db4912fef5a99849ac1ba29f5375054710a5ab87d2c95f2acc8" target="_blank" rel="noopener"><span class="mono">0x7dcc0af5…acc8</span></a></td></tr><tr><th scope="row">Split to a single chip</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xa78164f25e2011a505c36c451bbf567ed90df304c2b7aecaf268669192b57da8" target="_blank" rel="noopener"><span class="mono">0xa78164f2…7da8</span></a></td></tr><tr><th scope="row">Sell before the re-check</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x2f044f890314b5ed6bd444debbeaf5c2cd2fb5f1e1c7c90f1955779eea9c8f9a" target="_blank" rel="noopener"><span class="mono">0x2f044f89…8f9a</span></a></td></tr><tr><th scope="row">Lab checks the reseal</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x4ecc0833062620f567a878e8d9d39696274b5523db4fccf1ffd7cce023930358" target="_blank" rel="noopener"><span class="mono">0x4ecc0833…0358</span></a></td></tr><tr><th scope="row">Buyer verifies the chip</th><td data-l="Result"><span class="status is-ok">Confirmed</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xb65051c1bc0891b2b376e9623016c821781c8c2f853edcc43240c27e6c327c8c" target="_blank" rel="noopener"><span class="mono">0xb65051c1…7c8c</span></a></td></tr><tr><th scope="row">Unauthorized seller transfer</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xe016db6a4caaba6b794dcbf733d0ee94dd4b9a02838df1c64238d141738c1290" target="_blank" rel="noopener"><span class="mono">0xe016db6a…1290</span></a></td></tr><tr><th scope="row">Resale of a rejected lot</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0x50d7901e4d7d47dcad59fa6529b436da16413f19b3a60b59f1741aa93729e91c" target="_blank" rel="noopener"><span class="mono">0x50d7901e…e91c</span></a></td></tr><tr><th scope="row">Broken seal and short quantity</th><td data-l="Result"><span class="status is-bad">Blocked</span></td><td data-l="Transaction"><a href="https://sepolia.etherscan.io/tx/0xa40842babdc67579f897ec2cd3e0f22fe6352e48cb40b0268be1e32628fa17d8" target="_blank" rel="noopener"><span class="mono">0xa40842ba…17d8</span></a></td></tr></tbody></table></div><p class="source">Contract <a href="https://sepolia.etherscan.io/address/0x1D5865f224DAf891b04bC0c139f41585398E93f9" target="_blank" rel="noopener">0x1D5865f2…93f9</a>. <a href="explorer.html">Open the full Explorer</a>.</p>
+      </div>
+    </section>
+    </details>
+    <section class="section" id="technology" aria-labelledby="tc-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="tc-h">Six technologies, one job each</h2><p>A permissioned blockchain, with private reports off-chain.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Technology</th><th scope="col">What it does for us</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Blockchain</th><td data-l="What it does for us">Shared record; proposed validators remove single control</td><td data-l="Status"><span class="status is-ok">Built</span> on Sepolia</td></tr><tr><th scope="row">Smart contracts</th><td data-l="What it does for us">Refuse the wrong holder, seal or quantity</td><td data-l="Status"><span class="status is-ok">Built</span></td></tr><tr><th scope="row">API</th><td data-l="What it does for us">Connects stock, lab and ERAI systems</td><td data-l="Status">Simulated below</td></tr><tr><th scope="row">Cloud computing</th><td data-l="What it does for us">Hosts the API and encrypted reports</td><td data-l="Status">Planned</td></tr><tr><th scope="row">AI and machine learning</th><td data-l="What it does for us">Flags unusual trading; Cybord checks part images</td><td data-l="Status">Planned</td></tr><tr><th scope="row">Data analytics</th><td data-l="What it does for us">Counts blocked sales and tests avoided</td><td data-l="Status">Planned reporting</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="section" id="database" aria-labelledby="database-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="database-h">Why not one database?</h2><p>Four ways to hold the same records.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Question</th><th scope="col">One database</th><th scope="col">Signed audit log</th><th scope="col">Public chain</th><th scope="col">Members’ chain (ours)</th></tr></thead><tbody><tr><th scope="row">Who could rewrite history?</th><td data-l="One database">Its operator</td><td data-l="Signed audit log">Operator, if nobody keeps copies</td><td data-l="Public chain">Very hard</td><td data-l="Members’ chain (ours)">A validator majority together</td></tr><tr><th scope="row">Do rivals trust one firm?</th><td data-l="One database">Yes</td><td data-l="Signed audit log">Mostly</td><td data-l="Public chain">No</td><td data-l="Members’ chain (ours)">No</td></tr><tr><th scope="row">Who sees business activity?</th><td data-l="One database">The operator</td><td data-l="Signed audit log">The operator</td><td data-l="Public chain">Everyone</td><td data-l="Members’ chain (ours)">Approved members</td></tr><tr><th scope="row">Cost and effort</th><td data-l="One database">Lowest</td><td data-l="Signed audit log">Low</td><td data-l="Public chain">Fees per write</td><td data-l="Members’ chain (ours)">Highest: members run nodes</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <details class="more container"><summary>Show access, stored data and governance</summary>
+    <section class="section" id="access" aria-labelledby="ac-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="ac-h">Who can get in</h2><p>Writers are approved. Buyers only need an account.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Role</th><th scope="col">How they join</th><th scope="col">Can write</th><th scope="col">Can read</th></tr></thead><tbody><tr><th scope="row">Lab</th><td data-l="How they join">Accreditation checked, members vote</td><td data-l="Can write">Test results</td><td data-l="Can read">Its own reports</td></tr><tr><th scope="row">Distributor</th><td data-l="How they join">Business checked, then authorised</td><td data-l="Can write">Lots and transfers</td><td data-l="Can read">Its own lots</td></tr><tr><th scope="row">Buyer</th><td data-l="How they join">Free account, no vote or node</td><td data-l="Can write">Nothing, until custody passes to them</td><td data-l="Can read">Lots they check</td></tr><tr><th scope="row">Validator</th><td data-l="How they join">Members run nodes</td><td data-l="Can write">Agrees each block</td><td data-l="Can read">Hashes and status</td></tr></tbody></table></div>
+        <p class="source">Proposed for production. Our Sepolia test is public, and already approves distributors and labs.</p>
+      </div>
+    </section>
+    <section class="section" id="onchain" aria-labelledby="d-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="d-h">What goes on-chain</h2><p>Only what a buyer needs to check a lot.</p></div>
+        <div class="card"><table class="stackable">
+          <thead><tr><th scope="col">Data</th><th scope="col">Location</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lot, part and seal IDs</th><td>On-chain, as hashes</td><td>Not readable at a glance. Short codes can be guessed</td></tr>
+            <tr><th scope="row">Holder, quantity and status</th><td>On-chain</td><td>Blocks invalid transfers and splits</td></tr>
+            <tr><th scope="row">Report SHA-256 and lab address</th><td>On-chain</td><td>Exposes any edit to the report</td></tr>
+            <tr><th scope="row">Full AS6171 report</th><td>Off-chain, encrypted</td><td>Protects lab and seller information</td></tr>
+            <tr><th scope="row">Prices and contracts</th><td>Not collected</td><td>Not needed for verification</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
+    <section class="section" id="governance" aria-labelledby="gov-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="gov-h">Who runs the network</h2><p>Proposed for production.</p></div>
+        <div class="bento c4"><div class="card"><h3>Validators</h3><p>Labs, distributors, buyers and SiliconProof each run a validator.</p></div><div class="card"><h3>Lab admission</h3><p>Members vote in labs whose ISO/IEC 17025 accreditation covers AS6171.</p></div><div class="card"><h3>Wrong reports</h3><p>The lab revokes the report and issues another, keeping both.</p></div><div class="card"><h3>Disputes</h3><p>An uninvolved member panel decides, ordering a re-test if needed.</p></div></div>
+        <p class="muted" style="margin-top: 1.5rem">The Sepolia contract uses one admin key and cannot yet revoke a report.</p>
+      </div>
+    </section>
+    </details>
+    <section class="section" id="proves" aria-labelledby="proves-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="proves-h">What a pass means</h2><p>Read it before accepting a lot.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">A pass shows</th><th scope="col">A pass does not show</th></tr></thead><tbody><tr><th scope="row" data-l="Shows">An approved lab recorded a pass</th><td data-l="A pass does not show">The lab was right</td></tr><tr><th scope="row" data-l="Shows">The seal number matches</th><td data-l="A pass does not show">The seal was never moved</td></tr><tr><th scope="row" data-l="Shows">The seller holds the record</th><td data-l="A pass does not show">Delivery or payment happened</td></tr><tr><th scope="row" data-l="Shows">The report file matches its hash</th><td data-l="A pass does not show">Every chip was tested</td></tr><tr><th scope="row" data-l="Shows">A lab checked the reseal after a split</th><td data-l="A pass does not show">Every part inside was re-tested</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="section" id="settlement" aria-labelledby="st-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="st-h">Like securities settlement</h2><p>The same three steps, applied to a chip lot.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Step</th><th scope="col">In securities</th><th scope="col">In SiliconProof</th></tr></thead><tbody><tr><th scope="row">Trade</th><td data-l="In securities">Buyer and seller agree</td><td data-l="In SiliconProof">Distributor offers a lot</td></tr><tr><th scope="row">Clearing</th><td data-l="In securities">Both sides are confirmed</td><td data-l="In SiliconProof">Holder, seal, quantity and lab evidence checked</td></tr><tr><th scope="row">Settlement</th><td data-l="In securities">Asset and payment swap</td><td data-l="In SiliconProof">Custody transfers; payment on verify is proposed</td></tr></tbody></table></div>
+        <div class="bento c3 after-table"><div class="card"><h3>Project Ubin</h3><p>MAS tested <a href="https://www.mas.gov.sg/schemes-and-initiatives/project-ubin" target="_blank" rel="noopener">delivery versus payment</a> on blockchain.</p></div><div class="card"><h3>Project Orchid</h3><p><a href="https://www.mas.gov.sg/schemes-and-initiatives/project-orchid" target="_blank" rel="noopener">Purpose Bound Money</a> sets conditions on spending.</p></div><div class="card"><h3>Our next step</h3><p>Release a buyer’s payment only when the lot verifies.</p></div></div>
+      </div>
+    </section>
+    <section class="section" id="compare" aria-labelledby="compare-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="compare-h">Where each one works</h2><p>Filled means its own page describes that stage.</p></div>
+        <div class="card ev cov"><div class="cov-row cov-head" aria-hidden="true"><span></span><b>Design and fab</b><b>Packaging and test</b><b>Board assembly</b><b>Open-market resale</b></div><div class="cov-row"><span><a href="https://blogs.sw.siemens.com/electronics-semiconductors/2026/05/04/trusted-traceability-in-the-semiconductor-supply-chain/" target="_blank" rel="noopener">Siemens</a></span><i class="on" title="Siemens: Design and fab"><em>Design and fab</em></i><i class="on" title="Siemens: Packaging and test"><em>Packaging and test</em></i><i class="" title="Siemens: Board assembly is outside its described focus"><em></em></i><i class="" title="Siemens: Open-market resale is outside its described focus"><em></em></i></div><div class="cov-row"><span><a href="https://www.pdf.com/products/exensio/assembly-operations/" target="_blank" rel="noopener">PDF Solutions</a></span><i class="on" title="PDF Solutions: Design and fab"><em>Design and fab</em></i><i class="on" title="PDF Solutions: Packaging and test"><em>Packaging and test</em></i><i class="" title="PDF Solutions: Board assembly is outside its described focus"><em></em></i><i class="" title="PDF Solutions: Open-market resale is outside its described focus"><em></em></i></div><div class="cov-row"><span><a href="https://cybord.ai/home-2/" target="_blank" rel="noopener">Cybord</a></span><i class="" title="Cybord: Design and fab is outside its described focus"><em></em></i><i class="" title="Cybord: Packaging and test is outside its described focus"><em></em></i><i class="on" title="Cybord: Board assembly"><em>Board assembly</em></i><i class="" title="Cybord: Open-market resale is outside its described focus"><em></em></i></div><div class="cov-row"><span><a href="https://www.erai.com/Benefits" target="_blank" rel="noopener">ERAI</a></span><i class="" title="ERAI: Design and fab is outside its described focus"><em></em></i><i class="" title="ERAI: Packaging and test is outside its described focus"><em></em></i><i class="" title="ERAI: Board assembly is outside its described focus"><em></em></i><i class="on" title="ERAI: Open-market resale"><em>Open-market resale</em></i></div><div class="cov-row is-us"><span>SiliconProof</span><i class="" title="SiliconProof: Design and fab is outside its described focus"><em></em></i><i class="" title="SiliconProof: Packaging and test is outside its described focus"><em></em></i><i class="" title="SiliconProof: Board assembly is outside its described focus"><em></em></i><i class="on" title="SiliconProof: Open-market resale"><em>Open-market resale</em></i></div><p class="ev-take">Factory tools stop at the factory. Resale is our ground.</p><p class="source">Read from each company’s pages, December 2026. ERAI supports buying decisions.</p></div>
+      </div>
+    </section>
+    <section class="section" id="choose" aria-labelledby="choose-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="choose-h">How we differ</h2><p>Including where each one beats us.</p></div>
+        <div data-tabs data-tabs-init><div class="vs-tabs needs-js" role="tablist" aria-label="Alternative"><button type="button" role="tab" id="t-retest" aria-controls="p-retest" aria-selected="true" tabindex="0">Re-test at a lab</button><button type="button" role="tab" id="t-erai" aria-controls="p-erai" aria-selected="false" tabindex="-1">ERAI</button><button type="button" role="tab" id="t-cybord" aria-controls="p-cybord" aria-selected="false" tabindex="-1">Cybord</button><button type="button" role="tab" id="t-siemens" aria-controls="p-siemens" aria-selected="false" tabindex="-1">Siemens</button><button type="button" role="tab" id="t-pdf" aria-controls="p-pdf" aria-selected="false" tabindex="-1">PDF Solutions</button></div><div class="card vs-panel" role="tabpanel" id="p-retest" aria-labelledby="t-retest"><h3>SiliconProof and Re-test at a lab</h3><dl><div><dt>What it does</dt><dd>A lab tests a sample of the lot again.</dd></div><div><dt>Where it beats us</dt><dd>Fresh, direct evidence about these parts.</dd></div><div class="is-us"><dt>Where we do better</dt><dd>A US$30 check reuses a result instead of US$800–2,000.</dd></div><div><dt>Choose it when</dt><dd>No trusted record exists, or risk is high.</dd></div></dl><p class="source"><a href="https://smtnet.com/library/files/upload/Counterfeit-Electronic-Components.pdf" target="_blank" rel="noopener">Trace Laboratories, lots under 200 parts</a></p></div><div class="card vs-panel" role="tabpanel" id="p-erai" aria-labelledby="t-erai"><h3>SiliconProof and ERAI</h3><dl><div><dt>What it does</dt><dd>Database of reported suspect parts and suppliers.</dd></div><div><dt>Where it beats us</dt><dd>About 20 years of shared industry reports.</dd></div><div class="is-us"><dt>Where we do better</dt><dd>Shows this lot’s lab result, seal and holder.</dd></div><div><dt>Choose it when</dt><dd>You are screening a part or supplier.</dd></div></dl><p class="source"><a href="https://www.erai.com/Benefits" target="_blank" rel="noopener">ERAI benefits</a></p></div><div class="card vs-panel" role="tabpanel" id="p-cybord" aria-labelledby="t-cybord"><h3>SiliconProof and Cybord</h3><dl><div><dt>What it does</dt><dd>Visual AI checks parts before, during and after assembly.</dd></div><div><dt>Where it beats us</dt><dd>It looks at every part itself. We do not.</dd></div><div class="is-us"><dt>Where we do better</dt><dd>Evidence a buyer can read before buying the lot.</dd></div><div><dt>Choose it when</dt><dd>You assemble boards and want each part inspected.</dd></div></dl><p class="source"><a href="https://cybord.ai/home-2/" target="_blank" rel="noopener">Cybord</a></p></div><div class="card vs-panel" role="tabpanel" id="p-siemens" aria-labelledby="t-siemens"><h3>SiliconProof and Siemens</h3><dl><div><dt>What it does</dt><dd>Blockchain and digital twin across the chip lifecycle.</dd></div><div><dt>Where it beats us</dt><dd>Design-to-build integrity, and an established vendor.</dd></div><div class="is-us"><dt>Where we do better</dt><dd>Priced for small resellers, with one-off buyer checks.</dd></div><div><dt>Choose it when</dt><dd>You make chips and track your own build.</dd></div></dl><p class="source"><a href="https://blogs.sw.siemens.com/electronics-semiconductors/2026/05/04/trusted-traceability-in-the-semiconductor-supply-chain/" target="_blank" rel="noopener">Siemens, May 2026</a></p></div><div class="card vs-panel" role="tabpanel" id="p-pdf" aria-labelledby="t-pdf"><h3>SiliconProof and PDF Solutions</h3><dl><div><dt>What it does</dt><dd>Tracks each device from wafer to finished package.</dd></div><div><dt>Where it beats us</dt><dd>Device-level detail; reports 160+ equipment models integrated.</dd></div><div class="is-us"><dt>Where we do better</dt><dd>Custody after the factory, when lots change hands.</dd></div><div><dt>Choose it when</dt><dd>You run assembly or test operations.</dd></div></dl><p class="source"><a href="https://www.pdf.com/products/exensio/assembly-operations/" target="_blank" rel="noopener">PDF Solutions</a></p></div></div>
+      </div>
+    </section>
+    <section class="section" id="matrix" aria-labelledby="matrix-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="matrix-h">Side by side</h2><p>What each one proves, and from what.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Company</th><th scope="col">What is verified</th><th scope="col">Where evidence comes from</th><th scope="col">Technology</th><th scope="col">Price</th></tr></thead><tbody><tr class="is-us"><th scope="row">SiliconProof</th><td data-l="What is verified">One lot’s lab result, seal, holder and count</td><td data-l="Where evidence comes from">Accredited lab, then each handover</td><td data-l="Technology">Members’ blockchain</td><td data-l="Price">US$30 a check; US$499 a month for sellers</td></tr><tr><th scope="row"><a href="https://blogs.sw.siemens.com/electronics-semiconductors/2026/05/04/trusted-traceability-in-the-semiconductor-supply-chain/" target="_blank" rel="noopener">Siemens</a></th><td data-l="What is verified">As-built matches the approved design</td><td data-l="Where evidence comes from">Records at each stage gate</td><td data-l="Technology">Blockchain and digital twin</td><td data-l="Price">No public price</td></tr><tr><th scope="row"><a href="https://www.pdf.com/products/exensio/assembly-operations/" target="_blank" rel="noopener">PDF Solutions</a></th><td data-l="What is verified">Each device, wafer to package</td><td data-l="Where evidence comes from">Factory equipment, per tool step</td><td data-l="Technology">Manufacturing data platform</td><td data-l="Price">No public price</td></tr><tr><th scope="row"><a href="https://cybord.ai/home-2/" target="_blank" rel="noopener">Cybord</a></th><td data-l="What is verified">Identity and condition of parts on boards</td><td data-l="Where evidence comes from">Cameras on the assembly line</td><td data-l="Technology">Visual AI</td><td data-l="Price">No public price</td></tr><tr><th scope="row"><a href="https://www.erai.com/Benefits" target="_blank" rel="noopener">ERAI</a></th><td data-l="What is verified">Reported suspect parts and suppliers</td><td data-l="Where evidence comes from">Reports from members and others</td><td data-l="Technology">Searchable database</td><td data-l="Price"><a href="https://www.erai.com/join_erai" target="_blank" rel="noopener">Membership by application</a></td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="section" id="plans" aria-label="Plans">
+      <div class="container">
+        <div class="head"><h2>One price per role</h2><p>Untested with customers. First lab test paid by the seller.</p></div>
         <div class="bento c3">
-          <article class="card plan"><h3>Distributors</h3><p class="price">US$499 <small>per month</small></p><p class="then">Plus US$15 per lot listed</p></article>
-          <article class="card plan"><h3>Buyers</h3><p class="price">US$30 <small>per check</small></p><p class="then">Full report and alerts. 10 free monthly</p></article>
-          <article class="card plan"><h3>Accredited Labs</h3><p class="price">US$10 <small>per report</small></p><p class="then">Pass or fail. Free to join</p></article>
+          <article class="card plan"><h3>Distributors</h3><p>For independent sellers</p><p class="price">US$499 <small>per month</small></p><p class="then">Plus US$15 per lot listed</p><ul class="checks"><li>Verified Seller badge</li><li>Register, transfer and split lots</li><li>Inventory sync through the API</li><li>Custody history for your buyers</li></ul></article>
+          <article class="card plan"><h3>Buyers</h3><p>For manufacturers and integrators</p><p class="price">10 free <small>checks per month</small></p><p class="then">Then US$30 per check, or US$299 per month</p><ul class="checks"><li>Seal, holder and lab evidence check</li><li>Open the full lab report, if the lab allows</li><li>Report matched to its on-chain hash</li><li>Alerts on flagged lots</li><li>API for procurement systems</li></ul></article>
+          <article class="card plan"><h3>Accredited Labs</h3><p>For AS6171 test laboratories</p><p class="price">Free <small>to join</small></p><p class="then">US$10 for each report, pass or fail</p><ul class="checks"><li>Attest reports by hash</li><li>Full reports stay private</li><li>Approve who can open each report</li><li>Paid re-tests on flagged lots</li></ul></article>
         </div>
-        <div class="btn-row after"><a class="btn btn-ghost btn-large" href="pricing.html">See full pricing</a><a class="btn btn-ghost btn-large" href="compare.html">Compare the alternatives</a></div>
+        <div class="card share"><h3>Where each US$15 lot fee goes</h3><div class="share-bar"><span>SiliconProof US$5</span><span>Lab US$10</span></div></div>
       </div>
     </section>
-    <section class="section" aria-labelledby="live-h">
+    <section class="section" id="calculator" aria-labelledby="calc-h">
       <div class="container" data-reveal>
-        <div class="card cta"><img src="assets/img/wafer.webp" width="1800" height="1620" alt="" loading="lazy">
-          <h2 id="live-h">Check the lot before you pay</h2><p>Our test records are public. Start there.</p>
-          <div class="btn-row"><button class="btn btn-primary btn-large needs-js" type="button" data-verify>Verify a lot</button><a class="btn btn-ghost btn-large" href="explorer.html">Open the Explorer</a><a class="btn btn-ghost btn-large" href="pricing.html">See pricing</a></div></div>
+        <div class="head"><h2 id="calc-h">Repeat-test cost avoidance</h2><p>Illustrative. Move a slider to compare.</p></div>
+        <div class="card calc" data-calc>
+          <div class="calc-inputs">
+            <label class="calc-field"><span>Lab test cost per lot <output data-out="cost">US$1,000</output></span>
+              <input type="range" min="800" max="2000" step="50" value="1000" data-in="cost">
+              <small><a href="https://smtnet.com/library/files/upload/Counterfeit-Electronic-Components.pdf" target="_blank" rel="noopener">Published estimate: US$800–2,000 for lots under 200 parts, Trace Laboratories, c.&nbsp;2011</a></small></label>
+            <label class="calc-field"><span>Sub-lots after splitting <output data-out="sublots">2</output></span>
+              <input type="range" min="1" max="10" value="2" data-in="sublots"></label>
+            <label class="calc-field"><span>Handovers per sub-lot <output data-out="handovers">3</output></span>
+              <input type="range" min="1" max="6" value="3" data-in="handovers"></label>
+            <div class="calc-field"><span id="share-label">Our assumption</span>
+              <div class="seg needs-js" role="group" aria-labelledby="share-label"><button type="button" data-share="0" aria-pressed="false">Worst<br>none</button><button type="button" data-share="1" aria-pressed="false">Conservative<br>1 in 6</button><button type="button" data-share="3" aria-pressed="true">Base<br>3 in 6</button><button type="button" data-share="6" aria-pressed="false">Optimistic<br>6 in 6</button></div>
+              <div><small>At US$800 a test, 1 in 26 checks must replace one. Every check charged US$30. Seller fees and inspection time excluded.</small></div></div>
+          </div>
+          <div>
+            <div class="calc-row"><span>Without SiliconProof</span><output data-out="before">US$4,000</output><div class="calc-bar"><i style="width:100%"></i></div></div>
+            <div class="calc-row"><span>One test, then US$30 checks</span><output data-out="after">US$1,180</output><div class="calc-bar"><i class="is-sp" data-bar style="width:29.5%"></i></div></div>
+            <div class="calc-total" aria-live="polite">
+              <div><span>Net saving</span><output data-out="saved">US$2,820</output></div>
+              <div><span>Repeat tests avoided</span><output data-out="tests">3</output></div>
+              <div><span>SiliconProof check fees</span><output data-out="lab">US$180</output></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <div class="container next-page"><a class="btn btn-ghost btn-large" href="evidence.html">Next: the evidence</a></div>
+    <section class="section" id="forecast" aria-labelledby="fc-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="fc-h">A three-year view</h2><p>Illustrative revenue by customer type, after lab fees.</p></div>
+        <div class="card costbars">
+          <div class="cost-row"><span>2027 pilot</span><div class="cost-bar"><i class="is-sp" style="width:4.6%"></i></div><output>US$22k</output></div>
+          <div class="cost-row"><span>2028 growth</span><div class="cost-bar"><i class="is-sp" style="width:30.8%"></i></div><output>US$144k</output></div>
+          <div class="cost-row"><span>2029 region</span><div class="cost-bar"><i class="is-sp" style="width:100%"></i></div><output>US$467k</output></div>
+        </div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Each month</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th></tr></thead><tbody><tr><th scope="row">Distributors, 20 lots each</th><td data-l="2027">2</td><td data-l="2028">10</td><td data-l="2029">30</td></tr><tr><th scope="row">Buyers: free, regular, frequent</th><td data-l="2027">5, 2, 1</td><td data-l="2028">40, 20, 10</td><td data-l="2029">100, 60, 40</td></tr><tr><th scope="row">Distributor fees</th><td data-l="2027">US$1,598</td><td data-l="2028">US$7,990</td><td data-l="2029">US$23,970</td></tr><tr><th scope="row">Buyer fees</th><td data-l="2027">US$599</td><td data-l="2028">US$5,990</td><td data-l="2029">US$20,960</td></tr><tr><th scope="row">Lab fees, US$10 per report</th><td data-l="2027">US$400</td><td data-l="2028">US$2,000</td><td data-l="2029">US$6,000</td></tr><tr><th scope="row">SiliconProof keeps</th><td data-l="2027">US$1,797</td><td data-l="2028">US$11,980</td><td data-l="2029">US$38,930</td></tr><tr><th scope="row">Assumed running costs</th><td data-l="2027">US$10,000</td><td data-l="2028">US$20,000</td><td data-l="2029">US$30,000</td></tr><tr><th scope="row">Profit or loss</th><td data-l="2027">−US$8,203</td><td data-l="2028">−US$8,020</td><td data-l="2029">+US$8,930</td></tr></tbody></table></div>
+        <p class="source">All inputs are assumptions. At half the 2029 customers we lose about US$10,500 a month. Each listed lot needs one report.</p>
+      </div>
+    </section>
+    <section class="section" id="cash" aria-labelledby="cash-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="cash-h">Losses before break-even</h2><p>Running total from the assumptions above. Funding undecided.</p></div>
+        <div class="card ev ev-neg"><div class="ev-row"><span>End 2027</span><div class="ev-track"><i class="r" style="width:50.5%"></i></div><b>−US$98k</b></div><div class="ev-row"><span>End 2028</span><div class="ev-track"><i class="r" style="width:100%"></i></div><b>−US$195k</b></div><div class="ev-row"><span>End 2029</span><div class="ev-track"><i class="r" style="width:45%"></i></div><b>−US$88k</b></div><p class="ev-take">We need about US$195k of funding. 2029 recovers part of it.</p><p class="source">Monthly result × 12, added up. Excludes set-up costs.</p></div>
+      </div>
+    </section>
+    <section class="section" id="swot" aria-labelledby="sw-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="sw-h">Strengths, weaknesses, opportunities, threats</h2></div>
+        <div class="bento c2"><article class="card plan"><h3>Strengths</h3><ul class="checks"><li>Working contract with public transactions</li><li>Lab evidence follows each lot</li><li>Buyers check with a free account</li></ul></article><article class="card plan"><h3>Weaknesses</h3><ul class="checks warn"><li>No pilot customers yet</li><li>Relies on honest accredited labs</li><li>A real seal can be moved</li></ul></article><article class="card plan"><h3>Opportunities</h3><ul class="checks"><li>Memory shortage raises fake risk</li><li>Ledger standards such as SEMI T26</li><li>Proposed green-finance reporting</li></ul></article><article class="card plan"><h3>Threats</h3><ul class="checks warn"><li>Large platforms add resale tracking</li><li>Firms or labs decline to join</li><li>Buyers stay with authorised distributors</li></ul></article></div>
+      </div>
+    </section>
+    <details class="more container"><summary>Show what we cannot prove yet</summary>
+    <section class="section" id="unknowns" aria-labelledby="unknowns-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="unknowns-h">What this cannot show</h2><p>Gaps we must close with customers.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Question</th><th scope="col">Published figures</th><th scope="col">How we will answer it</th></tr></thead><tbody><tr><th scope="row">How often do buyers re-test?</th><td data-l="Published figures">None found</td><td data-l="How we will answer it">Ask 10 buyers</td></tr><tr><th scope="row">Will buyers accept an earlier report?</th><td data-l="Published figures">None found</td><td data-l="How we will answer it">Ask buyers and their auditors</td></tr><tr><th scope="row">What does a lot test cost now?</th><td data-l="Published figures">US$800–2,000, under 200 parts, c. 2011</td><td data-l="How we will answer it">Get quotes from two labs</td></tr><tr><th scope="row">How big is open-market resale?</th><td data-l="Published figures">None found</td><td data-l="How we will answer it">Ask distributors for lot volumes</td></tr><tr><th scope="row">Is the problem growing?</th><td data-l="Published figures">Reports fell 7.4% in 2025, without the batch</td><td data-l="How we will answer it">Track ERAI each year</td></tr></tbody></table></div>
+      </div>
+    </section>
+    </details>
+    <section class="section" id="about" aria-labelledby="ab-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="ab-h">About SiliconProof</h2><p>A Singapore fintech start-up for chip provenance.</p></div>
+        <div class="bento c4"><div class="card"><h3>Background</h3><p>Buyers may pay to re-test chips already tested.</p></div><div class="card"><h3>Mission</h3><p>Give every resold lot evidence a buyer can check.</p></div><div class="card"><h3>Vision</h3><p>Any buyer can check a lot before paying.</p></div><div class="card"><h3>Objectives</h3><p>Cut repeat tests, block rejected lots, keep reports private.</p></div></div>
+      </div>
+    </section>
+    <section class="section" id="history" aria-labelledby="hi-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="hi-h">Our history</h2><p>From a problem to a working contract.</p></div>
+        <ol class="bento c3 steps"><li class="card"><p class="mono step-no">Oct 2026</p><h3>Founded</h3><p>A team starts on counterfeit chips.</p></li><li class="card"><p class="mono step-no">4 Dec 2026</p><h3>First website</h3><p>The idea goes online.</p></li><li class="card"><p class="mono step-no">28 Dec 2026</p><h3>Contract deployed</h3><p>Ten transactions mined on Sepolia.</p></li></ol>
+      </div>
+    </section>
+    <section class="section" id="esg" aria-labelledby="e-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="e-h">ESG and green finance</h2></div>
+        <div class="bento c4"><div class="card"><h3>Environmental</h3><p>Fewer repeat tests. Less lab energy and scrap, not yet measured.</p></div><div class="card"><h3>Social</h3><p>Fewer suspect parts reaching cars and medical devices.</p></div><div class="card"><h3>Governance</h3><p>Every handover is sealed, signed and recorded.</p></div><div class="card"><h3>Green finance</h3><p>Proposed: test savings as green-loan evidence.</p></div></div>
+        
+<div class="bento c4 after-table"><div class="card"><h3>1. Check recorded</h3><p>A buyer reuses an earlier lab test.</p></div><div class="card"><h3>2. Tests counted</h3><p>Analytics totals the repeat tests avoided.</p></div><div class="card"><h3>3. Evidence shared</h3><p>The firm exports a dated record.</p></div><div class="card"><h3>4. Lender reviews</h3><p>Proposed input for a green loan.</p></div></div>
+        <p class="source"><a href="#plans">Estimate the tests avoided</a></p>
+      </div>
+    </section>
+    <section class="section" id="roadmap" aria-labelledby="rm-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="rm-h">Roadmap and targets</h2><p>Proposed, with numbers we can be held to.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Year</th><th scope="col">Goal</th><th scope="col">Target</th></tr></thead><tbody><tr><th scope="row">2027</th><td data-l="Goal">Pilot: 1 lab, 2 distributors, 1 buyer</td><td data-l="Target">2 distributors, 8 buyers</td></tr><tr><th scope="row">2028</th><td data-l="Goal">Besu network and ERAI screening</td><td data-l="Target">10 distributors, 70 buyers</td></tr><tr><th scope="row">2029</th><td data-l="Goal">Southeast Asia and AI risk flags</td><td data-l="Target">30 distributors, 200 buyers</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="section" id="partners" aria-labelledby="pa-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="pa-h">Business partners</h2><p>Mock-up partners for this proposal.</p></div>
+        <div class="bento c4"><div class="card"><h3>AsiaTest Labs, Penang</h3><p>Pilot lab. Tests lots and attests reports.</p></div><div class="card"><h3>Strait Electronics, Singapore</h3><p>Pilot distributor. Lists and transfers lots.</p></div><div class="card"><h3>Tanjong Automotive, Singapore</h3><p>Pilot buyer. Checks before paying.</p></div><div class="card"><h3>Lantern Cloud, Singapore</h3><p>Hosts the API and encrypted reports.</p></div></div>
+      </div>
+    </section>
+    <section class="section" id="team" aria-labelledby="t-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="t-h">Management team</h2></div>
+        <div class="bento team"><div class="card member"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><circle cx="22" cy="17.5" r="6.5"/><path d="M9.5 37c1.8-6.6 6.5-9.5 12.5-9.5S32.7 30.400 34.500 37"/></svg><h3>Member 1</h3><p>Role to be confirmed</p></div><div class="card member"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><circle cx="22" cy="17.5" r="6.5"/><path d="M9.5 37c1.8-6.6 6.5-9.5 12.5-9.5S32.7 30.400 34.500 37"/></svg><h3>Member 2</h3><p>Role to be confirmed</p></div><div class="card member"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><circle cx="22" cy="17.5" r="6.5"/><path d="M9.5 37c1.8-6.6 6.5-9.5 12.5-9.5S32.7 30.400 34.500 37"/></svg><h3>Member 3</h3><p>Role to be confirmed</p></div><div class="card member"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><circle cx="22" cy="17.5" r="6.5"/><path d="M9.5 37c1.8-6.6 6.5-9.5 12.5-9.5S32.7 30.400 34.500 37"/></svg><h3>Member 4</h3><p>Role to be confirmed</p></div><div class="card member"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><circle cx="22" cy="17.5" r="6.5"/><path d="M9.5 37c1.8-6.6 6.5-9.5 12.5-9.5S32.7 30.400 34.500 37"/></svg><h3>Member 5</h3><p>Role to be confirmed</p></div><div class="card member"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><circle cx="22" cy="17.5" r="6.5"/><path d="M9.5 37c1.8-6.6 6.5-9.5 12.5-9.5S32.7 30.400 34.500 37"/></svg><h3>Member 6</h3><p>Role to be confirmed</p></div></div>
+      </div>
+    </section>
+    <section class="section" id="collaboration" aria-labelledby="w-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="w-h">Team Collaboration &amp; Challenges Overcome</h2><p>How we work, and what we fixed.</p></div>
+        <div class="bento c3"><div class="card"><h3>Collaboration</h3><p>One owner and one reviewer per deliverable.</p></div><div class="card"><h3>Conflict management</h3><p>Check the brief first. The owner decides and records why.</p></div><div class="card"><h3>Accountability</h3><p>Every website change goes through a pull request.</p></div></div>
+        <div class="card challenges"><table class="stackable">
+          <thead><tr><th scope="col">Challenge</th><th scope="col">What we changed</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Private reports, shared ledger</th><td>Only the report hash goes on-chain</td><td><a href="#technology">On-chain data</a></td></tr>
+            <tr><th scope="row">Records vanished without scripts</th><td>All eight now sit in the page</td><td><a href="https://github.com/arthursoon/Siliconproof/pull/15" target="_blank" rel="noopener">Pull request 15</a></td></tr>
+            <tr><th scope="row">Old styles broke new pages</th><td>Every style and script file is versioned</td><td><a href="https://github.com/arthursoon/Siliconproof/pull/13" target="_blank" rel="noopener">Pull request 13</a></td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <ul class="footer-nav">
-        <li><a href="index.html">Platform</a></li>
-        <li><a href="evidence.html">Evidence</a></li>
-        <li><a href="architecture.html">Architecture</a></li>
-        <li><a href="explorer.html">Sepolia Explorer</a></li>
-        <li><a href="compare.html">Compare</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="company.html">Company</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#how">Solution</a></li>
+        <li><a href="#try">Demo</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#compare">Compare</a></li>
+        <li><a href="#plans">Pricing</a></li>
+        <li><a href="#about">Company</a></li>
+        <li><a href="explorer.html">Explorer</a></li>
         <li><a href="references.html">References</a></li>
       </ul>
       <a class="footer-qr" href="https://verify-silicon-flow.base44.app">
@@ -219,11 +372,11 @@ Result: PASS</textarea>
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261230h"></script>
-  <script src="js/poc-data.js?v=20261230h"></script>
-  <script src="js/rpc.js?v=20261230h"></script>
-  <script src="js/sepolia.js?v=20261230h"></script>
-  <script src="js/console.js?v=20261230h"></script>
-  <script src="js/demos.js?v=20261230h"></script>
+  <script src="js/app.js?v=20261230k"></script>
+  <script src="js/poc-data.js?v=20261230k"></script>
+  <script src="js/rpc.js?v=20261230k"></script>
+  <script src="js/sepolia.js?v=20261230k"></script>
+  <script src="js/console.js?v=20261230k"></script>
+  <script src="js/demos.js?v=20261230k"></script>
 </body>
 </html>

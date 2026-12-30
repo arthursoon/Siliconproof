@@ -6,7 +6,7 @@
   var URL_ = "https://ethereum-sepolia-rpc.publicnode.com";
   var GET_LOT = "0x8ce16f81", VERIFY_LOT = "0x6f8ba0ff";       // function selectors
   var ERRORS = { "0x6938b20f": "LotNotVerified", "0xef73a34f": "SealMismatch", "0xeee7dcda": "UnknownLot", "0x233d1021": "ReportHashMismatch" };
-  var STATUS = ["None", "Awaiting test", "Verified", "Rejected"];
+  var STATUS = ["None", "Awaiting test", "Verified", "Rejected", "Re-check needed"];
 
   /* ---- keccak-256, so any typed lot ID can be looked up ---------------------- */
   var M = (1n << 64n) - 1n, RC = [], ROT = [], PI = [];
