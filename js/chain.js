@@ -78,7 +78,7 @@
   var ASIATEST = entity("AsiaTest Labs, Penang", "lab", "Lab", "penang", "Penang, Malaysia", "Accredited counterfeit-detection test lab.");
   var FORMOSA = entity("Formosa Reliability Lab, Taipei", "lab", "Lab", "taipei", "Taipei, Taiwan", "Accredited component test and failure-analysis lab.");
   var LARKSPUR = entity("Larkspur EMS, Penang", "buyer", "Buyer", "penang", "Penang, Malaysia", "Contract electronics manufacturer.");
-  var TANJONG = entity("Tanjong Automotive Systems, Singapore", "buyer", "Buyer", "singapore", "Singapore", "Maker of automotive control modules.");
+  var TANJONG = entity("Tanjong Industrial Systems, Singapore", "buyer", "Buyer", "singapore", "Singapore", "Maker of automotive control modules.");
   var KANTO = entity("Kanto Line Controls, Tokyo", "buyer", "Buyer", "tokyo", "Tokyo, Japan", "Maker of industrial control boards.");
 
   var SELLERS = [ORION, STRAIT, KOWLOON, SEOULSEMI];
@@ -245,6 +245,7 @@
     if (!check("Caller owns the lot", action.from === lot.owner, ERR_NOT_OWNER, "REJECTED")) return done();
     if (!check("Lot is not flagged", lot.status !== "Flagged", ERR_MISMATCH, "FLAGGED")) return done();
     if (!check("Lot has a lab attestation", lot.status !== "Awaiting test", ERR_NOT_VERIFIED, "REJECTED")) return done();
+    if (!check("A lab has checked the reseal", lot.status !== "Re-check needed", ERR_NOT_VERIFIED, "REJECTED")) return done();
     if (action.type === "split") {
       var q = action.qty;
       if (!check("Split quantity is at least 1", q >= 1 && Math.floor(q) === q, ERR_SPLIT_MIN, "REJECTED")) return done();
@@ -334,12 +335,13 @@
       child.createdTx = t.hash;
       child.sample = lot.sample;
       child.txs.push(t.hash);
-      setStatus(child, "Verified");
+      setStatus(child, "Re-check needed");
       if (!lot.sample) addActive(child);
       lot.children.push(child.id);
       t.children.push(child.id);
       lot.qty -= q;
     });
+    setStatus(lot, "Re-check needed");
     return t;
   }
   function actSplit(b, lot) {
@@ -408,6 +410,9 @@
       switch (lot.status) {
         case "Awaiting test":
           return actAttest(b, lot);
+        case "Re-check needed":
+          attest(b, lot, chance(0.65) ? ASIATEST : FORMOSA, true, lot.report);
+          return true;
         case "Flagged":
           return x < 0.65 ? actAttest(b, lot) : failFlagged(b, lot);
         case "Verified":
@@ -439,6 +444,7 @@
     });
     lot.createdTx = t.hash;
   }
+  function recheck(b, id) { attest(b, lots[id], ASIATEST, true, lots[id].report); }
   var SCRIPT = [
     [600, function (b) { sampleLot(b, "LOT-A9", PARTS[0], 1400, ORION, "SEAL-417007", "DC 2338"); }],
     [900, function (b) { sampleLot(b, "LOT-C9", PARTS[2], 160, SEOULSEMI, "SEAL-552190", "DC 2341"); }],
@@ -466,7 +472,9 @@
       var lot = lots["LOT-C9"];
       addTx(b, { type: "Transfer", from: lot.owner, to: STRAIT.addr, lot: lot.id, ok: false, reason: ERR_SCRAPPED, args: transferArgs(lot, STRAIT.addr, lot.qty, lot.seal) });
     }],
+    [9500, function (b) { recheck(b, "LOT-A9"); recheck(b, "LOT-A9-1"); }],
     [11000, function (b) { split(b, lots["LOT-A9"], [400]); }],
+    [11500, function (b) { recheck(b, "LOT-A9"); recheck(b, "LOT-A9-2"); }],
     [12500, function (b) { transferOk(b, lots["LOT-A9-2"], KANTO.addr); }]
   ];
   var scriptAt = {};
@@ -561,7 +569,7 @@
     return {
       ok: true, lot: lotId, checks: res.checks, keep: lot.qty - qty,
       call: 'splitLot("' + lotId + '", [' + qty + "])",
-      child: { id: id, qty: qty, seal: "SEAL-" + (100000 + parseInt(hashText(id + ":" + qty, 6), 16) % 900000), status: "Verified" }
+      child: { id: id, qty: qty, seal: "SEAL-" + (100000 + parseInt(hashText(id + ":" + qty, 6), 16) % 900000), status: "Re-check needed" }
     };
   }
 

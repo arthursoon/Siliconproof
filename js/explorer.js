@@ -43,7 +43,7 @@
 
   var STATUS_CLASS = {
     "Verified": "badge-verified", "Flagged": "badge-flagged", "Blocked": "badge-blocked",
-    "Scrapped": "badge-blocked", "Split": "badge-planned", "Awaiting test": "badge-pending"
+    "Scrapped": "badge-blocked", "Split": "badge-planned", "Awaiting test": "badge-pending", "Re-check needed": "badge-pending"
   };
   function statusBadge(s) { return '<span class="badge ' + (STATUS_CLASS[s] || "badge-planned") + '">' + esc(s) + "</span>"; }
   function resultBadge(t) {
@@ -217,6 +217,7 @@
     "Flagged": "Something didn't match at a handover or the lab is reviewing its report. A fresh accredited-lab re-test is needed before the lot can be transferred.",
     "Blocked": "The lab test failed. The contract will not accept transfers of this lot.",
     "Scrapped": "The owner scrapped this lot. The contract rejects any attempt to resell it.",
+    "Re-check needed": "The box was opened in a split. An accredited lab must check the new seal before it can move.",
     "Awaiting test": "Registered by the seller. Waiting for an accredited lab to attest a test report."
   };
 
@@ -608,7 +609,7 @@
       var tested = [];
       Object.keys(C.lots).forEach(function (id) {
         var l = C.lots[id];
-        if (l.owner === addr && (l.status === "Verified" || l.status === "Flagged" || l.status === "Awaiting test")) held.push(l);
+        if (l.owner === addr && (l.status === "Verified" || l.status === "Flagged" || l.status === "Awaiting test" || l.status === "Re-check needed")) held.push(l);
         if (e.role === "lab" && l.lab === addr && !l.parent) tested.push(l);
       });
       held.reverse();

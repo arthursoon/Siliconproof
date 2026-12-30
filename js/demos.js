@@ -155,6 +155,8 @@
       put("cost", money(c)); put("handovers", hand.value); put("sublots", subs.value);
       put("before", money(before)); put("after", money(after)); put("saved", (saved < 0 ? "−" : "") + money(Math.abs(saved)));
       put("tests", UI.num(tests)); put("lab", money(CHECK * checks));
+      var n = +subs.value;                                       // splitting means a lab checks each new seal
+      put("reseal", n < 2 ? "No split, so no reseal check." : saved > 0 ? "Reseal checks are not priced yet. The saving disappears if each costs more than " + money(saved / n) + "." : "Reseal checks are not priced yet and would add to the loss.");
       $(el, "[data-bar]").style.width = Math.min(100, Math.max(1, after / before * 100)) + "%";
     }
     [cost, hand, subs].forEach(function (i) { i.addEventListener("input", update); });

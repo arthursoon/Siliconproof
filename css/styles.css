@@ -930,3 +930,18 @@ body[data-page="one"] { --pad: 3.75rem; }
   .g-row > span, .g-row i { grid-column: 1 !important; grid-row: auto; } .g-row i { height: auto; background: none; }
   .g-row em { position: static; width: auto; height: auto; clip-path: none; font-style: normal; color: var(--accent); font-size: .85rem; }
 }
+
+/* ---------- Phone fit ---------- */
+.plan .price, .calc > div, .calc-field { min-width: 0; }
+.plan .price { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .plan .price { font-size: 1.9rem; }
+  .calc { grid-template-columns: minmax(0, 1fr); }
+  .calc input[type=range] { width: 100%; min-width: 0; }
+  .app .mono { overflow-wrap: anywhere; white-space: normal; }
+}
+@media (max-width: 600px) {
+  .calc .seg { flex-wrap: wrap; }
+  .app table td .mono, .app table td span.mono { overflow-wrap: anywhere !important; white-space: normal !important; min-width: 0; }
+  .app table td { min-width: 0; }
+}
