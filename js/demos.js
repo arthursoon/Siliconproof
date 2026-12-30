@@ -16,6 +16,7 @@
         document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
       });
     }
+    if (el.hasAttribute("data-tabs-init")) select(tabs[0]);
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () { select(t); });
       t.addEventListener("keydown", function (e) {

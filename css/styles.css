@@ -830,3 +830,25 @@ section.scan-panel { padding: 0; }
 
 /* Simulated lot, transaction and block pages: space between the title and the first card */
 #scan-view > .scan-title, #scan-view > :has(> .scan-title):not(.scan-card) { margin-bottom: 1.25rem; }
+
+/* ---------- Why now, steps, comparison ---------- */
+.btn-row.after { margin-top: 2rem; }
+.news { display: flex; flex-direction: column; } .news .source { margin-top: auto; padding-top: 1rem; }
+.news-date, .step-no { margin-bottom: .75rem; color: var(--accent); }
+.steps { margin: 0; padding: 0; list-style: none; }
+.with-us { background: var(--accent-bg); } .compare td.with-us { color: var(--text); }
+.vs-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.vs-tabs button { min-height: 44px; padding: .4rem 1rem; color: var(--muted); background: rgba(255, 255, 255, .04); border: 1px solid var(--line-2); border-radius: 10px; cursor: pointer; }
+.vs-tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent-bg); border-color: rgba(52, 211, 153, .6); }
+.vs-panel { padding: 2rem; } .vs-panel + .vs-panel { margin-top: 1rem; }
+.vs-panel dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 0; }
+.vs-panel dl > div { padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--r2); }
+.vs-panel dl > .is-us { background: var(--accent-bg); border-color: rgba(52, 211, 153, .5); }
+.vs-panel dt { margin-bottom: .4rem; font-size: .84rem; color: var(--muted); } .vs-panel dd { margin: 0; font-size: 1.0625rem; }
+.vs-matrix th, .vs-matrix td { padding-inline: 1rem; }
+.costbars { padding: 2rem; }
+.cost-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 6rem; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.cost-bar i { display: block; height: 28px; min-width: 6px; border-radius: 6px; background: #3A4760; } .cost-bar i.is-sp { background: var(--brand); }
+.cost-row output { text-align: right; }
+@media (max-width: 900px) { .vs-panel dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .bento.c4 { grid-template-columns: minmax(0, 1fr); } .vs-panel, .costbars { padding: 1.4rem; } .vs-panel dl { grid-template-columns: minmax(0, 1fr); } .cost-row { grid-template-columns: 1fr auto; gap: .4rem 1rem; } .cost-bar { grid-column: 1 / -1; grid-row: 2; } }

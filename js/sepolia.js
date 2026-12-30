@@ -141,7 +141,7 @@
       d.scenarios.map(function (s, i) {
         return '<article class="tx" data-type="' + s.type + '"><div class="tx-row">' +
           '<span class="tx-hash">' + ext(s.etherscanUrl, UI.short(s.txHash, 10, 6), "Open transaction " + s.txHash + " on Etherscan") + UI.copyBtn(s.txHash) + "</span>" +
-          '<h3 class="tx-name"><button type="button" class="tx-title" aria-haspopup="dialog" data-open-tx="' + i + '">' + esc(s.title) + '</button><small class="mono">' + esc(s.function) + "()</small></h3>" +
+          '<h3 class="tx-name"><button type="button" class="tx-title" aria-haspopup="dialog" data-open-tx="' + i + '">' + esc(s.title.replace("scrapped", "rejected")) + '</button><small class="mono">' + esc(s.function) + "()</small></h3>" +
           '<span class="mono tx-lot">' + esc(lotOf(s)) + '</span><span class="tx-role">' + role(s) + "</span>" +
           '<span class="tx-block"><span class="mono">' + num(s.blockNumber) + "</span><small><time>" + s.timestamp.slice(11, 19) + "</time> UTC</small></span>" +
           '<span class="mono tx-gas">' + num(s.gasUsed) + '</span><span class="tx-status">' + result(s) + '</span><i class="tx-go" aria-hidden="true"></i></div></article>';
@@ -155,7 +155,7 @@
       var s = d.scenarios[i], n = d.scenarios.length, bad = s.type === "blocked";
       drawer.dataset.type = s.type;
       drawer.innerHTML = '<div class="drawer-inner"><div class="drawer-top"><span class="mono">' + (i + 1) + " / " + n + '</span><button type="button" class="step-btn" data-open-tx="' + (i + n - 1) % n + '" aria-label="Previous transaction">&#8592;</button><button type="button" class="step-btn" data-open-tx="' + (i + 1) % n + '" aria-label="Next transaction">&#8594;</button><button class="dialog-close" type="button" aria-label="Close">&times;</button></div>' +
-        '<h2 id="drawer-title">' + esc(s.title) + '</h2><p class="drawer-badges">' + result(s) + role(s) + '<span class="live-check" data-receipt>Checking live receipt</span></p>' +
+        '<h2 id="drawer-title">' + esc(s.title.replace("scrapped", "rejected")) + '</h2><p class="drawer-badges">' + result(s) + role(s) + '<span class="live-check" data-receipt>Checking live receipt</span></p>' +
         (bad ? '<div class="revert"><strong class="mono">' + esc(s.outputs.revertedWith) + "</strong><span>" + WHY[s.outputs.revertedWith] + "</span></div>" : "") +
         '<p class="drawer-sum">' + esc(s.summary) + "</p>" +
         '<div class="hash-box"><small>Transaction hash</small><div><span class="mono break">' + s.txHash + "</span>" + UI.copyBtn(s.txHash) + "</div></div>" +

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261230a">
+  <link rel="stylesheet" href="css/styles.css?v=20261230b">
 </head>
 <body data-page="pricing">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,6 +28,7 @@
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Platform</a></li>
+          <li><a href="compare.html">Compare</a></li>
           <li><a href="architecture.html">Architecture</a></li>
           <li><a href="explorer.html">Sepolia Explorer</a></li>
           <li><a href="pricing.html" aria-current="page">Pricing</a></li>
@@ -55,6 +56,12 @@
       </div>
     </section>
 
+    <section class="section" id="who-pays" aria-labelledby="wp-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="wp-h">Why each customer pays</h2><p>Each one gets something they lack today.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Customer</th><th scope="col">Pain today</th><th scope="col">What they get</th></tr></thead><tbody><tr><th scope="row">Distributor</th><td data-l="Pain today">Honest stock looks like anyone else’s</td><td data-l="What they get">A record buyers can check</td></tr><tr><th scope="row">Buyer</th><td data-l="Pain today">Trust the seller, or pay to re-test</td><td data-l="What they get">US$30 check, about 3% of a US$1,000 test</td></tr><tr><th scope="row">Lab</th><td data-l="Pain today">Paid once for each report</td><td data-l="What they get">US$6 each time a report is checked</td></tr></tbody></table></div>
+      </div>
+    </section>
     <section class="section" id="calculator" aria-labelledby="calc-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="calc-h">Repeat-test cost avoidance</h2><p>Illustrative. Move a slider to compare.</p></div>
@@ -83,12 +90,30 @@
         </div>
       </div>
     </section>
+    <section class="section" id="month" aria-labelledby="mo-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="mo-h">One month, worked through</h2><p>Illustrative: one distributor, 20 lots, 200 paid checks.</p></div>
+        <div class="bento c3">
+          <article class="card plan"><h3>Distributor pays</h3><p class="price">US$799</p><p class="then">US$499 plus 20 lots at US$15</p></article>
+          <article class="card plan"><h3>Buyers pay</h3><p class="price">US$6,000</p><p class="then">200 checks at US$30</p></article>
+          <article class="card plan"><h3>SiliconProof keeps</h3><p class="price">US$5,599</p><p class="then">US$799 plus US$4,800. Labs get US$1,200</p></article>
+        </div>
+        <p class="source">Revenue only, before running costs. Frequent buyers would take the US$299 plan, cheaper from the 10th paid check.</p>
+      </div>
+    </section>
+    <section class="section" id="market" aria-labelledby="mk-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="mk-h">How we reach the market</h2><p>Start small, then grow through labs.</p></div>
+        <ol class="bento c3 steps"><li class="card"><p class="mono step-no">01</p><h3>Pilot</h3><p>One lab, two distributors, one buyer.</p></li><li class="card"><p class="mono step-no">02</p><h3>Grow through labs</h3><p>Labs earn from checks, so they invite sellers.</p></li><li class="card"><p class="mono step-no">03</p><h3>Plug into tools</h3><p>APIs for stock systems. ERAI screening planned.</p></li></ol>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <ul class="footer-nav">
         <li><a href="index.html">Platform</a></li>
+        <li><a href="compare.html">Compare</a></li>
         <li><a href="architecture.html">Architecture</a></li>
         <li><a href="explorer.html">Sepolia Explorer</a></li>
         <li><a href="pricing.html">Pricing</a></li>
@@ -121,10 +146,10 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261230a"></script>
-  <script src="js/poc-data.js?v=20261230a"></script>
-  <script src="js/rpc.js?v=20261230a"></script>
-  <script src="js/sepolia.js?v=20261230a"></script>
-  <script src="js/demos.js?v=20261230a"></script>
+  <script src="js/app.js?v=20261230b"></script>
+  <script src="js/poc-data.js?v=20261230b"></script>
+  <script src="js/rpc.js?v=20261230b"></script>
+  <script src="js/sepolia.js?v=20261230b"></script>
+  <script src="js/demos.js?v=20261230b"></script>
 </body>
 </html>
