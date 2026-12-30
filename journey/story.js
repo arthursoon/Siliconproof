@@ -45,7 +45,27 @@
     });
   }
 
+  // Where the scene changes, the camera flies through a chip: out of one scene, into the next.
+  var OUT = 1.3, IN = 1.5, flew = false;
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function flight() {
+    var b = BEATS[i], next = BEATS[i + 1], prev = BEATS[i - 1], f = null;
+    var leaving = b.hold && next && next.view !== b.view, entered = flew && prev && prev.view !== b.view;
+    if (playing && !reduced.matches) {
+      if (leaving && b.hold - elapsed < OUT) f = { out: clamp01(1 - (b.hold - elapsed) / OUT) };
+      else if (entered && elapsed < IN) f = { "in": clamp01(elapsed / IN) };
+    }
+    window.SP_PORTAL = f;
+    var words = !playing ? 1 : f ? (f.out != null ? clamp01(1 - f.out * 2.2) : clamp01(f["in"] * 2.2 - 1.2))
+      : clamp01(Math.min(elapsed / .5, b.hold ? (b.hold - elapsed) / .5 : 1));
+    var panel = !f ? 1 : words;
+    cap.style.opacity = say.style.opacity = words;
+    document.querySelectorAll("main .card").forEach(function (c) { c.style.opacity = panel; });
+    document.querySelector("[data-stage]").style.setProperty("--labels", panel);
+  }
+
   function go(n) {
+    flew = playing && n === i + 1;
     i = Math.max(0, Math.min(BEATS.length - 1, n)); elapsed = 0;
     var b = BEATS[i];
     document.body.dataset.story = b.view;
@@ -63,6 +83,7 @@
     cap.querySelector("[data-end]").hidden = b.view !== "end";
     window.SP_STORY = b.scene || null;
     document.dispatchEvent(new CustomEvent("sp-story"));
+    flight();
     progress();
   }
 
@@ -72,12 +93,13 @@
     last = now;
     var hold = BEATS[i].hold;
     if (hold && elapsed >= hold) go(i + 1);
-    if (!BEATS[i].hold) return pause();
-    progress(); raf = requestAnimationFrame(tick);
+    flight(); progress();
+    if (!BEATS[i].hold && elapsed > IN + 1) return pause();
+    raf = requestAnimationFrame(tick);
   }
   function paint() { play.classList.toggle("is-playing", playing); play.setAttribute("aria-label", playing ? "Pause the story" : "Play the story"); }
   function resume() { if (i === BEATS.length - 1) go(0); playing = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); paint(); }
-  function pause() { playing = false; cancelAnimationFrame(raf); paint(); }
+  function pause() { playing = false; cancelAnimationFrame(raf); flight(); paint(); }
 
   function start() {
     open = true; bar.hidden = false;
@@ -89,7 +111,8 @@
   function leave() {
     if (!open) return;
     open = false; pause(); bar.hidden = true; cap.hidden = true; say.hidden = true;
-    delete document.body.dataset.story; window.SP_STORY = null;
+    delete document.body.dataset.story; window.SP_STORY = null; window.SP_PORTAL = null;
+    document.querySelectorAll("main .card").forEach(function (c) { c.style.opacity = ""; }); document.querySelector("[data-stage]").style.removeProperty("--labels");
     $("[data-story-open]").setAttribute("aria-pressed", "false");
     var flow = F.on; F.mode(flow);
     document.dispatchEvent(new CustomEvent("sp-story"));

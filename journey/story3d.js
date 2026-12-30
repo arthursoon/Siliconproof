@@ -69,7 +69,7 @@ export function createTray(THREE, { camera, environment, dotMap, rounded, merge 
   const sparks = new THREE.Points(sg, new THREE.PointsMaterial({ size: .09, map: dotMap, color: 0xFF7088, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
   sparks.frustumCulled = false; scene.add(sparks);
 
-  let current = null, t = 0, clock = 0;
+  let current = null, t = 0, clock = 0, held = 0;
   const look = V(0, 0, 0);
   function render(dt, size, beat) {
     if (beat !== current) { current = beat; t = 0; }
@@ -81,10 +81,12 @@ export function createTray(THREE, { camera, environment, dotMap, rounded, merge 
     scan.visible = beat === "reveal" && s < 3.6;
     scan.position.set(-3.8 + out(s / 3.6) * 7.6, .55, 0);
     for (const c of chips) {
-      const drop = beat === "arrive" ? out((s - c.n * .12) / .8) : 1;
+      const drop = beat === "arrive" && c.n !== 5 ? out((s - c.n * .12) / .8) : 1;
       const scanned = revealed && (beat !== "reveal" || scan.position.x > c.home.x || s >= 3.6);
       const hot = c.bad && (failing ? s > .5 + (c.n % 5) * .5 : scanned);
-      c.holder.position.set(c.home.x, (1 - drop) * 5 + (hot && beat === "reveal" ? .45 * out(s - 3.2) : 0), c.home.z);
+      const lift = hot && beat === "reveal" ? .45 * out(s - 3.2) : 0;
+      c.lift = still ? lift : (c.lift || 0) + (lift - (c.lift || 0)) * (1 - Math.pow(.02, dt));
+      c.holder.position.set(c.home.x, (1 - drop) * 5 + c.lift, c.home.z);
       if (failing && hot && !still) c.holder.position.x += Math.sin(clock * 38 + c.n) * .025;
       c.holder.visible = drop > 0;
       c.mark.material.map = c.bad && scanned ? worn : clean;
@@ -106,7 +108,9 @@ export function createTray(THREE, { camera, environment, dotMap, rounded, merge 
     p.needsUpdate = true; sparks.visible = failing && s > .8;
 
     const tan = Math.tan(camera.fov * Math.PI / 360);
-    const dist = Math.max(3.6 / (tan * size.freeH), 4.3 / (tan * camera.aspect * size.freeW)) * (beat === "reveal" ? 1 - .08 * out(s / 6) : 1);
+    const aimed = Math.max(3.6 / (tan * size.freeH), 4.3 / (tan * camera.aspect * size.freeW)) * (beat === "reveal" ? 1 - .08 * out(s / 6) : 1);
+    held = still || !held ? aimed : held + (aimed - held) * (1 - Math.pow(.15, dt));
+    const dist = held;
     const yaw = still ? .12 : .12 + Math.sin(clock * .14) * .14, pitch = .86;
     look.set(0, 0, size.freeH < 1 ? .7 : .9);       // leave room under the tray for the caption
     camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(look);

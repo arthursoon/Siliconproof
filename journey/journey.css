@@ -177,3 +177,5 @@ body[data-story="tray"] .tags, body[data-story="end"] .tags { display: none; }
 }
 body[data-story] .hint { display: none !important; }
 @media (max-width: 760px) { body[data-story="end"] .stage canvas { opacity: .22; } }
+/* Labels fade while the camera flies between scenes. */
+.stage .tags, .stage [class^="call"], .stage [class^="hub"], .stage [class^="city"] { opacity: var(--labels, 1); }

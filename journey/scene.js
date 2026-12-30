@@ -14,8 +14,8 @@ try {
     import("three/addons/postprocessing/OutputPass.js")
   ]);
   const { mergeGeometries } = await import("three/addons/utils/BufferGeometryUtils.js");
-  const { createTray } = await import("./story3d.js?v=1");
-  const { createGlobe } = await import("./globe.js?v=1");
+  const { createTray } = await import("./story3d.js?v=2");
+  const { createGlobe } = await import("./globe.js?v=2");
   if (document.fonts) await Promise.race([Promise.all([document.fonts.load('700 40px "Plus Jakarta Sans"'), document.fonts.load('500 40px "JetBrains Mono"')]).catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
   start(THREE, { ...box, ...composer, ...render, ...bloom, ...output, createGlobe, createTray, merge: mergeGeometries });
 } catch (e) { console.warn("SiliconProof: 3D view unavailable", e); fail(); }
@@ -513,6 +513,50 @@ function start(THREE, X) {
   }
 
   let queued = false, visible = true, last = 0, clock = 0, slow = 0;
+
+  /* ---- Scene changes are one camera move: down into a chip, and out of the matching chip ---- */
+  const seam = document.createElement("canvas");
+  Object.assign(seam.style, { position: "absolute", inset: "0", width: "100%", height: "100%", pointerEvents: "none", opacity: "0", transition: "none" });
+  canvas.after(seam);
+  const aimAt = new THREE.Matrix4(), turned = new THREE.Quaternion(), from = new THREE.Vector3(), box = new THREE.Box3();
+  const TOP_DOWN = new THREE.Vector3(0, 0, -1), UP = new THREE.Vector3(0, 1, 0);
+  function chipTarget() {
+    if (inTray()) return { at: new THREE.Vector3(-.81, .2, 0), normal: UP, up: TOP_DOWN, near: .62 };
+    if (inFlow()) {
+      const h = globe.hero(); if (!h) return null;
+      return { at: h.at.clone().addScaledVector(h.normal, .2 * h.size), normal: h.normal, up: UP, near: .62 * h.size };
+    }
+    box.setFromObject(lot.body);
+    const mid = box.getCenter(new THREE.Vector3()), wide = box.max.x - box.min.x;
+    return { at: mid.setY(box.max.y), normal: UP, up: TOP_DOWN, near: wide * .55 };
+  }
+  function fly() {
+    const f = window.SP_PORTAL, w = stage.clientWidth, h = stage.clientHeight;
+    const k = !f ? 0 : f.out != null ? ease(f.out) : 1 - ease(f["in"]);
+    camera.near = k > 0 ? .01 : .1;
+    camera.setViewOffset(w, h, -side * (1 - k) / 2, (side ? 90 : 0) * (1 - k) / 2, w, h);
+    if (k > 0) {
+      const t = chipTarget();
+      if (t) {
+        from.copy(camera.position).sub(t.at);
+        const far = from.length(), dist = Math.exp(Math.log(far) + (Math.log(t.near) - Math.log(far)) * k);
+        const dir = from.normalize().lerp(t.normal, k).normalize();
+        aimAt.lookAt(t.at.clone().addScaledVector(t.normal, t.near), t.at, t.up); turned.setFromRotationMatrix(aimAt);
+        camera.quaternion.slerp(turned, Math.min(1, k * 1.5));
+        camera.position.copy(t.at).addScaledVector(dir, dist);
+      }
+    }
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  }
+  function shot() {
+    composer.render();
+    const f = window.SP_PORTAL;
+    if (f && f.out > .85) {                        // remember the last view of the scene being left
+      seam.width = canvas.width; seam.height = canvas.height;
+      seam.getContext("2d").drawImage(canvas, 0, 0);
+    }
+    seam.style.opacity = f && f["in"] != null ? Math.max(0, 1 - f["in"] / .28) : 0;
+  }
   function frame(now) {
     queued = false;
     try {
@@ -524,16 +568,16 @@ function start(THREE, X) {
       clock += dt; since += dt;
       if (inTray()) {
         tray.render(dt, free, inTray());
-        composer.render();
+        fly(); shot();
       } else if (inFlow()) {
         globe.render(dt, free);
-        composer.render();
+        fly(); shot();
         globe.label(free.side);
       } else {
         pose(still ? 9 : since, still ? 0 : clock);
-        aim(dt, clock);
+        aim(window.SP_PORTAL && window.SP_PORTAL["in"] != null ? 60 : dt, clock);
         dustPoints.rotation.y = still ? 0 : clock * .012;
-        composer.render();
+        fly(); shot();
         for (const [name, p] of Object.entries(AT)) place(tags[name], v.clone().set(p.x, -.6, p.z + 3.55));
         place(note, noteAt, true);
       }

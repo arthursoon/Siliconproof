@@ -207,6 +207,7 @@ export function createGlobe(THREE, { camera, renderer, stage, dotMap, environmen
   }
 
   const p = V(), proj = V(), toCam = V();
+  let hero = null;
   function render(dt, size) {
     if (!hubs) setup();
     const F = window.SPFlow, T = F.time(), D = F.duration, STEP = F.step, still = reduced.matches, picked = F.picked();
@@ -288,6 +289,12 @@ export function createGlobe(THREE, { camera, renderer, stage, dotMap, environmen
       }
     }
     for (let i = shieldsUsed; i < shields.length; i++) shields[i].visible = false;
+    const fly = window.SP_PORTAL;
+    if (fly && fly.out != null) {
+      const at = onSphere(1.35, 103.8).multiplyScalar(1.14), size = .5 * Math.min(1, fly.out * 2.5);
+      chip(at, Math.max(.03, size), 0, MINT, null);
+      hero = { at, normal: facing.clone(), size: .5 * 1.6 * K };
+    }
     for (const m of [...parts, ...rings]) { m.count = chips; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.boundingSphere = null; }
     rest.end(); glow.end(); comet.end();
   }
@@ -329,5 +336,5 @@ export function createGlobe(THREE, { camera, renderer, stage, dotMap, environmen
     const found = ray.intersectObjects([base, lid], false)[0];
     return found ? owner[found.instanceId] : null;
   }
-  return { scene, render, label, pick, turn, zoom, home };
+  return { scene, render, label, pick, turn, zoom, home, hero: () => hero };
 }
