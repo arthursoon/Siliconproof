@@ -852,3 +852,8 @@ section.scan-panel { padding: 0; }
 .cost-row output { text-align: right; }
 @media (max-width: 900px) { .vs-panel dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .bento.c4 { grid-template-columns: minmax(0, 1fr); } .vs-panel, .costbars { padding: 1.4rem; } .vs-panel dl { grid-template-columns: minmax(0, 1fr); } .cost-row { grid-template-columns: 1fr auto; gap: .4rem 1rem; } .cost-bar { grid-column: 1 / -1; grid-row: 2; } }
+
+/* ---------- Page-to-page flow ---------- */
+.after-table { margin-top: 1.25rem; }
+.next-page { display: flex; justify-content: flex-end; padding-block: var(--pad) 3rem; }
+main > .section:has(+ .next-page) { padding-bottom: 0; }
