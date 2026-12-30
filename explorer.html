@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23047857'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=20261230c">
+  <link rel="stylesheet" href="css/styles.css?v=20261230d">
 </head>
 <body data-page="explorer">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,6 +63,13 @@
       </div>
     </section>
 
+    <section class="section" id="refused" aria-labelledby="rf-h">
+      <div class="container" data-reveal>
+        <div class="head"><h2 id="rf-h">Why three were refused</h2><p>The contract’s own error for each attempt.</p></div>
+        <div class="card compare"><table class="stackable"><thead><tr><th scope="col">Attempt</th><th scope="col">Contract error</th></tr></thead><tbody><tr><th scope="row">A seller who no longer holds the lot</th><td data-l="Contract error"><code>NotCurrentHolder</code></td></tr><tr><th scope="row">Resale of a rejected lot</th><td data-l="Contract error"><code>LotNotVerified</code></td></tr><tr><th scope="row">Wrong seal and short quantity</th><td data-l="Contract error"><code>SealMismatch</code></td></tr></tbody></table></div>
+        <p class="source"><a href="https://github.com/arthursoon/Siliconproof/blob/main/poc/contracts/SiliconProofRegistry.sol" target="_blank" rel="noopener">Read the contract source</a>. Errors replayed on Sepolia, 30 December 2026.</p>
+      </div>
+    </section>
     <section class="section" id="film" aria-labelledby="film-h">
       <div class="container" data-reveal>
         <div class="head"><h2 id="film-h">Watch all eight transactions</h2></div>
@@ -146,11 +153,11 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261230c"></script>
-  <script src="js/poc-data.js?v=20261230c"></script>
-  <script src="js/rpc.js?v=20261230c"></script>
-  <script src="js/sepolia.js?v=20261230c"></script>
-  <script src="js/chain.js?v=20261230c"></script>
-  <script src="js/explorer.js?v=20261230c"></script>
+  <script src="js/app.js?v=20261230d"></script>
+  <script src="js/poc-data.js?v=20261230d"></script>
+  <script src="js/rpc.js?v=20261230d"></script>
+  <script src="js/sepolia.js?v=20261230d"></script>
+  <script src="js/chain.js?v=20261230d"></script>
+  <script src="js/explorer.js?v=20261230d"></script>
 </body>
 </html>

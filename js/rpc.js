@@ -74,7 +74,14 @@
     return call(VERIFY_LOT + keccak(id).slice(2) + window.POC_DATA.reportSha256.slice(2) + keccak(seal).slice(2))
       .then(function () { return { ok: true }; }, function (e) { if (e.revert) return { ok: false, error: e.revert }; throw e; });
   }
-  function receipt(hash) { return request("eth_getTransactionReceipt", [hash]); }
+  // The first node drops old receipts, so ask a second public node before giving up.
+  function receipt(hash) {
+    return request("eth_getTransactionReceipt", [hash]).then(function (r) {
+      return r || fetch("https://sepolia.drpc.org", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getTransactionReceipt", params: [hash] }) })
+        .then(function (res) { return res.json(); }).then(function (j) { if (!j.result) throw new Error("no receipt"); return j.result; });
+    });
+  }
 
   /* ---- Block poll and the telemetry strip ------------------------------------------- */
   function paint() {

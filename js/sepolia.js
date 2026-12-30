@@ -169,7 +169,7 @@
         var ok = r && (r.status === "0x1") === !bad && parseInt(r.blockNumber, 16) === s.blockNumber;
         el.className = "live-check " + (ok ? "is-live" : "is-off");
         el.textContent = ok ? "Live receipt matches" : "Live receipt differs";
-      }, function () { el.textContent = "Recorded · RPC offline"; });
+      }, function () { el.textContent = "Recorded · live receipt unavailable"; });
     }
     view.addEventListener("click", function (e) {
       var row = e.target.closest(".tx");
