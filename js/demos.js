@@ -170,6 +170,13 @@
   demo("[data-tamper]", function (el) {
     var hexEl = $(el, "[data-hex]"), verdict = $(el, "[data-verdict]"), chainEl = $(el, "[data-chain]"), liveEl = $(el, "[data-live]"), btn = $(el, "[data-flip]");
     var hex = function (n) { return ("0" + n.toString(16)).slice(-2); };
+    var more = $(el, "[data-hex-more]");
+    if (more) more.addEventListener("click", function () {
+      var open = hexEl.classList.toggle("is-open");
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+      more.textContent = open ? "Show fewer bytes" : "Show all bytes";
+      if (!open) hexEl.scrollIntoView({ block: "nearest" });
+    });
     if (!(window.crypto && crypto.subtle)) { verdict.textContent = "This check needs a secure (https) page."; btn.disabled = true; return; }
     Promise.all([window.SPSepolia.load(), fetch("poc/evidence/lab-report-LOT-A7.enc").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
