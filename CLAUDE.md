@@ -24,7 +24,7 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 - Emerald (`#10B981`, text `#4ADEB0`) is the one accent, on the site and in both films: buttons, links, active states, and verified, confirmed and live status. Button text on emerald is dark (`#03150F`). No blue. Crimson (`#F43F5E`) is for blocked, rejected or quarantined, amber for flagged, pending or offline. The three blocked transactions carry an "Attacker" role chip plus the wallet that sent them.
 - Fonts: Plus Jakarta Sans for headings (-0.035em), Inter for text, JetBrains Mono with tabular numbers for lot IDs, hashes, blocks and addresses (Google Fonts).
 - Headings: 6 words at most. Sublines: 12 words at most. At least 100px between sections.
-- No geographic maps.
+- No geographic maps, except the Southeast Asia globe in `journey/`.
 
 ## Interactive, not text
 - Every page has one interactive centrepiece. No section has more than 2 short sentences of text.
@@ -38,6 +38,8 @@ Company website for SiliconProof, a fictional blockchain start-up for a Ngee Ann
 4. `pricing.html` Pricing: Distributors US$499/month + US$15 per lot; Buyers 10 free checks/month, then US$30 per check or US$299/month; Accredited Labs free to join, earn 20% of check fees that use their report. Calculator (illustrative).
 5. `company.html` Company: background, vision, ESG and green finance, planned integrations, team of six (placeholders until the group confirms), team collaboration and challenges overcome. List only challenges with evidence.
 6. `labels.html` Two box labels with QR codes (`assets/img/qr-box-*.svg`, full `?lot=&seal=` links to the Base44 app): one A4 sheet in print, side by side on a large screen. Never link to it from the site, and never say on it which box is fake.
+
+7. `journey/` The buyer’s story: a standalone page (own CSS and JS) with the Story, LOT-A7 and Test lots views. It reads `js/poc-data.js` and `js/rpc.js`. The test lots are scripted testnet transactions on their own contract, and their cities are assigned, not real locations.
 
 `network.html`, `problem.html`, `solution.html`, `how-it-works.html`, `team.html` and `poc.html` only redirect, so old links keep working.
 

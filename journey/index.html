@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The buyer’s story | SiliconProof</title>
+  <meta name="description" content="Follow one chip lot through its real transactions on Ethereum Sepolia.">
+  <meta name="theme-color" content="#05070E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305070E'/%3E%3Crect x='5' y='5' width='14' height='14' rx='3' fill='none' stroke='%23F1F5FB' stroke-width='1.6'/%3E%3Cpath d='M8.5 12.3l2.4 2.4 4.6-5.2' stroke='%2334D399' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="journey.css?v=2">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="SiliconProof home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#F1F5FB" stroke-width="1.6"/><path d="M8.2 12.3l2.6 2.6 5-5.6" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5" stroke="#F1F5FB" stroke-width="1.4"/></svg>
+      <span>SiliconProof</span>
+    </a>
+    <h1 class="only-story">The buyer’s <b>story</b></h1>
+    <h1 class="only-lot">Follow <b>LOT-A7</b></h1>
+    <h1 class="only-flow">Watch <b>test lots</b></h1>
+    <a class="chain only-lot" href="https://sepolia.etherscan.io/address/0xAFe1082EE8a9AFb16Ba735891493fFeDBa4B9cFD" target="_blank" rel="noopener">Ethereum Sepolia contract ↗</a>
+    <div class="switch" role="group" aria-label="View" data-mode-switch><button type="button" data-story-open aria-pressed="false">Story</button><button type="button" data-view-set="lot" aria-pressed="true">LOT-A7</button><button type="button" data-view-set="flow" aria-pressed="false">Test lots</button></div>
+  </header>
+
+  <main>
+    <div class="stage" data-stage>
+      <canvas tabindex="0" role="img" aria-label="3D view of the lot. Drag or use the arrow keys to rotate, plus and minus to zoom."></canvas>
+      <div class="tags" aria-hidden="true">
+        <span class="tag" data-tag="distributor">Distributor</span>
+        <span class="tag" data-tag="lab">Lab</span>
+        <span class="tag" data-tag="broker">Broker</span>
+        <span class="tag" data-tag="buyer">Buyer</span>
+        <span class="tag tag-note" data-tag="note"></span>
+      </div>
+      <p class="buyer" data-buyer aria-live="polite" hidden></p>
+      <div class="cap" data-cap aria-live="polite" hidden>
+        <h2></h2>
+        <p></p>
+        <div data-end hidden>
+          <small>Verified does not guarantee every chip is authentic.</small>
+          <button type="button" data-story-again>Watch again</button>
+          <a href="../pricing.html">See pricing</a>
+          <a href="../index.html">Back to the website</a>
+        </div>
+      </div>
+      <p class="hint">Drag to rotate · Scroll to zoom<span class="only-flow"> · Click a city or a chip</span></p>
+      <p class="nogl">The 3D view could not load. Every step and its transaction is still below.</p>
+    </div>
+
+    <section class="card only-lot" aria-live="polite">
+      <div class="meta"><span data-count>Step 1 of 7</span><span class="result" data-result>Confirmed</span></div>
+      <h2 data-title>Listed, not yet tested</h2>
+      <p class="line" data-line>A distributor registers 1,400 chips. They cannot move yet.</p>
+      <dl data-facts>
+        <div><dt>Lot</dt><dd>LOT-A7</dd></div>
+        <div><dt>Status</dt><dd>Awaiting test</dd></div>
+        <div><dt>Held by</dt><dd>Distributor</dd></div>
+        <div><dt>Chips</dt><dd>1,400</dd></div>
+        <div><dt>Seal</dt><dd>SEAL-417007</dd></div>
+        <div><dt>Lab report</dt><dd>None yet</dd></div>
+      </dl>
+      <a class="tx" data-tx href="https://sepolia.etherscan.io/tx/0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2" target="_blank" rel="noopener"><span>View transaction ↗</span><code data-hash>0x55225ca9…3cf2</code></a>
+      <p class="proof" data-proof>Recorded on 28 Dec 2026</p>
+      <p class="note">Verified means accredited-lab evidence and unbroken custody. It does not guarantee every chip is authentic.</p>
+    </section>
+
+    <section class="card only-flow" aria-label="Test lots">
+      <h2>Test lots on Sepolia</h2>
+      <p class="line">Real testnet transactions, replayed on a loop. Each dot is a lot.</p>
+      <dl>
+        <div><dt>Transactions</dt><dd data-total></dd></div>
+        <div><dt>Lots</dt><dd data-lots></dd></div>
+        </dl>
+      <ul class="tally" aria-label="Refused on-chain">
+        <li><b data-count-tag="NotCurrentHolder"></b><span>NotCurrentHolder</span></li>
+        <li><b data-count-tag="SealMismatch"></b><span>SealMismatch</span></li>
+        <li><b data-count-tag="LotNotVerified"></b><span>LotNotVerified</span></li>
+        <li><b data-count-tag="Rejected by lab"></b><span>Rejected by lab</span></li>
+      </ul>
+      <button type="button" class="picked" data-picked hidden><span></span><b aria-hidden="true">×</b><em class="sr">Show all cities</em></button>
+      <ol class="feed" data-feed></ol>
+      <a class="tx" data-contract target="_blank" rel="noopener"><span>View test contract ↗</span></a>
+      <p class="note">These are test lots, not customer trades. They use their own contract, apart from LOT-A7.</p>
+    </section>
+
+    <div class="steps flowbar only-flow">
+      <button type="button" class="ctl is-playing" data-flow-play aria-label="Pause the flow"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3l8 5-8 5z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+      <div class="track" aria-hidden="true"><i data-progress></i></div>
+      <div class="switch" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="3" aria-pressed="false">3×</button></div>
+    </div>
+
+    <nav class="steps only-lot" aria-label="Steps in the journey">
+      <button type="button" class="ctl" data-play aria-label="Play the journey"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3l8 5-8 5z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+      <ol>
+        <li><a data-step href="https://sepolia.etherscan.io/tx/0x55225ca980a249a5077dabafa974e035eed881e8ba432951ca70b33cc07b3cf2">Register</a></li>
+        <li><a data-step href="https://sepolia.etherscan.io/tx/0xa61318c450025cd1d9e043db432669272de64bdda4bd330052a8222f2be60a70">Lab test</a></li>
+        <li><a data-step href="https://sepolia.etherscan.io/tx/0xd20a3ee9308eb9e79997095902045d131e1db3f6c2bbf5d43de3ec7cc21cead2">Transfer</a></li>
+        <li><a data-step href="https://sepolia.etherscan.io/tx/0xf2ecb1ffff525d2162c62cb7d94450e4a12b15b266c2ef55dd584673db96d5ce">Split</a></li>
+        <li><a data-step href="https://sepolia.etherscan.io/tx/0x800795121ccee5d00167932ab6bf13513904970b19dd0559ec0ac1c1a668049f">Buyer check</a></li>
+        <li><a data-step class="bad" href="https://sepolia.etherscan.io/tx/0xb1b819889dcaface4f3fe0010c639b82ac6b5be021bb331fbf55e1f44f19e7b3">Second sale</a></li>
+        <li><a data-step class="bad" href="https://sepolia.etherscan.io/tx/0x6652155f7c7ff03be8ee52d73e11b85e394aba4d635c93f10d0933539ab4935e">Broken seal</a></li>
+      </ol>
+    </nav>
+    <div class="steps storybar" data-storybar hidden>
+      <button type="button" class="ctl" data-story-play aria-label="Play the story"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3l8 5-8 5z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+      <button type="button" class="arrow" data-story-back aria-label="Previous">←</button>
+      <div class="chapters" data-chapters></div>
+      <button type="button" class="arrow" data-story-next aria-label="Next">→</button>
+    </div>
+  </main>
+
+  <script src="../js/poc-data.js?v=2"></script>
+  <script src="../js/rpc.js?v=2"></script>
+  <script src="journey.js?v=2"></script>
+  <script src="flow-data.js?v=2"></script>
+  <script src="flow.js?v=2"></script>
+  <script src="story.js?v=2"></script>
+  <script type="module" src="scene.js?v=2"></script>
+</body>
+</html>
